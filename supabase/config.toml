@@ -1,0 +1,10 @@
+# Cau hinh toi thieu cho Supabase CLI (supabase start / db push)
+project_id = "exercies-app-vlm"
+
+[db]
+port = 54322
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed_*.sql"]

@@ -1,0 +1,94 @@
+package com.exercises;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+/** No DB or Spring context needed: standalone MockMvc with a null repository (chat/dashboard never touch it). */
+class ApiTest {
+    private final ChatService chat = new ChatService();
+    private final MockMvc mvc = MockMvcBuilders
+            .standaloneSetup(new ExerciseController(null, chat))
+            .setControllerAdvice(new ApiExceptionHandler()).build();
+
+    @Test
+    void chatKeywords() {
+        assertEquals(2, chat.chat("Gợi ý bài tập").a2uiMessages().size());
+        assertTrue(chat.chat("tôi bị MỆT").reply().contains("Rest Day"));
+        assertNull(chat.chat("xin chào").a2uiMessages());
+    }
+
+    @Test
+    void chatLanguages() throws Exception {
+        assertTrue(chat.chat("tired", "en").reply().contains("Rest Day"));
+        assertTrue(chat.chat("tired", "en").a2uiMessages().get(1).contains("Suggestion: Rest Day"));
+        assertTrue(chat.chat("sore and pain").a2uiMessages().get(1).contains("Ngày Nghỉ Ngơi"));
+        assertTrue(chat.chat("Gợi ý bài tập", "en").a2uiMessages().get(1).contains("Report completion"));
+        assertTrue(chat.chat("workout", "vi").a2uiMessages().get(1).contains("Báo cáo hoàn thành"));
+        assertTrue(chat.chat("workout", "fr").a2uiMessages().get(1).contains("Báo cáo hoàn thành"));
+        assertTrue(chat.chat("workout", null).reply().startsWith("Chào bạn"));
+        assertTrue(chat.chat("hello", "en").reply().startsWith("Hi!"));
+        assertTrue(chat.dashboard("en").get(1).contains("Training tip"));
+        assertTrue(chat.dashboard("xx").get(1).contains("Lời khuyên tập luyện"));
+        var om = new com.fasterxml.jackson.databind.ObjectMapper();
+        for (String s : chat.dashboard("en")) assertDoesNotThrow(() -> om.readTree(s));
+        for (String s : chat.chat("rest", "en").a2uiMessages()) assertDoesNotThrow(() -> om.readTree(s));
+        mvc.perform(post("/chat").contentType("application/json").content("{\"message\":\"exercise\",\"lang\":\"en\"}"))
+                .andExpect(jsonPath("$.reply").value(org.hamcrest.Matchers.startsWith("Hi!")));
+        mvc.perform(post("/chat").contentType("application/json").content("{\"message\":\"exercise\"}"))
+                .andExpect(jsonPath("$.reply").value(org.hamcrest.Matchers.startsWith("Chào bạn")));
+        mvc.perform(get("/a2ui/dashboard").param("lang", "en")).andExpect(jsonPath("$[1]").value(org.hamcrest.Matchers.containsString("Activity progress")));
+        mvc.perform(get("/a2ui/dashboard")).andExpect(jsonPath("$[1]").value(org.hamcrest.Matchers.containsString("Tiến độ hoạt động")));
+    }
+
+    @Test
+    void totalPages() {
+        assertEquals(0, ExerciseRepository.totalPages(0, 20));
+        assertEquals(1, ExerciseRepository.totalPages(20, 20));
+        assertEquals(2, ExerciseRepository.totalPages(21, 20));
+    }
+
+    @Test
+    void chatEndpoint() throws Exception {
+        mvc.perform(post("/chat").contentType("application/json").content("{\"message\":\"hello\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reply").exists())
+                .andExpect(jsonPath("$.a2ui_messages").isEmpty());
+        mvc.perform(post("/a2ui/chat").contentType("application/json").content("{\"message\":\"exercise\"}"))
+                .andExpect(jsonPath("$.a2ui_messages.length()").value(2));
+    }
+
+    @Test
+    void chatValidation() throws Exception {
+        mvc.perform(post("/chat").contentType("application/json").content("{}"))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.detail").exists());
+    }
+
+    @Test
+    void dashboardIsValidJsonList() throws Exception {
+        mvc.perform(get("/a2ui/dashboard")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
+        var om = new com.fasterxml.jackson.databind.ObjectMapper();
+        for (String s : chat.dashboard()) assertDoesNotThrow(() -> om.readTree(s));
+    }
+
+    @Test
+    void ruleEndpoints() throws Exception {
+        var repo = new ExerciseRepository(null, null) {
+            @Override public java.util.Optional<Object> rule(String id) {
+                return "1".equals(id) ? java.util.Optional.of(java.util.Map.of("exercise_id", "1")) : java.util.Optional.empty();
+            }
+            @Override public java.util.List<Object> rules() { return java.util.List.of(java.util.Map.of("exercise_id", "1")); }
+        };
+        var m = MockMvcBuilders.standaloneSetup(new ExerciseController(repo, chat))
+                .setControllerAdvice(new ApiExceptionHandler()).build();
+        m.perform(get("/exercises/1/rules")).andExpect(status().isOk()).andExpect(jsonPath("$.exercise_id").value("1"));
+        m.perform(get("/exercises/2/rules")).andExpect(status().isNotFound());
+        m.perform(get("/pose-rules")).andExpect(jsonPath("$.rules.length()").value(1));
+    }
+}

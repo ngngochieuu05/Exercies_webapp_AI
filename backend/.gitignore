@@ -1,0 +1,6 @@
+target/
+.env
+firebase-*.json
+*-adminsdk-*.json
+.idea/
+*.iml

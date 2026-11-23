@@ -1,0 +1,80 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+class ScheduleItem {
+  final String id, exerciseId, exerciseName;
+  final DateTime at;
+  final int sets, reps;
+  final bool done;
+
+  const ScheduleItem({
+    required this.id,
+    required this.exerciseId,
+    required this.exerciseName,
+    required this.at,
+    this.sets = 3,
+    this.reps = 12,
+    this.done = false,
+  });
+
+  ScheduleItem copyWith({bool? done}) => ScheduleItem(
+        id: id,
+        exerciseId: exerciseId,
+        exerciseName: exerciseName,
+        at: at,
+        sets: sets,
+        reps: reps,
+        done: done ?? this.done,
+      );
+
+  factory ScheduleItem.fromJson(Map<String, dynamic> j) => ScheduleItem(
+        id: '${j['id']}',
+        exerciseId: '${j['exercise_id']}',
+        exerciseName: '${j['exercise_name']}',
+        at: DateTime.parse('${j['at']}'),
+        sets: (j['sets'] as num?)?.toInt() ?? 3,
+        reps: (j['reps'] as num?)?.toInt() ?? 12,
+        done: j['done'] == true,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'exercise_id': exerciseId,
+        'exercise_name': exerciseName,
+        'at': at.toIso8601String(),
+        'sets': sets,
+        'reps': reps,
+        'done': done,
+      };
+}
+
+bool sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+
+/// Lưu lịch tập cục bộ (JSON trong shared_preferences). Đổi sang backend: giữ nguyên các hàm công khai.
+class ScheduleRepository {
+  static const _key = 'schedule_items';
+
+  Future<List<ScheduleItem>> all() async {
+    final raw = (await SharedPreferences.getInstance()).getString(_key);
+    if (raw == null) return [];
+    try {
+      return [for (final j in jsonDecode(raw) as List) ScheduleItem.fromJson(j as Map<String, dynamic>)];
+    } catch (_) {
+      return []; // dữ liệu hỏng: bắt đầu lại thay vì làm sập màn hình
+    }
+  }
+
+  Future<List<ScheduleItem>> forDay(DateTime day) async =>
+      [for (final i in await all()) if (sameDay(i.at, day)) i]..sort((a, b) => a.at.compareTo(b.at));
+
+  Future<void> _save(List<ScheduleItem> l) async => (await SharedPreferences.getInstance())
+      .setString(_key, jsonEncode([for (final i in l) i.toJson()]));
+
+  Future<void> add(ScheduleItem item) async => _save([...await all(), item]);
+
+  Future<void> toggleDone(String id) async =>
+      _save([for (final i in await all()) i.id == id ? i.copyWith(done: !i.done) : i]);
+
+  Future<void> remove(String id) async => _save([for (final i in await all()) if (i.id != id) i]);
+}

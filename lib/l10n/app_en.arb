@@ -1,0 +1,266 @@
+{
+  "@@locale": "en",
+  "appTitle": "FitApp",
+  "tabExercises": "Exercises",
+  "tabSchedule": "Schedule",
+  "tabCoach": "AI Coach",
+  "tabStats": "Stats",
+  "retry": "Try again",
+  "exercisesTitle": "Daily Training",
+  "exercisesSubtitle": "Explore exercises and improve your fitness",
+  "searchHint": "Search exercises, muscle groups, equipment...",
+  "filterAll": "All",
+  "filterCardio": "Cardio",
+  "filterChest": "Chest",
+  "filterBack": "Back",
+  "filterWaist": "Abs",
+  "filterUpperArms": "Arms",
+  "filterUpperLegs": "Legs",
+  "loadError": "Failed to load data: {error}",
+  "@loadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noExercisesFound": "No matching exercises found.",
+  "muscleGroupLabel": "Muscle group: {value}",
+  "@muscleGroupLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "targetLabel": "Target: {value}",
+  "@targetLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentLabel": "Equipment: {value}",
+  "@equipmentLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "secondaryMusclesLabel": "Secondary muscles: {value}",
+  "@secondaryMusclesLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "howToTitle": "How to do it:",
+  "noInstructions": "No instructions for this exercise yet.",
+  "viewDetails": "View details",
+  "stepByStep": "Step-by-step instructions",
+  "tips": "Tips",
+  "addToSchedule": "Add to schedule",
+  "scheduleAdded": "Added to your schedule.",
+  "checkFormWithCamera": "Check your form with the camera",
+  "poseNotSupported": "Form check not available yet",
+  "categoryWaist": "Abs / Waist",
+  "categoryUpperArms": "Upper arms (biceps / triceps)",
+  "categoryLowerArms": "Forearms",
+  "categoryUpperLegs": "Thighs / Upper legs",
+  "categoryLowerLegs": "Calves / Lower legs",
+  "categoryBack": "Back",
+  "categoryChest": "Chest",
+  "categoryShoulders": "Shoulders",
+  "categoryCardio": "Cardio",
+  "categoryNeck": "Neck",
+  "equipmentBodyWeight": "Body weight",
+  "equipmentDumbbell": "Dumbbell",
+  "equipmentBarbell": "Barbell",
+  "equipmentCable": "Cable machine",
+  "equipmentLeverageMachine": "Leverage machine",
+  "equipmentBand": "Resistance band",
+  "equipmentSmithMachine": "Smith machine",
+  "equipmentKettlebell": "Kettlebell",
+  "equipmentWeighted": "Added weight",
+  "equipmentStabilityBall": "Stability ball",
+  "equipmentEzBarbell": "EZ bar",
+  "scheduleTitle": "Schedule",
+  "scheduleSubtitle": "Plan and track your workouts",
+  "scheduleEmpty": "No workouts planned for this day.",
+  "addScheduleTitle": "Add workout",
+  "markDone": "Mark as done",
+  "unmarkDone": "Mark as not done",
+  "delete": "Delete",
+  "setsReps": "{sets, plural, =1{1 set} other{{sets} sets}} x {reps, plural, =1{1 rep} other{{reps} reps}}",
+  "@setsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldExercise": "Exercise",
+  "pickExercise": "Choose an exercise",
+  "fieldDate": "Date",
+  "fieldTime": "Time",
+  "fieldSets": "Sets",
+  "fieldReps": "Reps",
+  "decreaseField": "Decrease {label}",
+  "@decreaseField": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "increaseField": "Increase {label}",
+  "@increaseField": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "saveSchedule": "Save",
+  "loadExercisesFailed": "Could not load the exercise list.",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "weekdaySun": "Sun",
+  "statsTitle": "Health & Stats",
+  "days7": "7 days",
+  "days30": "30 days",
+  "statSessions": "Workouts",
+  "statReps": "Reps",
+  "statMinutes": "Minutes",
+  "repsPerDay": "Reps per day",
+  "noSessionsInRange": "No workouts in this period",
+  "recentActivity": "Recent activity",
+  "noActivity": "No activity yet. Complete an exercise to see it here.",
+  "exerciseFallback": "Exercise {id}",
+  "@exerciseFallback": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySummary": "{sets, plural, =1{{reps} reps x 1 set} other{{reps} reps x {sets} sets}}",
+  "@activitySummary": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "activitySummaryMinutes": "{sets, plural, =1{{reps} reps x 1 set - {minutes} min} other{{reps} reps x {sets} sets - {minutes} min}}",
+  "@activitySummaryMinutes": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "loadWorkoutsError": "Could not load workout data: {error}",
+  "@loadWorkoutsError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "coachSuggestions": "Suggestions from your coach",
+  "actionEvent": "Action: {name}",
+  "@actionEvent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "themeTooltip": "Appearance",
+  "themeSystem": "Follow system",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageTooltip": "Language",
+  "languageSystem": "Follow system",
+  "languageVi": "Tiếng Việt",
+  "languageEn": "English",
+  "coachTitle": "AI Coach assistant",
+  "coachGreeting": "Hi! I'm your AI Coach. Ask me about exercises or say 'recommend a workout'!",
+  "coachConnError": "Sorry, a connection error occurred: {error}",
+  "@coachConnError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "coachRecorded": "AI Coach recorded your completed exercise!",
+  "coachSaveFailed": "Could not save the workout: {error}",
+  "@coachSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "messageHint": "Type a message...",
+  "send": "Send",
+  "poseError": "Error: {error}",
+  "@poseError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "poseHud": "Reps: {reps} (bad form: {bad})   Sets: {sets}   Angle: {angle}°",
+  "@poseHud": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "bad": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "angle": {
+        "type": "String"
+      }
+    }
+  },
+  "endSet": "End set",
+  "submitResult": "Submit result",
+  "submitted": "Result submitted",
+  "submitFailed": "Submit failed: {error}",
+  "@submitFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "poseCameraFront": "Place the camera facing you head-on",
+  "poseCameraSide": "Place the camera at your side (side view)"
+}

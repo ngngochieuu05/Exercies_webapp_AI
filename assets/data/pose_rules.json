@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "exercise_id": "3119",
+      "label": "Squat",
+      "label_en": "Squat",
+      "view": "side",
+      "primary": {"name": "knee", "triplets": [[11,13,15],[12,14,16]], "down": "below", "down_threshold": 100, "up_threshold": 160,
+        "basis": "Hướng dẫn: 'đùi song song với mặt đất' tương ứng góc gối khoảng 90 độ; đứng thẳng là gần 170 độ."},
+      "checks": [
+        {"name": "torso", "triplet": [5,11,13], "min": 45, "max": 180, "phase": "down", "message_vi": "Giữ ngực thẳng, đừng gập người quá thấp", "message_en": "Keep your chest up, don't bend over too far",
+         "basis": "Hướng dẫn: 'keep your chest up and your back straight'; thân gập quá 45 độ so với đùi là cúi gập."}
+      ],
+      "tips_vi": ["Quay ngang người về phía camera, thấy rõ vai, hông, gối, cổ chân.", "Đẩy hông ra sau như ngồi xuống ghế.", "Đẩy qua gót chân khi đứng lên."],
+      "steps_vi": [
+        "Đứng hai chân rộng bằng vai, mũi chân hướng hơi ra ngoài.",
+        "Hạ thấp người bằng cách gập gối và đẩy hông ra sau như thể bạn đang ngồi xuống ghế.",
+        "Giữ ngực thẳng và lưng thẳng trong suốt động tác.",
+        "Hạ người cho đến khi đùi song song với mặt đất hoặc thấp nhất trong khả năng thoải mái.",
+        "Dừng lại một lúc ở điểm thấp nhất, sau đó đẩy qua gót chân để trở về tư thế ban đầu.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Face the camera side-on so your shoulders, hips, knees and ankles are visible.", "Push your hips back as if sitting into a chair.", "Drive through your heels when standing up."],
+      "steps_en": [
+        "Stand with your feet shoulder-width apart, toes pointing slightly outward.",
+        "Lower your body down by bending your knees and pushing your hips back as if you were sitting on a chair.",
+        "Keep your chest up and your back straight throughout the movement.",
+        "Lower yourself until your thighs are parallel to the ground or as low as you can comfortably go.",
+        "Pause for a moment at the bottom, then push through your heels to return to the starting position.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "0662",
+      "label": "Hít đất",
+      "label_en": "Push-up",
+      "view": "side",
+      "primary": {"name": "elbow", "triplets": [[5,7,9],[6,8,10]], "down": "below", "down_threshold": 90, "up_threshold": 150,
+        "basis": "Hướng dẫn: hạ ngực sát sàn khi gập khuỷu (khoảng 90 độ hoặc nhỏ hơn); đẩy lên là duỗi thẳng tay."},
+      "checks": [
+        {"name": "body_line", "triplet": [5,11,15], "min": 160, "max": 180, "phase": "down", "message_vi": "Giữ thân thẳng, đừng võng hông hay nhô mông", "message_en": "Keep your body straight, don't sag your hips or push your butt up",
+         "basis": "Hướng dẫn: 'keeping your body in a straight line'; lệch quá 20 độ coi là cong."}
+      ],
+      "tips_vi": ["Đặt camera ngang người, ngang tầm sàn.", "Siết bụng, giữ thân thành một đường thẳng."],
+      "steps_vi": [
+        "Bắt đầu ở tư thế plank cao, hai tay đặt rộng hơn vai một chút và hai chân khép lại.",
+        "Siết cơ bụng và hạ thân xuống sàn bằng cách gập khuỷu tay, giữ cơ thể trên một đường thẳng.",
+        "Dừng lại một lúc khi ngực cách sàn một chút, sau đó đẩy người lên về vị trí ban đầu bằng cách duỗi thẳng tay.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Place the camera at your side, at floor level.", "Brace your abs and keep your body in one straight line."],
+      "steps_en": [
+        "Start in a high plank position with your hands slightly wider than shoulder-width apart and your feet together.",
+        "Engage your core and lower your body towards the ground by bending your elbows, keeping your body in a straight line.",
+        "Pause for a moment when your chest is just above the ground, then push yourself back up to the starting position by straightening your arms.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "0493",
+      "label": "Hít đất nghiêng (tay trên cao)",
+      "label_en": "Incline push-up",
+      "view": "side",
+      "primary": {"name": "elbow", "triplets": [[5,7,9],[6,8,10]], "down": "below", "down_threshold": 100, "up_threshold": 150,
+        "basis": "Ngực hạ về phía bề mặt cao khi gập khuỷu; bài nhẹ hơn hít đất thường nên ngưỡng nới 100 độ."},
+      "checks": [
+        {"name": "body_line", "triplet": [5,11,15], "min": 155, "max": 180, "phase": "down", "message_vi": "Giữ thân thẳng từ đầu đến gót chân", "message_en": "Keep your body straight from head to heels",
+         "basis": "Hướng dẫn: 'a straight line from your head to your heels'."}
+      ],
+      "tips_vi": ["Đặt camera ngang người.", "Tay đặt trên ghế/bậc vững chắc."],
+      "steps_vi": [
+        "Đặt hai tay lên một bề mặt cao như ghế dài hoặc bậc, rộng hơn vai một chút.",
+        "Duỗi hai chân ra sau, chống trên mũi bàn chân, tạo thành một đường thẳng từ đầu đến gót chân.",
+        "Hạ ngực xuống bề mặt cao bằng cách gập khuỷu tay, giữ cơ thể thẳng.",
+        "Dừng lại một lúc ở điểm thấp nhất, sau đó đẩy người lên về vị trí ban đầu bằng cách duỗi thẳng tay.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Place the camera at your side.", "Rest your hands on a stable bench or step."],
+      "steps_en": [
+        "Place your hands on an elevated surface, such as a bench or step, slightly wider than shoulder-width apart.",
+        "Extend your legs behind you, resting on the balls of your feet, creating a straight line from your head to your heels.",
+        "Lower your chest towards the elevated surface by bending your elbows, keeping your body in a straight line.",
+        "Pause for a moment at the bottom, then push yourself back up to the starting position by straightening your arms.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "3211",
+      "label": "Hít đất quỳ",
+      "label_en": "Kneeling push-up",
+      "view": "side",
+      "primary": {"name": "elbow", "triplets": [[5,7,9],[6,8,10]], "down": "below", "down_threshold": 100, "up_threshold": 150,
+        "basis": "Hướng dẫn: hạ ngực sát sàn khi gập khuỷu; ngưỡng nới 100 độ cho biến thể dễ."},
+      "checks": [
+        {"name": "body_line", "triplet": [5,11,13], "min": 160, "max": 180, "phase": "down", "message_vi": "Giữ thẳng từ vai đến gối, đừng gập hông", "message_en": "Keep a straight line from shoulders to knees, don't bend at the hips",
+         "basis": "Hướng dẫn: cơ thể thành một đường thẳng; khi quỳ, đường này đi từ vai qua hông đến gối."}
+      ],
+      "tips_vi": ["Đặt camera ngang người.", "Khuỷu tay gần thân, siết bụng."],
+      "steps_vi": [
+        "Bắt đầu bằng tư thế quỳ trên sàn, hai tay rộng bằng vai, các ngón tay hướng về phía trước.",
+        "Duỗi hai chân ra sau, chống trên mũi bàn chân, sao cho cơ thể tạo thành một đường thẳng từ đầu đến gót chân.",
+        "Siết cơ bụng và hạ thân xuống sàn bằng cách gập khuỷu tay, giữ khuỷu sát hai bên sườn.",
+        "Tiếp tục hạ cho đến khi ngực cách sàn một chút, sau đó đẩy người lên về vị trí ban đầu bằng cách duỗi thẳng tay.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Place the camera at your side.", "Keep your elbows close to your body and brace your abs."],
+      "steps_en": [
+        "Start by kneeling on the ground with your hands shoulder-width apart, fingers pointing forward.",
+        "Extend your legs behind you, resting on the balls of your feet, so that your body forms a straight line from head to heels.",
+        "Engage your core and lower your body towards the ground by bending your elbows, keeping them close to your sides.",
+        "Continue lowering until your chest is just above the ground, then push back up to the starting position by straightening your arms.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "0274",
+      "label": "Gập bụng trên sàn",
+      "label_en": "Floor crunch",
+      "view": "side",
+      "primary": {"name": "hip", "triplets": [[5,11,13],[6,12,14]], "down": "below", "down_threshold": 105, "up_threshold": 125,
+        "basis": "Nằm gối gập, góc vai-hông-gối khoảng 130 độ; cuộn vai lên về phía gối thì giảm xuống dưới 105 độ (kiến thức vận động ước lượng)."},
+      "checks": [
+        {"name": "knee", "triplet": [11,13,15], "min": 60, "max": 120, "phase": "down", "message_vi": "Giữ gối gập, bàn chân đặt phẳng trên sàn", "message_en": "Keep your knees bent and feet flat on the floor",
+         "basis": "Hướng dẫn: 'knees bent and feet flat on the ground'."}
+      ],
+      "tips_vi": ["Đặt camera ngang người, thấy rõ cả vai và gối.", "Chỉ nhấc vai khỏi sàn, không giật cổ."],
+      "steps_vi": [
+        "Nằm ngửa, gối gập và hai bàn chân đặt phẳng trên sàn.",
+        "Đặt hai tay sau đầu, khuỷu tay hướng ra ngoài.",
+        "Siết cơ bụng và nhấc vai khỏi sàn, cuộn người về phía đầu gối.",
+        "Dừng lại một lúc ở trên cùng, sau đó từ từ hạ vai xuống vị trí ban đầu.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Place the camera at your side so your shoulders and knees are clearly visible.", "Lift only your shoulders off the floor, don't jerk your neck."],
+      "steps_en": [
+        "Lie flat on your back with your knees bent and feet flat on the ground.",
+        "Place your hands behind your head with your elbows pointing outwards.",
+        "Engage your abs and lift your shoulders off the ground, curling forward towards your knees.",
+        "Pause for a moment at the top, then slowly lower your shoulders back down to the starting position.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "0001",
+      "label": "Gập bụng 3/4",
+      "label_en": "3/4 sit-up",
+      "view": "side",
+      "primary": {"name": "hip", "triplets": [[5,11,13],[6,12,14]], "down": "below", "down_threshold": 85, "up_threshold": 115,
+        "basis": "Hướng dẫn: cuộn người 'until your torso is at a 45-degree angle'; nên góc vai-hông-gối nhỏ hơn bài crunch (khoảng 85 độ)."},
+      "checks": [
+        {"name": "knee", "triplet": [11,13,15], "min": 60, "max": 120, "phase": "down", "message_vi": "Giữ gối gập, bàn chân đặt phẳng trên sàn", "message_en": "Keep your knees bent and feet flat on the floor",
+         "basis": "Hướng dẫn: 'knees bent and feet flat on the ground'."}
+      ],
+      "tips_vi": ["Đặt camera ngang người.", "Đi lên chậm, hạ xuống có kiểm soát."],
+      "steps_vi": [
+        "Nằm ngửa, gối gập và hai bàn chân đặt phẳng trên sàn.",
+        "Đặt hai tay sau đầu, khuỷu tay hướng ra ngoài.",
+        "Siết cơ bụng, từ từ nhấc phần thân trên khỏi sàn, cuộn người về phía trước cho đến khi thân tạo góc 45 độ.",
+        "Dừng lại một lúc ở trên cùng, sau đó từ từ hạ thân trên về vị trí ban đầu.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Place the camera at your side.", "Come up slowly and lower with control."],
+      "steps_en": [
+        "Lie flat on your back with your knees bent and feet flat on the ground.",
+        "Place your hands behind your head with your elbows pointing outwards.",
+        "Engaging your abs, slowly lift your upper body off the ground, curling forward until your torso is at a 45-degree angle.",
+        "Pause for a moment at the top, then slowly lower your upper body back down to the starting position.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "3013",
+      "label": "Cầu mông trên sàn",
+      "label_en": "Floor glute bridge",
+      "view": "side",
+      "primary": {"name": "hip", "triplets": [[5,11,13],[6,12,14]], "down": "above", "down_threshold": 155, "up_threshold": 125,
+        "basis": "Hướng dẫn: nâng hông để thân thành đường thẳng từ gối đến vai (góc hông gần 180 độ); nằm nghỉ khoảng 100-120 độ. 'above': nâng khi góc > 155, về khi < 125."},
+      "checks": [
+        {"name": "knee", "triplet": [11,13,15], "min": 70, "max": 120, "phase": "down", "message_vi": "Giữ gối gập khoảng 90 độ, bàn chân sát mông vừa phải", "message_en": "Keep your knees bent at about 90 degrees, feet fairly close to your glutes",
+         "basis": "Hướng dẫn: gối gập, bàn chân đặt phẳng trên sàn; tư thế cầu mông chuẩn có gối khoảng 90 độ."}
+      ],
+      "tips_vi": ["Đặt camera ngang người ở tầm sàn.", "Siết mông ở điểm cao nhất."],
+      "steps_vi": [
+        "Nằm ngửa, gối gập và hai bàn chân đặt phẳng trên sàn.",
+        "Đặt hai tay xuôi theo thân, lòng bàn tay úp xuống.",
+        "Siết cơ mông và cơ bụng, rồi nhấc hông khỏi sàn cho đến khi cơ thể tạo thành đường thẳng từ gối đến vai.",
+        "Dừng lại một lúc ở trên cùng, siết chặt cơ mông.",
+        "Từ từ hạ hông xuống vị trí ban đầu.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Place the camera at your side, at floor level.", "Squeeze your glutes at the top."],
+      "steps_en": [
+        "Lie flat on your back with your knees bent and feet flat on the ground.",
+        "Place your arms by your sides, palms facing down.",
+        "Engage your glutes and core, then lift your hips off the ground until your body forms a straight line from your knees to your shoulders.",
+        "Pause for a moment at the top, squeezing your glutes.",
+        "Slowly lower your hips back down to the starting position.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "3470",
+      "label": "Chùng chân tiến",
+      "label_en": "Forward lunge",
+      "view": "side",
+      "primary": {"name": "knee", "triplets": [[11,13,15],[12,14,16]], "down": "below", "down_threshold": 110, "up_threshold": 160,
+        "basis": "Hướng dẫn: 'bend your knee to about 90 degrees'; cho phép sai số 20 độ. Engine lấy bên chân có độ tin cậy cao hơn (thường là chân trước phía camera)."},
+      "checks": [
+        {"name": "front_knee", "triplet": [11,13,15], "min": 70, "max": 120, "phase": "down", "message_vi": "Gập gối trước khoảng 90 độ, đừng hạ quá sâu", "message_en": "Bend the front knee to about 90 degrees, don't go too deep",
+         "basis": "Hướng dẫn: gối gập khoảng 90 độ, gối thẳng hàng với mắt cá."}
+      ],
+      "tips_vi": ["Quay ngang người về phía camera.", "Giữ thân trên thẳng, gối không vượt quá mũi chân."],
+      "steps_vi": [
+        "Đứng hai chân rộng bằng hông, hai tay chống hông.",
+        "Bước một bước lớn về phía trước bằng chân phải, hạ người vào tư thế chùng chân.",
+        "Gập gối phải khoảng 90 độ, giữ gối thẳng hàng với mắt cá chân.",
+        "Đẩy bằng chân phải và trở về tư thế ban đầu.",
+        "Lặp lại với chân trái, luân phiên hai bên với số lần mong muốn."
+      ],
+      "tips_en": ["Face the camera side-on.", "Keep your upper body upright and your knee behind your toes."],
+      "steps_en": [
+        "Stand with your feet hip-width apart and hands on your hips.",
+        "Take a big step forward with your right foot, lowering your body into a lunge position.",
+        "Bend your right knee to about 90 degrees, keeping your knee aligned with your ankle.",
+        "Push off with your right foot and return to the starting position.",
+        "Repeat with your left leg, alternating sides for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "0630",
+      "label": "Leo núi",
+      "label_en": "Mountain climber",
+      "view": "side",
+      "primary": {"name": "hip", "triplets": [[5,11,13],[6,12,14]], "down": "below", "down_threshold": 100, "up_threshold": 150,
+        "basis": "Hướng dẫn: đưa gối về phía ngực (góc vai-hông-gối nhỏ, khoảng 90 độ) rồi duỗi chân ra sau (gần 170 độ). Bên có độ tin cậy cao hơn được chọn nên chỉ đếm chắc chắn chân gần camera."},
+      "checks": [
+        {"name": "arms", "triplet": [5,7,9], "min": 150, "max": 180, "phase": "down", "message_vi": "Giữ tay thẳng, vai ngay trên cổ tay", "message_en": "Keep your arms straight with shoulders right above your wrists",
+         "basis": "Hướng dẫn: 'hands directly under your shoulders and your body in a straight line'."}
+      ],
+      "tips_vi": ["Đặt camera ngang người ở tầm sàn.", "Giữ hông thấp, nhịp ổn định."],
+      "steps_vi": [
+        "Bắt đầu ở tư thế plank cao, hai tay ngay dưới vai và cơ thể trên một đường thẳng.",
+        "Siết cơ bụng và đưa đầu gối phải về phía ngực, sau đó nhanh chóng đổi chân và đưa đầu gối trái về phía ngực.",
+        "Tiếp tục đổi chân luân phiên như đang chạy, giữ hông thấp và cơ bụng siết.",
+        "Giữ nhịp đều và thở đều trong suốt bài tập.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Place the camera at your side, at floor level.", "Keep your hips low and a steady rhythm."],
+      "steps_en": [
+        "Start in a high plank position with your hands directly under your shoulders and your body in a straight line.",
+        "Engage your core and bring your right knee towards your chest, then quickly switch and bring your left knee towards your chest.",
+        "Continue alternating legs in a running motion, keeping your hips low and your core engaged.",
+        "Maintain a steady pace and breathe evenly throughout the exercise.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    },
+    {
+      "exercise_id": "3224",
+      "label": "Nhảy jack",
+      "label_en": "Jumping jack",
+      "view": "front",
+      "primary": {"name": "shoulder", "triplets": [[11,5,7],[12,6,8]], "down": "above", "down_threshold": 120, "up_threshold": 50,
+        "basis": "Hướng dẫn: 'raising your arms above your head'; góc hông-vai-khuỷu tay buông thân khoảng 20-30 độ, giơ qua đầu trên 140 độ. 'above': giơ khi > 120, về khi < 50."},
+      "checks": [
+        {"name": "arms", "triplet": [5,7,9], "min": 140, "max": 180, "phase": "down", "message_vi": "Duỗi thẳng tay khi giơ lên cao", "message_en": "Extend your arms fully when raising them overhead",
+         "basis": "Kiến thức vận động: tay gần thẳng khi vung lên qua đầu."}
+      ],
+      "tips_vi": ["Đứng đối diện camera, thấy toàn thân.", "Chừa đủ chỗ để nhảy an toàn."],
+      "steps_vi": [
+        "Đứng hai chân khép lại, hai tay buông xuôi theo thân.",
+        "Nhảy lên, tách hai chân ra và giơ hai tay lên trên đầu.",
+        "Khi tiếp đất, nhanh chóng nhảy về tư thế ban đầu.",
+        "Lặp lại với số lần mong muốn."
+      ],
+      "tips_en": ["Stand facing the camera so your whole body is visible.", "Leave enough room to jump safely."],
+      "steps_en": [
+        "Stand with your feet together and your arms by your sides.",
+        "Jump up, spreading your feet apart and raising your arms above your head.",
+        "As you land, quickly jump back to the starting position.",
+        "Repeat for the desired number of repetitions."
+      ],
+      "verified": false
+    }
+  ]
+}

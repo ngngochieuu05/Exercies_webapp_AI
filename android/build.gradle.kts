@@ -1,12 +1,32 @@
-buildscript {
+allprojects {
     repositories {
         google()
         mavenCentral()
     }
-    dependencies {
-        classpath("com.android.tools.build:gradle:8.4.0")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.23")
-        classpath("org.jetbrains.kotlin:kotlin-serialization:1.9.23")
-    }
 }
 
+val newBuildDir: Directory =
+    rootProject.layout.buildDirectory
+        .dir("../../build")
+        .get()
+rootProject.layout.buildDirectory.value(newBuildDir)
+
+subprojects {
+    val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
+    project.layout.buildDirectory.value(newSubprojectBuildDir)
+}
+// simple_animation_progress_bar khai báo compileSdk 31 quá cũ cho AndroidX hiện tại.
+subprojects {
+    afterEvaluate {
+        if (name == "simple_animation_progress_bar") {
+            extensions.findByType<com.android.build.gradle.LibraryExtension>()?.compileSdk = 36
+        }
+    }
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register<Delete>("clean") {
+    delete(rootProject.layout.buildDirectory)
+}

@@ -1,0 +1,19 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${SUPABASE_DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${SUPABASE_DB_USER:postgres}
+    password: ${SUPABASE_DB_PASSWORD:}
+    hikari:
+      initialization-fail-timeout: -1   # start even when the DB is down
+      connection-timeout: 5000
+      maximum-pool-size: 5
+firebase:
+  credentials-path: ${FIREBASE_CREDENTIALS_PATH:}
+reminder:
+  cron: ${REMINDER_CRON:0 0 8 * * *}   # set REMINDER_CRON=- to disable
+  zone: ${REMINDER_ZONE:Asia/Ho_Chi_Minh}
+  topic: daily_reminder
+  title: ${REMINDER_TITLE:Đến giờ tập luyện!}
+  body: ${REMINDER_BODY:Dành vài phút tập luyện hôm nay nhé.}
