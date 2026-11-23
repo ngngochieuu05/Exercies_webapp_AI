@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
-import '../../kit_app.dart';
 import '../../common_widget/round_button.dart';
 import '../../common_widget/setting_row.dart';
 import '../../common_widget/title_subtitle_cell.dart';
@@ -36,7 +35,6 @@ class _ProfileViewState extends State<ProfileView> {
     {"image": "assets/kit/img/p_contact.png", "name": "Contact Us", "tag": "5"},
     {"image": "assets/kit/img/p_privacy.png", "name": "Privacy Policy", "tag": "6"},
     {"image": "assets/kit/img/p_setting.png", "name": "Setting", "tag": "7"},
-    {"image": "assets/kit/img/p_workout.png", "name": "Full features (old app)", "tag": "8"},
   ];
   @override
   Widget build(BuildContext context) {
@@ -352,7 +350,6 @@ class _ProfileViewState extends State<ProfileView> {
                           icon: iObj["image"].toString(),
                           title: iObj["name"].toString(),
                           onPressed: () {
-                            if (iObj["tag"] == "8") KitApp.openLegacy?.call();
                           },
                         );
                       },

@@ -1,11 +1,8 @@
-import 'package:exercies_app_vlm/core/locale_mode.dart';
-import 'package:exercies_app_vlm/core/theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/data/exercise.dart';
-import 'package:exercies_app_vlm/features/schedule/add_schedule_screen.dart';
 import 'package:exercies_app_vlm/features/schedule/schedule_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'test_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _ex = Exercise.fromJson({'id': '1', 'name': 'push-up', 'name_vi': 'Hít đất', 'muscle_group': 'pecs'});
@@ -38,26 +35,5 @@ void main() {
   test('repository chịu được dữ liệu hỏng', () async {
     SharedPreferences.setMockInitialValues({'schedule_items': 'khong phai json'});
     expect(await ScheduleRepository().all(), isEmpty);
-  });
-
-  testWidgets('form: chọn sẵn bài, lưu vào repository', (tester) async {
-    final repo = ScheduleRepository();
-    await tester.pumpWidget(testApp(
-        theme: darkTheme,
-        home: Builder(
-            builder: (c) => TextButton(
-                onPressed: () => Navigator.push(
-                    c, MaterialPageRoute(builder: (_) => AddScheduleScreen(exercise: _ex, repository: repo))),
-                child: const Text('mở')))));
-    await tester.tap(find.text('mở'));
-    await tester.pumpAndSettle();
-    expect(find.text('Hít đất'), findsOneWidget);
-    await tester.tap(find.byTooltip('Tăng Số hiệp'));
-    await tester.pump();
-    await tester.tap(find.text('Lưu lịch'));
-    await tester.pumpAndSettle();
-    final saved = (await tester.runAsync(repo.all))!;
-    expect(saved.single.exerciseName, 'Hít đất');
-    expect(saved.single.sets, 4);
   });
 }

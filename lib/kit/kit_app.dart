@@ -6,9 +6,6 @@ import 'view/main_tab/main_tab_view.dart';
 
 /// Chạy kit trong MaterialApp riêng với theme gốc của repo mẫu (theme app chính làm hỏng ô nhập, màu nền...).
 class KitApp extends StatelessWidget {
-  /// Do lib/main.dart gán: mở app chức năng đầy đủ (bản cũ). Luồng đăng nhập của kit chỉ là trang trí nên vào thẳng MainTab.
-  static VoidCallback? openLegacy;
-
   const KitApp({super.key});
 
   @override

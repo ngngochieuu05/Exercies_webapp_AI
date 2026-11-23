@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/locale_mode.dart';
 import '../core/theme.dart';
 
-export 'floating_nav_bar.dart';
+export 'settings_buttons.dart';
 
 /// Widget dùng chung phong cách "neon sports"; màu lấy từ theme (sáng/tối).
 
