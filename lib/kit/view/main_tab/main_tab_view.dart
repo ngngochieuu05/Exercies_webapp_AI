@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/common_widget/tab_button.dart';
 import 'package:exercies_app_vlm/kit/view/home/blank_view.dart';
@@ -46,7 +47,7 @@ class _MainTabViewState extends State<MainTabView> {
                 TabButton(
                     icon: "assets/kit/img/home_tab.png",
                     selectIcon: "assets/kit/img/home_tab_select.png",
-                    label: "Home",
+                    label: context.l10n.kitTabHome,
                     isActive: selectTab == 0,
                     onTap: () => setState(() {
                           selectTab = 0;
@@ -55,7 +56,7 @@ class _MainTabViewState extends State<MainTabView> {
                 TabButton(
                     icon: "assets/kit/img/activity_tab.png",
                     selectIcon: "assets/kit/img/activity_tab_select.png",
-                    label: "Activity",
+                    label: context.l10n.kitTabActivity,
                     isActive: selectTab == 1,
                     onTap: () => setState(() {
                           selectTab = 1;
@@ -76,7 +77,7 @@ class _MainTabViewState extends State<MainTabView> {
                 TabButton(
                     icon: "assets/kit/img/camera_tab.png",
                     selectIcon: "assets/kit/img/camera_tab_select.png",
-                    label: "Photo",
+                    label: context.l10n.kitTabPhoto,
                     isActive: selectTab == 2,
                     onTap: () => setState(() {
                           selectTab = 2;
@@ -85,7 +86,7 @@ class _MainTabViewState extends State<MainTabView> {
                 TabButton(
                     icon: "assets/kit/img/profile_tab.png",
                     selectIcon: "assets/kit/img/profile_tab_select.png",
-                    label: "Profile",
+                    label: context.l10n.kitTabProfile,
                     isActive: selectTab == 3,
                     onTap: () => setState(() {
                           selectTab = 3;

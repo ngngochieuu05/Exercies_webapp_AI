@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/view/on_boarding/on_boarding_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,14 +35,14 @@ class _StartedViewState extends State<StartedView> {
             children: [
               const Spacer(),
               Text(
-                "Fitness",
+                context.l10n.kitOnbFitness,
                 style: TextStyle(
                     color: TColor.black,
                     fontSize: 36,
                     fontWeight: FontWeight.w700),
               ),
               Text(
-                "Everybody Can Train",
+                context.l10n.kitOnbTagline,
                 style: TextStyle(
                   color: TColor.gray,
                   fontSize: 18,
@@ -52,7 +53,7 @@ class _StartedViewState extends State<StartedView> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   child: RoundButton(
-                    title: "Get Started",
+                    title: context.l10n.kitOnbGetStarted,
                     type: isChangeColor
                         ? RoundButtonType.textGradient
                         : RoundButtonType.bgGradient,

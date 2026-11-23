@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -54,7 +55,7 @@ class WhatTrainRow extends StatelessWidget {
                       width: 100,
                       height: 30,
                       child: RoundButton(
-                          title: "View More",
+                          title: context.l10n.kitCommonViewMore,
                           fontSize: 10,
                           type: RoundButtonType.textGradient,
                           elevation:0.05,

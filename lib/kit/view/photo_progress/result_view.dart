@@ -1,9 +1,9 @@
 import 'package:fl_chart/fl_chart.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:simple_animation_progress_bar/simple_animation_progress_bar.dart';
 
 import '../../common/colo_extension.dart';
-import '../../common/common.dart';
 import '../../common_widget/round_button.dart';
 
 class ResultView extends StatefulWidget {
@@ -18,50 +18,50 @@ class ResultView extends StatefulWidget {
 class _ResultViewState extends State<ResultView> {
   int selectButton = 0;
 
-  List imaArr = [
+  List get imaArr => [
     {
-      "title": "Front Facing",
+      "title": context.l10n.kitPhotoFront,
       "month_1_image": "assets/kit/img/pp_1.png",
       "month_2_image": "assets/kit/img/pp_2.png",
     },
     {
-      "title": "Back Facing",
+      "title": context.l10n.kitPhotoBack,
       "month_1_image": "assets/kit/img/pp_3.png",
       "month_2_image": "assets/kit/img/pp_4.png",
     },
     {
-      "title": "Left Facing",
+      "title": context.l10n.kitPhotoLeft,
       "month_1_image": "assets/kit/img/pp_5.png",
       "month_2_image": "assets/kit/img/pp_6.png",
     },
     {
-      "title": "Right Facing",
+      "title": context.l10n.kitPhotoRight,
       "month_1_image": "assets/kit/img/pp_7.png",
       "month_2_image": "assets/kit/img/pp_8.png",
     },
   ];
 
-  List statArr = [
+  List get statArr => [
     {
-      "title": "Lose Weight",
+      "title": context.l10n.kitPhotoLoseWeight,
       "diff_per": "33",
       "month_1_per": "33%",
       "month_2_per": "67%",
     },
     {
-      "title": "Height Increase",
+      "title": context.l10n.kitPhotoHeight,
       "diff_per": "88",
       "month_1_per": "88%",
       "month_2_per": "12%",
     },
     {
-      "title": "Muscle Mass Increase",
+      "title": context.l10n.kitPhotoMuscle,
       "diff_per": "57",
       "month_1_per": "57%",
       "month_2_per": "43%",
     },
     {
-      "title": "Abs",
+      "title": context.l10n.kitPhotoAbs,
       "diff_per": "89",
       "month_1_per": "89%",
       "month_2_per": "11%",
@@ -98,7 +98,7 @@ class _ResultViewState extends State<ResultView> {
           ),
         ),
         title: Text(
-          "Result",
+          context.l10n.kitPhotoResult,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -183,7 +183,7 @@ class _ResultViewState extends State<ResultView> {
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(30)),
                               child: Text(
-                                "Photo",
+                                context.l10n.kitPhotoPhoto,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: selectButton == 0
@@ -206,7 +206,7 @@ class _ResultViewState extends State<ResultView> {
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(30)),
                               child: Text(
-                                "Statistic",
+                                context.l10n.kitPhotoStatistic,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: selectButton == 1
@@ -237,14 +237,14 @@ class _ResultViewState extends State<ResultView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Average Progress",
+                          context.l10n.kitPhotoAvgProgress,
                           style: TextStyle(
                               color: TColor.black,
                               fontSize: 16,
                               fontWeight: FontWeight.w700),
                         ),
-                        const Text(
-                          "Good",
+                        Text(
+                          context.l10n.kitPhotoGood,
                           style: TextStyle(
                               color: Color(0xFF6DD570),
                               fontSize: 12,
@@ -289,14 +289,14 @@ class _ResultViewState extends State<ResultView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          dateToString(widget.date1, formatStr: "MMMM"),
+                          _month(widget.date1),
                           style: TextStyle(
                               color: TColor.gray,
                               fontSize: 16,
                               fontWeight: FontWeight.w700),
                         ),
                         Text(
-                          dateToString(widget.date2, formatStr: "MMMM"),
+                          _month(widget.date2),
                           style: TextStyle(
                               color: TColor.gray,
                               fontSize: 16,
@@ -381,7 +381,7 @@ class _ResultViewState extends State<ResultView> {
                               ]);
                         }),
                     RoundButton(
-                        title: "Back to Home",
+                        title: context.l10n.kitPhotoBackHome,
                         onPressed: () {
                           Navigator.pop(context);
                         }),
@@ -456,7 +456,7 @@ class _ResultViewState extends State<ResultView> {
                                   (List<LineBarSpot> lineBarsSpot) {
                                 return lineBarsSpot.map((lineBarSpot) {
                                   return LineTooltipItem(
-                                    "${lineBarSpot.x.toInt()} mins ago",
+                                    context.l10n.kitPhotoMinsAgo(lineBarSpot.x.toInt()),
                                     const TextStyle(
                                       color: Colors.white,
                                       fontSize: 10,
@@ -508,14 +508,14 @@ class _ResultViewState extends State<ResultView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          dateToString(widget.date1, formatStr: "MMMM"),
+                          _month(widget.date1),
                           style: TextStyle(
                               color: TColor.gray,
                               fontSize: 16,
                               fontWeight: FontWeight.w700),
                         ),
                         Text(
-                          dateToString(widget.date2, formatStr: "MMMM"),
+                          _month(widget.date2),
                           style: TextStyle(
                               color: TColor.gray,
                               fontSize: 16,
@@ -590,7 +590,7 @@ class _ResultViewState extends State<ResultView> {
                         }),
                  
                     RoundButton(
-                        title: "Back to Home",
+                        title: context.l10n.kitPhotoBackHome,
                         onPressed: () {
                           Navigator.pop(context);
                         }),
@@ -604,6 +604,15 @@ class _ResultViewState extends State<ResultView> {
         ),
       ),
     );
+  }
+
+  String _month(DateTime d) {
+    final l = context.l10n;
+    return [
+      l.kitPhotoMonth1, l.kitPhotoMonth2, l.kitPhotoMonth3, l.kitPhotoMonth4,
+      l.kitPhotoMonth5, l.kitPhotoMonth6, l.kitPhotoMonth7, l.kitPhotoMonth8,
+      l.kitPhotoMonth9, l.kitPhotoMonth10, l.kitPhotoMonth11, l.kitPhotoMonth12,
+    ][d.month - 1];
   }
 
   LineTouchData get lineTouchData1 => LineTouchData(
@@ -714,25 +723,25 @@ class _ResultViewState extends State<ResultView> {
     Widget text;
     switch (value.toInt()) {
       case 1:
-        text = Text('Jan', style: style);
+        text = Text(context.l10n.kitPhotoMs1, style: style);
         break;
       case 2:
-        text = Text('Feb', style: style);
+        text = Text(context.l10n.kitPhotoMs2, style: style);
         break;
       case 3:
-        text = Text('Mar', style: style);
+        text = Text(context.l10n.kitPhotoMs3, style: style);
         break;
       case 4:
-        text = Text('Apr', style: style);
+        text = Text(context.l10n.kitPhotoMs4, style: style);
         break;
       case 5:
-        text = Text('May', style: style);
+        text = Text(context.l10n.kitPhotoMs5, style: style);
         break;
       case 6:
-        text = Text('Jun', style: style);
+        text = Text(context.l10n.kitPhotoMs6, style: style);
         break;
       case 7:
-        text = Text('Jul', style: style);
+        text = Text(context.l10n.kitPhotoMs7, style: style);
         break;
       default:
         text = const Text('');

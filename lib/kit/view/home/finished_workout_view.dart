@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/locale_mode.dart';
 import '../../common/colo_extension.dart';
 import '../../common_widget/round_button.dart';
 
@@ -35,7 +36,7 @@ class _FinishedWorkoutViewState extends State<FinishedWorkoutView> {
               ),
         
               Text(
-                "Congratulations, You Have Finished Your Workout",
+                context.l10n.kitFinishedTitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: TColor.black,
@@ -49,7 +50,7 @@ class _FinishedWorkoutViewState extends State<FinishedWorkoutView> {
               ),
 
               Text(
-                "Exercises is king and nutrition is queen. Combine the two and you will have a kingdom",
+                context.l10n.kitFinishedQuote,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: TColor.gray,
@@ -72,7 +73,7 @@ class _FinishedWorkoutViewState extends State<FinishedWorkoutView> {
 
               const Spacer(),
                RoundButton(
-                  title: "Back To Home",
+                  title: context.l10n.kitFinishedBack,
                   onPressed: () {
                     Navigator.pop(context);
                   }),

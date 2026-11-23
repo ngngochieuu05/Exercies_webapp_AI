@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
@@ -16,25 +17,25 @@ class ProfileView extends StatefulWidget {
 class _ProfileViewState extends State<ProfileView> {
   bool positive = false;
 
-  List accountArr = [
-    {"image": "assets/kit/img/p_personal.png", "name": "Personal Data", "tag": "1"},
-    {"image": "assets/kit/img/p_achi.png", "name": "Achievement", "tag": "2"},
+  List get accountArr => [
+    {"image": "assets/kit/img/p_personal.png", "name": context.l10n.kitProfilePersonal, "tag": "1"},
+    {"image": "assets/kit/img/p_achi.png", "name": context.l10n.kitProfileAchievement, "tag": "2"},
     {
       "image": "assets/kit/img/p_activity.png",
-      "name": "Activity History",
+      "name": context.l10n.kitProfileActivityHistory,
       "tag": "3"
     },
     {
       "image": "assets/kit/img/p_workout.png",
-      "name": "Workout Progress",
+      "name": context.l10n.kitProfileWorkoutProgress,
       "tag": "4"
     }
   ];
 
-  List otherArr = [
-    {"image": "assets/kit/img/p_contact.png", "name": "Contact Us", "tag": "5"},
-    {"image": "assets/kit/img/p_privacy.png", "name": "Privacy Policy", "tag": "6"},
-    {"image": "assets/kit/img/p_setting.png", "name": "Setting", "tag": "7"},
+  List get otherArr => [
+    {"image": "assets/kit/img/p_contact.png", "name": context.l10n.kitProfileContact, "tag": "5"},
+    {"image": "assets/kit/img/p_privacy.png", "name": context.l10n.kitProfilePrivacy, "tag": "6"},
+    {"image": "assets/kit/img/p_setting.png", "name": context.l10n.kitProfileSetting, "tag": "7"},
   ];
   @override
   Widget build(BuildContext context) {
@@ -45,7 +46,7 @@ class _ProfileViewState extends State<ProfileView> {
         elevation: 0,
         leadingWidth: 0,
         title: Text(
-          "Profile",
+          context.l10n.kitTabProfile,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -104,7 +105,7 @@ class _ProfileViewState extends State<ProfileView> {
                           ),
                         ),
                         Text(
-                          "Lose a Fat Program",
+                          context.l10n.kitProfileProgram,
                           style: TextStyle(
                             color: TColor.gray,
                             fontSize: 12,
@@ -117,7 +118,7 @@ class _ProfileViewState extends State<ProfileView> {
                     width: 70,
                     height: 25,
                     child: RoundButton(
-                      title: "Edit",
+                      title: context.l10n.kitProfileEdit,
                       type: RoundButtonType.bgGradient,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
@@ -136,12 +137,12 @@ class _ProfileViewState extends State<ProfileView> {
               const SizedBox(
                 height: 15,
               ),
-              const Row(
+              Row(
                 children: [
                   Expanded(
                     child: TitleSubtitleCell(
                       title: "180cm",
-                      subtitle: "Height",
+                      subtitle: context.l10n.kitProfileHeight,
                     ),
                   ),
                   SizedBox(
@@ -150,7 +151,7 @@ class _ProfileViewState extends State<ProfileView> {
                   Expanded(
                     child: TitleSubtitleCell(
                       title: "65kg",
-                      subtitle: "Weight",
+                      subtitle: context.l10n.kitProfileWeight,
                     ),
                   ),
                   SizedBox(
@@ -159,7 +160,7 @@ class _ProfileViewState extends State<ProfileView> {
                   Expanded(
                     child: TitleSubtitleCell(
                       title: "22yo",
-                      subtitle: "Age",
+                      subtitle: context.l10n.kitProfileAge,
                     ),
                   ),
                 ],
@@ -180,7 +181,7 @@ class _ProfileViewState extends State<ProfileView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Account",
+                      context.l10n.kitProfileAccount,
                       style: TextStyle(
                         color: TColor.black,
                         fontSize: 16,
@@ -222,7 +223,7 @@ class _ProfileViewState extends State<ProfileView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Notification",
+                      context.l10n.kitProfileNotification,
                       style: TextStyle(
                         color: TColor.black,
                         fontSize: 16,
@@ -244,7 +245,7 @@ class _ProfileViewState extends State<ProfileView> {
                             ),
                             Expanded(
                               child: Text(
-                                "Pop-up Notification",
+                                context.l10n.kitProfilePopup,
                                 style: TextStyle(
                                   color: TColor.black,
                                   fontSize: 12,
@@ -329,7 +330,7 @@ class _ProfileViewState extends State<ProfileView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Other",
+                      context.l10n.kitProfileOther,
                       style: TextStyle(
                         color: TColor.black,
                         fontSize: 16,
@@ -353,6 +354,38 @@ class _ProfileViewState extends State<ProfileView> {
                           },
                         );
                       },
+                    ),
+                    ValueListenableBuilder<Locale?>(
+                      valueListenable: localeMode,
+                      builder: (context, loc, _) => SettingRow(
+                        icon: "assets/kit/img/p_setting.png",
+                        title:
+                            "${context.l10n.kitProfileLanguage}: ${switch (loc?.languageCode) {
+                          'vi' => context.l10n.kitProfileLangVi,
+                          'en' => context.l10n.kitProfileLangEn,
+                          _ => context.l10n.kitProfileLangSystem,
+                        }}",
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (ctx) => SimpleDialog(
+                            title: Text(ctx.l10n.kitProfileLanguage),
+                            children: [
+                              for (final (code, label) in [
+                                (null, ctx.l10n.kitProfileLangSystem),
+                                ('vi', ctx.l10n.kitProfileLangVi),
+                                ('en', ctx.l10n.kitProfileLangEn),
+                              ])
+                                SimpleDialogOption(
+                                  onPressed: () {
+                                    setLocaleMode(code == null ? null : Locale(code));
+                                    Navigator.pop(ctx);
+                                  },
+                                  child: Text(label),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
                     )
                   ],
                 ),

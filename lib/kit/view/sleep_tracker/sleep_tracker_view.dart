@@ -1,5 +1,6 @@
 import 'package:exercies_app_vlm/kit/view/sleep_tracker/sleep_schedule_view.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
@@ -14,18 +15,18 @@ class SleepTrackerView extends StatefulWidget {
 }
 
 class _SleepTrackerViewState extends State<SleepTrackerView> {
-  List todaySleepArr = [
+  List get todaySleepArr => [
     {
-      "name": "Bedtime",
+      "name": context.l10n.kitSleepBedtime,
       "image": "assets/kit/img/bed.png",
       "time": "01/06/2023 09:00 PM",
-      "duration": "in 6hours 22minutes"
+      "duration": context.l10n.kitSleepInDuration(6, 22)
     },
     {
-      "name": "Alarm",
+      "name": context.l10n.kitSleepAlarm,
       "image": "assets/kit/img/alaarm.png",
       "time": "02/06/2023 05:10 AM",
-      "duration": "in 14hours 30minutes"
+      "duration": context.l10n.kitSleepInDuration(14, 30)
     },
   ];
 
@@ -70,7 +71,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
           ),
         ),
         title: Text(
-          "Sleep Tracker",
+          context.l10n.kitSleepTrackerTitle,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -175,7 +176,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                                   (List<LineBarSpot> lineBarsSpot) {
                                 return lineBarsSpot.map((lineBarSpot) {
                                   return LineTooltipItem(
-                                    "${lineBarSpot.y.toInt()} hours",
+                                    context.l10n.kitSleepHours(lineBarSpot.y.toInt()),
                                     const TextStyle(
                                       color: Colors.white,
                                       fontSize: 10,
@@ -237,7 +238,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 15),
                             child: Text(
-                              "Last Night Sleep",
+                              context.l10n.kitSleepLastNight,
                               style: TextStyle(
                                 color: TColor.white,
                                 fontSize: 14,
@@ -247,7 +248,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 15),
                             child: Text(
-                              "8h 20m",
+                              context.l10n.kitSleepLastNightValue,
                               style: TextStyle(
                                   color: TColor.white,
                                   fontSize: 16,
@@ -275,7 +276,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Daily Sleep Schedule",
+                          context.l10n.kitSleepDaily,
                           style: TextStyle(
                               color: TColor.black,
                               fontSize: 14,
@@ -285,7 +286,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                           width: 70,
                           height: 25,
                           child: RoundButton(
-                            title: "Check",
+                            title: context.l10n.kitSleepCheck,
                             type: RoundButtonType.bgGradient,
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
@@ -307,7 +308,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                     height: media.width * 0.05,
                   ),
                   Text(
-                    "Today Schedule",
+                    context.l10n.kitSleepTodaySchedule,
                     style: TextStyle(
                         color: TColor.black,
                         fontSize: 16,
@@ -425,25 +426,25 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
     Widget text;
     switch (value.toInt()) {
       case 1:
-        text = Text('Sun', style: style);
+        text = Text(context.l10n.kitSleepSun, style: style);
         break;
       case 2:
-        text = Text('Mon', style: style);
+        text = Text(context.l10n.kitSleepMon, style: style);
         break;
       case 3:
-        text = Text('Tue', style: style);
+        text = Text(context.l10n.kitSleepTue, style: style);
         break;
       case 4:
-        text = Text('Wed', style: style);
+        text = Text(context.l10n.kitSleepWed, style: style);
         break;
       case 5:
-        text = Text('Thu', style: style);
+        text = Text(context.l10n.kitSleepThu, style: style);
         break;
       case 6:
-        text = Text('Fri', style: style);
+        text = Text(context.l10n.kitSleepFri, style: style);
         break;
       case 7:
-        text = Text('Sat', style: style);
+        text = Text(context.l10n.kitSleepSat, style: style);
         break;
       default:
         text = const Text('');

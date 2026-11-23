@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
@@ -12,9 +13,9 @@ class PhotoProgressView extends StatefulWidget {
 }
 
 class _PhotoProgressViewState extends State<PhotoProgressView> {
-  List photoArr = [
+  List get photoArr => [
     {
-      "time": "2 June",
+      "time": context.l10n.kitPhotoDate1,
       "photo": [
         "assets/kit/img/pp_1.png",
         "assets/kit/img/pp_2.png",
@@ -23,7 +24,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
       ]
     },
     {
-      "time": "5 May",
+      "time": context.l10n.kitPhotoDate2,
       "photo": [
         "assets/kit/img/pp_5.png",
         "assets/kit/img/pp_6.png",
@@ -44,7 +45,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
         leadingWidth: 0,
         leading: const SizedBox(),
         title: Text(
-          "Progress Photo",
+          context.l10n.kitPhotoTitle,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -108,15 +109,15 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                           child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  "Reminder!",
+                                Text(
+                                  context.l10n.kitPhotoReminder,
                                   style: TextStyle(
                                       color: Colors.red,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500),
                                 ),
                                 Text(
-                                  "Next Photos Fall On July 08",
+                                  context.l10n.kitPhotoNext,
                                   style: TextStyle(
                                       color: TColor.black,
                                       fontSize: 14,
@@ -161,7 +162,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                                 height: 15,
                               ),
                               Text(
-                                "Track Your Progress Each\nMonth With Photo",
+                                context.l10n.kitPhotoTrack,
                                 style: TextStyle(
                                   color: TColor.black,
                                   fontSize: 12,
@@ -172,7 +173,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                                 width: 110,
                                 height: 35,
                                 child: RoundButton(
-                                    title: "Learn More",
+                                    title: context.l10n.kitPhotoLearnMore,
                                     fontSize: 12,
                                     onPressed: () {}),
                               )
@@ -200,7 +201,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Compare my Photo",
+                        context.l10n.kitPhotoCompareMy,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 14,
@@ -210,7 +211,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                         width: 100,
                         height: 25,
                         child: RoundButton(
-                          title: "Compare",
+                          title: context.l10n.kitPhotoCompare,
                           type: RoundButtonType.bgGradient,
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
@@ -235,7 +236,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Gallery",
+                        context.l10n.kitPhotoGallery,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
@@ -244,7 +245,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                       TextButton(
                           onPressed: () {},
                           child: Text(
-                            "See more",
+                            context.l10n.kitPhotoSeeMore,
                             style: TextStyle(color: TColor.gray, fontSize: 12),
                           ))
                     ],

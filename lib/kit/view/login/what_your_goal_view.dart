@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:exercies_app_vlm/kit/view/login/welcome_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,24 +16,24 @@ class WhatYourGoalView extends StatefulWidget {
 class _WhatYourGoalViewState extends State<WhatYourGoalView> {
   CarouselSliderController buttonCarouselController = CarouselSliderController();
 
-  List goalArr = [
+  List get goalArr => [
     {
       "image": "assets/kit/img/goal_1.png",
-      "title": "Improve Shape",
+      "title": context.l10n.kitAuthGoal1,
       "subtitle":
-          "I have a low amount of body fat\nand need / want to build more\nmuscle"
+          context.l10n.kitAuthGoal1Sub
     },
     {
       "image": "assets/kit/img/goal_2.png",
-      "title": "Lean & Tone",
+      "title": context.l10n.kitAuthGoal2,
       "subtitle":
-          "I’m “skinny fat”. look thin but have\nno shape. I want to add learn\nmuscle in the right way"
+          context.l10n.kitAuthGoal2Sub
     },
     {
       "image": "assets/kit/img/goal_3.png",
-      "title": "Lose a Fat",
+      "title": context.l10n.kitAuthGoal3,
       "subtitle":
-          "I have over 20 lbs to lose. I want to\ndrop all this fat and gain muscle\nmass"
+          context.l10n.kitAuthGoal3Sub
     },
   ];
 
@@ -116,14 +117,14 @@ class _WhatYourGoalViewState extends State<WhatYourGoalView> {
                   height: media.width * 0.05,
                 ),
                 Text(
-                  "What is your goal ?",
+                  context.l10n.kitAuthGoalQ,
                   style: TextStyle(
                       color: TColor.black,
                       fontSize: 20,
                       fontWeight: FontWeight.w700),
                 ),
                 Text(
-                  "It will help us to choose a best\nprogram for you",
+                  context.l10n.kitAuthGoalHelp,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: TColor.gray, fontSize: 12),
                 ),
@@ -132,7 +133,7 @@ class _WhatYourGoalViewState extends State<WhatYourGoalView> {
                   height: media.width * 0.05,
                 ),
                 RoundButton(
-                    title: "Confirm",
+                    title: context.l10n.kitAuthConfirm,
                     onPressed: () {
                       Navigator.push(
                           context,

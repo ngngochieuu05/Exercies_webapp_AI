@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:simple_animation_progress_bar/simple_animation_progress_bar.dart';
@@ -41,7 +42,7 @@ class WorkoutRow extends StatelessWidget {
                 ),
 
                 Text(
-                  "${ wObj["kcal"].toString() } Calories Burn | ${wObj["time"].toString()}minutes",
+                  context.l10n.kitCommonWorkoutMeta(wObj["kcal"].toString(), wObj["time"].toString()),
                   style: TextStyle(
                       color: TColor.gray,
                       fontSize: 10,),

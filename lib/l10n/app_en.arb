@@ -1,201 +1,8 @@
 {
   "@@locale": "en",
   "appTitle": "FitApp",
-  "tabExercises": "Exercises",
-  "tabSchedule": "Schedule",
-  "tabCoach": "AI Coach",
-  "tabStats": "Stats",
   "retry": "Try again",
-  "exercisesTitle": "Daily Training",
-  "exercisesSubtitle": "Explore exercises and improve your fitness",
-  "searchHint": "Search exercises, muscle groups, equipment...",
-  "filterAll": "All",
-  "filterCardio": "Cardio",
-  "filterChest": "Chest",
-  "filterBack": "Back",
-  "filterWaist": "Abs",
-  "filterUpperArms": "Arms",
-  "filterUpperLegs": "Legs",
-  "loadError": "Failed to load data: {error}",
-  "@loadError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "noExercisesFound": "No matching exercises found.",
-  "muscleGroupLabel": "Muscle group: {value}",
-  "@muscleGroupLabel": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "targetLabel": "Target: {value}",
-  "@targetLabel": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "equipmentLabel": "Equipment: {value}",
-  "@equipmentLabel": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "secondaryMusclesLabel": "Secondary muscles: {value}",
-  "@secondaryMusclesLabel": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "howToTitle": "How to do it:",
-  "noInstructions": "No instructions for this exercise yet.",
-  "viewDetails": "View details",
-  "stepByStep": "Step-by-step instructions",
   "tips": "Tips",
-  "addToSchedule": "Add to schedule",
-  "scheduleAdded": "Added to your schedule.",
-  "checkFormWithCamera": "Check your form with the camera",
-  "poseNotSupported": "Form check not available yet",
-  "categoryWaist": "Abs / Waist",
-  "categoryUpperArms": "Upper arms (biceps / triceps)",
-  "categoryLowerArms": "Forearms",
-  "categoryUpperLegs": "Thighs / Upper legs",
-  "categoryLowerLegs": "Calves / Lower legs",
-  "categoryBack": "Back",
-  "categoryChest": "Chest",
-  "categoryShoulders": "Shoulders",
-  "categoryCardio": "Cardio",
-  "categoryNeck": "Neck",
-  "equipmentBodyWeight": "Body weight",
-  "equipmentDumbbell": "Dumbbell",
-  "equipmentBarbell": "Barbell",
-  "equipmentCable": "Cable machine",
-  "equipmentLeverageMachine": "Leverage machine",
-  "equipmentBand": "Resistance band",
-  "equipmentSmithMachine": "Smith machine",
-  "equipmentKettlebell": "Kettlebell",
-  "equipmentWeighted": "Added weight",
-  "equipmentStabilityBall": "Stability ball",
-  "equipmentEzBarbell": "EZ bar",
-  "scheduleTitle": "Schedule",
-  "scheduleSubtitle": "Plan and track your workouts",
-  "scheduleEmpty": "No workouts planned for this day.",
-  "addScheduleTitle": "Add workout",
-  "markDone": "Mark as done",
-  "unmarkDone": "Mark as not done",
-  "delete": "Delete",
-  "setsReps": "{sets, plural, =1{1 set} other{{sets} sets}} x {reps, plural, =1{1 rep} other{{reps} reps}}",
-  "@setsReps": {
-    "placeholders": {
-      "sets": {
-        "type": "int"
-      },
-      "reps": {
-        "type": "int"
-      }
-    }
-  },
-  "fieldExercise": "Exercise",
-  "pickExercise": "Choose an exercise",
-  "fieldDate": "Date",
-  "fieldTime": "Time",
-  "fieldSets": "Sets",
-  "fieldReps": "Reps",
-  "decreaseField": "Decrease {label}",
-  "@decreaseField": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "increaseField": "Increase {label}",
-  "@increaseField": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "saveSchedule": "Save",
-  "loadExercisesFailed": "Could not load the exercise list.",
-  "weekdayMon": "Mon",
-  "weekdayTue": "Tue",
-  "weekdayWed": "Wed",
-  "weekdayThu": "Thu",
-  "weekdayFri": "Fri",
-  "weekdaySat": "Sat",
-  "weekdaySun": "Sun",
-  "statsTitle": "Health & Stats",
-  "days7": "7 days",
-  "days30": "30 days",
-  "statSessions": "Workouts",
-  "statReps": "Reps",
-  "statMinutes": "Minutes",
-  "repsPerDay": "Reps per day",
-  "noSessionsInRange": "No workouts in this period",
-  "recentActivity": "Recent activity",
-  "noActivity": "No activity yet. Complete an exercise to see it here.",
-  "exerciseFallback": "Exercise {id}",
-  "@exerciseFallback": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
-  "activitySummary": "{sets, plural, =1{{reps} reps x 1 set} other{{reps} reps x {sets} sets}}",
-  "@activitySummary": {
-    "placeholders": {
-      "reps": {
-        "type": "int"
-      },
-      "sets": {
-        "type": "int"
-      }
-    }
-  },
-  "activitySummaryMinutes": "{sets, plural, =1{{reps} reps x 1 set - {minutes} min} other{{reps} reps x {sets} sets - {minutes} min}}",
-  "@activitySummaryMinutes": {
-    "placeholders": {
-      "reps": {
-        "type": "int"
-      },
-      "sets": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "loadWorkoutsError": "Could not load workout data: {error}",
-  "@loadWorkoutsError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "coachSuggestions": "Suggestions from your coach",
-  "actionEvent": "Action: {name}",
-  "@actionEvent": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "themeTooltip": "Appearance",
   "themeSystem": "Follow system",
   "themeLight": "Light",
@@ -204,26 +11,6 @@
   "languageSystem": "Follow system",
   "languageVi": "Tiếng Việt",
   "languageEn": "English",
-  "coachTitle": "AI Coach assistant",
-  "coachGreeting": "Hi! I'm your AI Coach. Ask me about exercises or say 'recommend a workout'!",
-  "coachConnError": "Sorry, a connection error occurred: {error}",
-  "@coachConnError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "coachRecorded": "AI Coach recorded your completed exercise!",
-  "coachSaveFailed": "Could not save the workout: {error}",
-  "@coachSaveFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "messageHint": "Type a message...",
   "send": "Send",
   "poseError": "Error: {error}",
   "@poseError": {
@@ -262,5 +49,606 @@
     }
   },
   "poseCameraFront": "Place the camera facing you head-on",
-  "poseCameraSide": "Place the camera at your side (side view)"
+  "poseCameraSide": "Place the camera at your side (side view)",
+  "kitWorkAddSchedule": "Add Schedule",
+  "kitWorkTime": "Time",
+  "kitWorkDetails": "Details Workout",
+  "kitWorkChooseWorkout": "Choose Workout",
+  "kitWorkUpperbody": "Upperbody",
+  "kitWorkDifficulty": "Difficulty",
+  "kitWorkBeginner": "Beginner",
+  "kitWorkCustomReps": "Custom Repetitions",
+  "kitWorkCustomWeights": "Custom Weights",
+  "kitWorkSave": "Save",
+  "kitWorkStep1Title": "Spread Your Arms",
+  "kitWorkStep1Detail": "To make the gestures feel more relaxed, stretch your arms as you start this movement. No bending of hands.",
+  "kitWorkStep2Title": "Rest at The Toe",
+  "kitWorkStep2Detail": "The basis of this movement is jumping. Now, what needs to be considered is that you have to use the tips of your feet",
+  "kitWorkStep3Title": "Adjust Foot Movement",
+  "kitWorkStep3Detail": "Jumping Jack is not just an ordinary jump. But, you also have to pay close attention to leg movements.",
+  "kitWorkStep4Title": "Clapping Both Hands",
+  "kitWorkStep4Detail": "This cannot be taken lightly. You see, without realizing it, the clapping of your hands helps you to keep your rhythm while doing the Jumping Jack",
+  "kitWorkEasyCalories": "Easy | 390 Calories Burn",
+  "kitWorkDescriptions": "Descriptions",
+  "kitWorkJumpingJackDesc": "A jumping jack, also known as a star jump and called a side-straddle hop in the US military, is a physical jumping exercise performed by jumping to a position with the legs spread wide A jumping jack, also known as a star jump and called a side-straddle hop in the US military, is a physical jumping exercise performed by jumping to a position with the legs spread wide",
+  "kitWorkReadMore": " Read More ...",
+  "kitWorkReadLess": " Read Less",
+  "kitWorkHowTo": "How To Do It",
+  "kitWorkSetsCount": "{n} Sets",
+  "@kitWorkSetsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitWorkCaloriesBurn": "{n} Calories Burn",
+  "@kitWorkCaloriesBurn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitWorkTimes": "times",
+  "kitWorkFullbody": "Fullbody Workout",
+  "kitWorkUpperbodyWorkout": "Upperbody Workout",
+  "kitWorkLowerbodyWorkout": "Lowerbody Workout",
+  "kitWorkAbWorkout": "Ab Workout",
+  "kitWorkTodayTime": "Today, 03:00pm",
+  "kitWorkJuneTime": "June 05, 02:00pm",
+  "kitWorkBarbell": "Barbell",
+  "kitWorkSkippingRope": "Skipping Rope",
+  "kitWorkBottle": "Bottle 1 Liters",
+  "kitWorkSetN": "Set {n}",
+  "@kitWorkSetN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitWorkWarmUp": "Warm Up",
+  "kitWorkJumpingJack": "Jumping Jack",
+  "kitWorkSkipping": "Skipping",
+  "kitWorkSquats": "Squats",
+  "kitWorkArmRaises": "Arm Raises",
+  "kitWorkRestDrink": "Rest and Drink",
+  "kitWorkScheduleWorkout": "Schedule Workout",
+  "kitWorkYoullNeed": "You'll Need",
+  "kitWorkItemsCount": "{n} Items",
+  "@kitWorkItemsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitWorkExercises": "Exercises",
+  "kitWorkStartWorkout": "Start Workout",
+  "kitWorkExercisesCount": "{n} Exercises",
+  "@kitWorkExercisesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitWorkMinsShort": "{n}mins",
+  "@kitWorkMinsShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitWorkTrackerTitle": "Workout Tracker",
+  "kitWorkMinsAgo": "{n} mins ago",
+  "@kitWorkMinsAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitWorkDailySchedule": "Daily Workout Schedule",
+  "kitWorkCheck": "Check",
+  "kitWorkUpcoming": "Upcoming Workout",
+  "kitWorkSeeMore": "See More",
+  "kitWorkWhatTrain": "What Do You Want to Train",
+  "kitWorkDaySun": "Sun",
+  "kitWorkDayMon": "Mon",
+  "kitWorkDayTue": "Tue",
+  "kitWorkDayWed": "Wed",
+  "kitWorkDayThu": "Thu",
+  "kitWorkDayFri": "Fri",
+  "kitWorkDaySat": "Sat",
+  "kitWorkScheduleTitle": "Workout Schedule",
+  "kitWorkMarkDone": "Mark Done",
+  "kitActTitle": "Activity Tracker",
+  "kitActTodayTarget": "Today Target",
+  "kitActWater": "Water Intake",
+  "kitActSteps": "Foot Steps",
+  "kitActProgress": "Activity Progress",
+  "kitActWeekly": "Weekly",
+  "kitActMonthly": "Monthly",
+  "kitActLatestWorkout": "Latest Workout",
+  "kitActSeeMore": "See More",
+  "kitActDrinkWater": "Drinking 300ml Water",
+  "kitActSnack": "Eat Snack (Fitbar)",
+  "kitActMinAgo": "About 1 minutes ago",
+  "kitActHoursAgo": "About 3 hours ago",
+  "kitActDaySun": "Sun",
+  "kitActDayMon": "Mon",
+  "kitActDayTue": "Tue",
+  "kitActDayWed": "Wed",
+  "kitActDayThu": "Thu",
+  "kitActDayFri": "Fri",
+  "kitActDaySat": "Sat",
+  "kitActLongMon": "Monday",
+  "kitActLongTue": "Tuesday",
+  "kitActLongWed": "Wednesday",
+  "kitActLongThu": "Thursday",
+  "kitActLongFri": "Friday",
+  "kitActLongSat": "Saturday",
+  "kitActLongSun": "Sunday",
+  "kitNotifTitle": "Notification",
+  "kitNotif1": "Hey, it’s time for lunch",
+  "kitNotif1Time": "About 1 minutes ago",
+  "kitNotif2": "Don’t miss your lowerbody workout",
+  "kitNotif3": "Hey, let’s add some meals for your b",
+  "kitNotifHoursAgo": "About 3 hours ago",
+  "kitNotif4": "Congratulations, You have finished A..",
+  "kitNotif4Time": "29 May",
+  "kitNotif6": "Ups, You have missed your Lowerbo...",
+  "kitNotifApr8": "8 April",
+  "kitFinishedTitle": "Congratulations, You Have Finished Your Workout",
+  "kitFinishedQuote": "Exercises is king and nutrition is queen. Combine the two and you will have a kingdom",
+  "kitFinishedBack": "Back To Home",
+  "kitTabHome": "Home",
+  "kitTabActivity": "Activity",
+  "kitTabPhoto": "Photo",
+  "kitTabProfile": "Profile",
+  "kitTabWorkoutTracker": "Workout Tracker",
+  "kitTabMealPlanner": "Meal Planner",
+  "kitTabSleepTracker": "Sleep Tracker",
+  "kitOnbTitle1": "Track Your Goal",
+  "kitOnbSub1": "Don't worry if you have trouble determining your goals, We can help you determine your goals and track your goals",
+  "kitOnbTitle2": "Get Burn",
+  "kitOnbSub2": "Let’s keep burning, to achive yours goals, it hurts only temporarily, if you give up now you will be in pain forever",
+  "kitOnbTitle3": "Eat Well",
+  "kitOnbSub3": "Let's start a healthy lifestyle with us, we can determine your diet every day. healthy eating is fun",
+  "kitOnbTitle4": "Improve Sleep\nQuality",
+  "kitOnbSub4": "Improve the quality of your sleep with us, good quality sleep can bring a good mood in the morning",
+  "kitOnbFitness": "Fitness",
+  "kitOnbTagline": "Everybody Can Train",
+  "kitOnbGetStarted": "Get Started",
+  "kitCommonSelect": "Select",
+  "kitCommonView": "View",
+  "kitCommonViewMore": "View More",
+  "kitCommonToday": "Today",
+  "kitCommonTomorrow": "Tomorrow",
+  "kitCommonYesterday": "Yesterday",
+  "kitAuthHey": "Hey there,",
+  "kitAuthWelcomeBack": "Welcome Back",
+  "kitAuthEmail": "Email",
+  "kitAuthPassword": "Password",
+  "kitAuthForgot": "Forgot your password?",
+  "kitAuthLogin": "Login",
+  "kitAuthOr": "  Or  ",
+  "kitAuthNoAccount": "Don’t have an account yet? ",
+  "kitAuthRegister": "Register",
+  "kitAuthCreate": "Create an Account",
+  "kitAuthFirstName": "First Name",
+  "kitAuthLastName": "Last Name",
+  "kitAuthTerms": "By continuing you accept our Privacy Policy and\nTerm of Use",
+  "kitAuthHaveAccount": "Already have an account? ",
+  "kitAuthCompleteTitle": "Let’s complete your profile",
+  "kitAuthCompleteSub": "It will help us to know more about you!",
+  "kitAuthMale": "Male",
+  "kitAuthFemale": "Female",
+  "kitAuthChooseGender": "Choose Gender",
+  "kitAuthDob": "Date of Birth",
+  "kitAuthWeight": "Your Weight",
+  "kitAuthHeight": "Your Height",
+  "kitAuthKg": "KG",
+  "kitAuthCm": "CM",
+  "kitAuthNext": "Next >",
+  "kitAuthWelcomeName": "Welcome, Stefani",
+  "kitAuthAllSet": "You are all set now, let’s reach your\ngoals together with us",
+  "kitAuthGoHome": "Go To Home",
+  "kitAuthGoal1": "Improve Shape",
+  "kitAuthGoal1Sub": "I have a low amount of body fat\nand need / want to build more\nmuscle",
+  "kitAuthGoal2": "Lean & Tone",
+  "kitAuthGoal2Sub": "I’m “skinny fat”. look thin but have\nno shape. I want to add learn\nmuscle in the right way",
+  "kitAuthGoal3": "Lose a Fat",
+  "kitAuthGoal3Sub": "I have over 20 lbs to lose. I want to\ndrop all this fat and gain muscle\nmass",
+  "kitAuthGoalQ": "What is your goal ?",
+  "kitAuthGoalHelp": "It will help us to choose a best\nprogram for you",
+  "kitAuthConfirm": "Confirm",
+  "kitCommonStep": "Step {no}",
+  "@kitCommonStep": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "kitMealPlannerTitle": "Meal Planner",
+  "kitMealNutritions": "Meal Nutritions",
+  "kitMealWeekly": "Weekly",
+  "kitMealMonthly": "Monthly",
+  "kitMealMinsAgo": "{n} mins ago",
+  "@kitMealMinsAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitMealDailySchedule": "Daily Meal Schedule",
+  "kitMealCheck": "Check",
+  "kitMealTodayMeals": "Today Meals",
+  "kitMealBreakfast": "Breakfast",
+  "kitMealLunch": "Lunch",
+  "kitMealDinner": "Dinner",
+  "kitMealSnack": "Snack",
+  "kitMealSnacks": "Snacks",
+  "kitMealDessert": "Dessert",
+  "kitMealFoodsCount": "{n}+ Foods",
+  "@kitMealFoodsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitMealFindSomething": "Find Something to Eat",
+  "kitMealSun": "Sun",
+  "kitSleepSun": "Sun",
+  "kitMealMon": "Mon",
+  "kitSleepMon": "Mon",
+  "kitMealTue": "Tue",
+  "kitSleepTue": "Tue",
+  "kitMealWed": "Wed",
+  "kitSleepWed": "Wed",
+  "kitMealThu": "Thu",
+  "kitSleepThu": "Thu",
+  "kitMealFri": "Fri",
+  "kitSleepFri": "Fri",
+  "kitMealSat": "Sat",
+  "kitSleepSat": "Sat",
+  "kitMealSearchPancake": "Search Pancake",
+  "kitMealCategory": "Category",
+  "kitMealRecommendation": "Recommendation\nfor Diet",
+  "kitMealPopular": "Popular",
+  "kitMealScheduleTitle": "Meal Schedule",
+  "kitMealItemsCalories": "{n} Items | {cal} calories",
+  "@kitMealItemsCalories": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "cal": {
+        "type": "int"
+      }
+    }
+  },
+  "kitMealTodayNutritions": "Today Meal Nutritions",
+  "kitMealCalories": "Calories",
+  "kitMealProteins": "Proteins",
+  "kitMealFats": "Fats",
+  "kitMealCarbo": "Carbo",
+  "kitFoodSalmonNigiri": "Salmon Nigiri",
+  "kitFoodLowfatMilk": "Lowfat Milk",
+  "kitFoodSalad": "Salad",
+  "kitFoodCake": "Cake",
+  "kitFoodPie": "Pie",
+  "kitFoodSmoothies": "Smoothies",
+  "kitFoodBlueberryPancake": "Blueberry Pancake",
+  "kitFoodHoneyPancake": "Honey Pancake",
+  "kitFoodCanaiBread": "Canai Bread",
+  "kitFoodMedium": "Medium",
+  "kitFoodEasy": "Easy",
+  "kitFoodCoffee": "Coffee",
+  "kitFoodChickenSteak": "Chicken Steak",
+  "kitFoodMilk": "Milk",
+  "kitFoodOrange": "Orange",
+  "kitFoodApplePie": "Apple Pie",
+  "kitFoodOatmeal": "Oatmeal",
+  "kitFoodWheatFlour": "Wheat Flour",
+  "kitFoodSugar": "Sugar",
+  "kitFoodBakingSoda": "Baking Soda",
+  "kitFoodEggs": "Eggs",
+  "kitFoodNutrition": "Nutrition",
+  "kitFoodDescriptions": "Descriptions",
+  "kitFoodReadMore": "Read More ...",
+  "kitFoodReadLess": "Read Less",
+  "kitFoodIngredientsTitle": "Ingredients That You\nWill Need",
+  "kitFoodStepByStep": "Step by Step",
+  "kitFoodStep1": "Prepare all of the ingredients that needed",
+  "kitFoodStep2": "Mix flour, sugar, salt, and baking powder",
+  "kitFoodStep3": "In a separate bowl, mix the eggs and liquid milk until blended",
+  "kitFoodStep4": "Pour the egg and milk mixture into the dry ingredients and stir until smooth",
+  "kitFoodDescription": "Pancakes are a favorite breakfast for many people, and who can resist them? Especially with a splash of real honey on top, everyone loves that! Besides being delicious, they are quick to make and easy to customize with your favorite toppings.",
+  "kitFoodMins": "{n}mins",
+  "@kitFoodMins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodFats": "{n}g fats",
+  "@kitFoodFats": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodProteins": "{n}g proteins",
+  "@kitFoodProteins": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodCarbo": "{n}g carbo",
+  "@kitFoodCarbo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodGrams": "{n}grm",
+  "@kitFoodGrams": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodTbsp": "{n} tbsp",
+  "@kitFoodTbsp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodTsp": "{n}tsp",
+  "@kitFoodTsp": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodEggCount": "{n} items",
+  "@kitFoodEggCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodItemsHeader": "{n} Items",
+  "@kitFoodItemsHeader": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodStepsHeader": "{n} Steps",
+  "@kitFoodStepsHeader": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitFoodBy": "by {name}",
+  "@kitFoodBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kitFoodAddToMeal": "Add to {meal} Meal",
+  "@kitFoodAddToMeal": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "kitSleepTrackerTitle": "Sleep Tracker",
+  "kitSleepHours": "{n, plural, =1{1 hour} other{{n} hours}}",
+  "@kitSleepHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitSleepLastNight": "Last Night Sleep",
+  "kitSleepLastNightValue": "8h 20m",
+  "kitSleepDaily": "Daily Sleep Schedule",
+  "kitSleepCheck": "Check",
+  "kitSleepTodaySchedule": "Today Schedule",
+  "kitSleepBedtime": "Bedtime",
+  "kitSleepAlarm": "Alarm",
+  "kitSleepInDuration": "in {h}hours {m}minutes",
+  "@kitSleepInDuration": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "kitSleepHm": "{h}hours {m}minutes",
+  "@kitSleepHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "kitSleepScheduleTitle": "Sleep Schedule",
+  "kitSleepIdeal": "Ideal Hours for Sleep",
+  "kitSleepLearnMore": "Learn More",
+  "kitSleepYourSchedule": "Your Schedule",
+  "kitSleepTonight": "You will get {h}hours {m}minutes\nfor tonight",
+  "@kitSleepTonight": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "kitSleepAddAlarm": "Add Alarm",
+  "kitSleepHoursOfSleep": "Hours of sleep",
+  "kitSleepRepeat": "Repeat",
+  "kitSleepMonToFri": "Mon to Fri",
+  "kitSleepVibrate": "Vibrate When Alarm Sound",
+  "kitSleepAdd": "Add",
+  "kitPhotoTitle": "Progress Photo",
+  "kitPhotoReminder": "Reminder!",
+  "kitPhotoNext": "Next Photos Fall On July 08",
+  "kitPhotoTrack": "Track Your Progress Each\nMonth With Photo",
+  "kitPhotoLearnMore": "Learn More",
+  "kitPhotoCompareMy": "Compare my Photo",
+  "kitPhotoCompare": "Compare",
+  "kitPhotoGallery": "Gallery",
+  "kitPhotoSeeMore": "See more",
+  "kitPhotoDate1": "2 June",
+  "kitPhotoDate2": "5 May",
+  "kitPhotoComparison": "Comparison",
+  "kitPhotoSelectMonth1": "Select Month 1",
+  "kitPhotoSelectMonth2": "Select Month 2",
+  "kitPhotoSelectMonth": "Select Month",
+  "kitPhotoResult": "Result",
+  "kitPhotoPhoto": "Photo",
+  "kitPhotoStatistic": "Statistic",
+  "kitPhotoAvgProgress": "Average Progress",
+  "kitPhotoGood": "Good",
+  "kitPhotoFront": "Front Facing",
+  "kitPhotoBack": "Back Facing",
+  "kitPhotoLeft": "Left Facing",
+  "kitPhotoRight": "Right Facing",
+  "kitPhotoLoseWeight": "Lose Weight",
+  "kitPhotoHeight": "Height Increase",
+  "kitPhotoMuscle": "Muscle Mass Increase",
+  "kitPhotoAbs": "Abs",
+  "kitPhotoBackHome": "Back to Home",
+  "kitPhotoMinsAgo": "{n} mins ago",
+  "@kitPhotoMinsAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitPhotoMonth1": "January",
+  "kitPhotoMs1": "Jan",
+  "kitPhotoMonth2": "February",
+  "kitPhotoMs2": "Feb",
+  "kitPhotoMonth3": "March",
+  "kitPhotoMs3": "Mar",
+  "kitPhotoMonth4": "April",
+  "kitPhotoMs4": "Apr",
+  "kitPhotoMonth5": "May",
+  "kitPhotoMs5": "May",
+  "kitPhotoMonth6": "June",
+  "kitPhotoMs6": "Jun",
+  "kitPhotoMonth7": "July",
+  "kitPhotoMs7": "Jul",
+  "kitPhotoMonth8": "August",
+  "kitPhotoMonth9": "September",
+  "kitPhotoMonth10": "October",
+  "kitPhotoMonth11": "November",
+  "kitPhotoMonth12": "December",
+  "kitHomeWelcomeBack": "Welcome Back,",
+  "kitHomeBmi": "BMI (Body Mass Index)",
+  "kitHomeNormalWeight": "You have a normal weight",
+  "kitHomeTodayTarget": "Today Target",
+  "kitHomeCheck": "Check",
+  "kitHomeActivityStatus": "Activity Status",
+  "kitHomeHeartRate": "Heart Rate",
+  "kitHomeWaterIntake": "Water Intake",
+  "kitHomeWaterTotal": "4 Liters",
+  "kitHomeRealtime": "Real time updates",
+  "kitHomeWaterNow": "4pm - now",
+  "kitHomeSleep": "Sleep",
+  "kitHomeSleepValue": "8h 20m",
+  "kitHomeCalories": "Calories",
+  "kitHomeCalLeft": "230kCal\nleft",
+  "kitHomeWorkoutProgress": "Workout Progress",
+  "kitHomeWeekly": "Weekly",
+  "kitHomeMonthly": "Monthly",
+  "kitHomeLatestWorkout": "Latest Workout",
+  "kitHomeSeeMore": "See More",
+  "kitHomeWorkoutFull": "Full Body Workout",
+  "kitHomeWorkoutLower": "Lower Body Workout",
+  "kitHomeWorkoutAb": "Ab Workout",
+  "kitHomeSun": "Sun",
+  "kitHomeMon": "Mon",
+  "kitHomeTue": "Tue",
+  "kitHomeWed": "Wed",
+  "kitHomeThu": "Thu",
+  "kitHomeFri": "Fri",
+  "kitHomeSat": "Sat",
+  "kitHomeMinsAgo": "{n} mins ago",
+  "@kitHomeMinsAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kitCommonWorkoutMeta": "{kcal} Calories Burn | {time}minutes",
+  "@kitCommonWorkoutMeta": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kitProfilePersonal": "Personal Data",
+  "kitProfileAchievement": "Achievement",
+  "kitProfileActivityHistory": "Activity History",
+  "kitProfileWorkoutProgress": "Workout Progress",
+  "kitProfileContact": "Contact Us",
+  "kitProfilePrivacy": "Privacy Policy",
+  "kitProfileSetting": "Setting",
+  "kitProfileProgram": "Lose a Fat Program",
+  "kitProfileEdit": "Edit",
+  "kitProfileHeight": "Height",
+  "kitProfileWeight": "Weight",
+  "kitProfileAge": "Age",
+  "kitProfileAccount": "Account",
+  "kitProfileNotification": "Notification",
+  "kitProfilePopup": "Pop-up Notification",
+  "kitProfileOther": "Other",
+  "kitProfileLanguage": "Language",
+  "kitProfileLangSystem": "System",
+  "kitProfileLangVi": "Tiếng Việt",
+  "kitProfileLangEn": "English"
 }

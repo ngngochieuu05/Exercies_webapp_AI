@@ -1,5 +1,6 @@
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/view/workout_tracker/workour_detail_view.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,39 +16,45 @@ class WorkoutTrackerView extends StatefulWidget {
 }
 
 class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
-  List latestArr = [
+  List get latestArr {
+    final l = context.l10n;
+    return [
     {
       "image": "assets/kit/img/Workout1.png",
-      "title": "Fullbody Workout",
-      "time": "Today, 03:00pm"
+      "title": l.kitWorkFullbody,
+      "time": l.kitWorkTodayTime
     },
     {
       "image": "assets/kit/img/Workout2.png",
-      "title": "Upperbody Workout",
-      "time": "June 05, 02:00pm"
+      "title": l.kitWorkUpperbodyWorkout,
+      "time": l.kitWorkJuneTime
     },
   ];
+  }
 
-  List whatArr = [
+  List get whatArr {
+    final l = context.l10n;
+    return [
     {
       "image": "assets/kit/img/what_1.png",
-      "title": "Fullbody Workout",
-      "exercises": "11 Exercises",
-      "time": "32mins"
+      "title": l.kitWorkFullbody,
+      "exercises": l.kitWorkExercisesCount(11),
+      "time": l.kitWorkMinsShort(32)
     },
     {
       "image": "assets/kit/img/what_2.png",
-      "title": "Lowebody Workout",
-      "exercises": "12 Exercises",
-      "time": "40mins"
+      "title": l.kitWorkLowerbodyWorkout,
+      "exercises": l.kitWorkExercisesCount(12),
+      "time": l.kitWorkMinsShort(40)
     },
     {
       "image": "assets/kit/img/what_3.png",
-      "title": "AB Workout",
-      "exercises": "14 Exercises",
-      "time": "20mins"
+      "title": l.kitWorkAbWorkout,
+      "exercises": l.kitWorkExercisesCount(14),
+      "time": l.kitWorkMinsShort(20)
     }
   ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +91,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                 ),
               ),
               title: Text(
-                "Workout Tracker",
+                context.l10n.kitWorkTrackerTitle,
                 style: TextStyle(
                     color: TColor.white,
                     fontSize: 16,
@@ -174,7 +181,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                         getTooltipItems: (List<LineBarSpot> lineBarsSpot) {
                           return lineBarsSpot.map((lineBarSpot) {
                             return LineTooltipItem(
-                              "${lineBarSpot.x.toInt()} mins ago",
+                              context.l10n.kitWorkMinsAgo(lineBarSpot.x.toInt()),
                               const TextStyle(
                                 color: Colors.white,
                                 fontSize: 10,
@@ -257,7 +264,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Daily Workout Schedule",
+                          context.l10n.kitWorkDailySchedule,
                           style: TextStyle(
                               color: TColor.black,
                               fontSize: 14,
@@ -267,7 +274,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                           width: 70,
                           height: 25,
                           child: RoundButton(
-                            title: "Check",
+                            title: context.l10n.kitWorkCheck,
                             type: RoundButtonType.bgGradient,
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
@@ -292,7 +299,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Upcoming Workout",
+                        context.l10n.kitWorkUpcoming,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
@@ -301,7 +308,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                       TextButton(
                         onPressed: () {},
                         child: Text(
-                          "See More",
+                          context.l10n.kitWorkSeeMore,
                           style: TextStyle(
                               color: TColor.gray,
                               fontSize: 14,
@@ -326,7 +333,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "What Do You Want to Train",
+                        context.l10n.kitWorkWhatTrain,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
@@ -464,25 +471,25 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
     Widget text;
     switch (value.toInt()) {
       case 1:
-        text = Text('Sun', style: style);
+        text = Text(context.l10n.kitWorkDaySun, style: style);
         break;
       case 2:
-        text = Text('Mon', style: style);
+        text = Text(context.l10n.kitWorkDayMon, style: style);
         break;
       case 3:
-        text = Text('Tue', style: style);
+        text = Text(context.l10n.kitWorkDayTue, style: style);
         break;
       case 4:
-        text = Text('Wed', style: style);
+        text = Text(context.l10n.kitWorkDayWed, style: style);
         break;
       case 5:
-        text = Text('Thu', style: style);
+        text = Text(context.l10n.kitWorkDayThu, style: style);
         break;
       case 6:
-        text = Text('Fri', style: style);
+        text = Text(context.l10n.kitWorkDayFri, style: style);
         break;
       case 7:
-        text = Text('Sat', style: style);
+        text = Text(context.l10n.kitWorkDaySat, style: style);
         break;
       default:
         text = const Text('');

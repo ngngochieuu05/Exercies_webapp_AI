@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common_widget/on_boarding_page.dart';
 import 'package:exercies_app_vlm/kit/view/login/signup_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,29 +30,29 @@ class _OnBoardingViewState extends State<OnBoardingView> {
     });
   }
 
-  List pageArr = [
+  List get pageArr => [
     {
-      "title": "Track Your Goal",
+      "title": context.l10n.kitOnbTitle1,
       "subtitle":
-          "Don't worry if you have trouble determining your goals, We can help you determine your goals and track your goals",
+          context.l10n.kitOnbSub1,
       "image": "assets/kit/img/on_1.png"
     },
     {
-      "title": "Get Burn",
+      "title": context.l10n.kitOnbTitle2,
       "subtitle":
-          "Let’s keep burning, to achive yours goals, it hurts only temporarily, if you give up now you will be in pain forever",
+          context.l10n.kitOnbSub2,
       "image": "assets/kit/img/on_2.png"
     },
     {
-      "title": "Eat Well",
+      "title": context.l10n.kitOnbTitle3,
       "subtitle":
-          "Let's start a healthy lifestyle with us, we can determine your diet every day. healthy eating is fun",
+          context.l10n.kitOnbSub3,
       "image": "assets/kit/img/on_3.png"
     },
     {
-      "title": "Improve Sleep\nQuality",
+      "title": context.l10n.kitOnbTitle4,
       "subtitle":
-          "Improve the quality of your sleep with us, good quality sleep can bring a good mood in the morning",
+          context.l10n.kitOnbSub4,
       "image": "assets/kit/img/on_4.png"
     },
   ];

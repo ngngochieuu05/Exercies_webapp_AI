@@ -1,6 +1,6 @@
 import 'package:calendar_agenda/calendar_agenda.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:simple_animation_progress_bar/simple_animation_progress_bar.dart';
 
 import '../../common/colo_extension.dart';
 import '../../common_widget/meal_food_schedule_row.dart';
@@ -14,69 +14,73 @@ class MealScheduleView extends StatefulWidget {
 }
 
 class _MealScheduleViewState extends State<MealScheduleView> {
-  CalendarAgendaController _calendarAgendaControllerAppBar =
+  final CalendarAgendaController _calendarAgendaControllerAppBar =
       CalendarAgendaController();
 
   late DateTime _selectedDateAppBBar;
 
-  List breakfastArr = [
+  List get breakfastArr => [
     {
-      "name": "Honey Pancake",
+      "name": context.l10n.kitFoodHoneyPancake,
       "time": "07:00am",
-      "image": "assets/kit/img/honey_pan.png"
+      "image": "assets/kit/img/honey_pan.png",
     },
-    {"name": "Coffee", "time": "07:30am", "image": "assets/kit/img/coffee.png"},
+    {"name": context.l10n.kitFoodCoffee, "time": "07:30am", "image": "assets/kit/img/coffee.png"},
   ];
 
-  List lunchArr = [
+  List get lunchArr => [
     {
-      "name": "Chicken Steak",
+      "name": context.l10n.kitFoodChickenSteak,
       "time": "01:00pm",
-      "image": "assets/kit/img/chicken.png"
+      "image": "assets/kit/img/chicken.png",
     },
     {
-      "name": "Milk",
+      "name": context.l10n.kitFoodMilk,
       "time": "01:20pm",
-      "image": "assets/kit/img/glass-of-milk 1.png"
+      "image": "assets/kit/img/glass-of-milk 1.png",
     },
   ];
-  List snacksArr = [
-    {"name": "Orange", "time": "04:30pm", "image": "assets/kit/img/orange.png"},
+  List get snacksArr => [
+    {"name": context.l10n.kitFoodOrange, "time": "04:30pm", "image": "assets/kit/img/orange.png"},
     {
-      "name": "Apple Pie",
+      "name": context.l10n.kitFoodApplePie,
       "time": "04:40pm",
-      "image": "assets/kit/img/apple_pie.png"
+      "image": "assets/kit/img/apple_pie.png",
     },
   ];
-  List dinnerArr = [
-    {"name": "Salad", "time": "07:10pm", "image": "assets/kit/img/salad.png"},
-    {"name": "Oatmeal", "time": "08:10pm", "image": "assets/kit/img/oatmeal.png"},
+  List get dinnerArr => [
+    {"name": context.l10n.kitFoodSalad, "time": "07:10pm", "image": "assets/kit/img/salad.png"},
+    {
+      "name": context.l10n.kitFoodOatmeal,
+      "time": "08:10pm",
+      "image": "assets/kit/img/oatmeal.png",
+    },
   ];
 
-  List nutritionArr = [
+  List get nutritionArr => [
     {
-      "title": "Calories",
+      "title": context.l10n.kitMealCalories,
       "image": "assets/kit/img/burn.png",
       "unit_name": "kCal",
       "value": "350",
       "max_value": "500",
     },
     {
-      "title": "Proteins",
+      "title": context.l10n.kitMealProteins,
       "image": "assets/kit/img/proteins.png",
       "unit_name": "g",
       "value": "300",
       "max_value": "1000",
     },
     {
-      "title": "Fats",
+      "title": context.l10n.kitMealFats,
       "image": "assets/kit/img/egg.png",
       "unit_name": "g",
       "value": "140",
       "max_value": "1000",
     },
     {
-      "title": "Carbo",
+      "title": context.l10n.kitMealCarbo,
       "image": "assets/kit/img/carbo.png",
       "unit_name": "g",
       "value": "140",
@@ -108,8 +112,9 @@ class _MealScheduleViewState extends State<MealScheduleView> {
             width: 40,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-                color: TColor.lightGray,
-                borderRadius: BorderRadius.circular(10)),
+              color: TColor.lightGray,
+              borderRadius: BorderRadius.circular(10),
+            ),
             child: Image.asset(
               "assets/kit/img/black_btn.png",
               width: 15,
@@ -119,9 +124,12 @@ class _MealScheduleViewState extends State<MealScheduleView> {
           ),
         ),
         title: Text(
-          "Meal  Schedule",
+          context.l10n.kitMealScheduleTitle,
           style: TextStyle(
-              color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
+            color: TColor.black,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         actions: [
           InkWell(
@@ -132,8 +140,9 @@ class _MealScheduleViewState extends State<MealScheduleView> {
               width: 40,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                  color: TColor.lightGray,
-                  borderRadius: BorderRadius.circular(10)),
+                color: TColor.lightGray,
+                borderRadius: BorderRadius.circular(10),
+              ),
               child: Image.asset(
                 "assets/kit/img/more_btn.png",
                 width: 15,
@@ -141,7 +150,7 @@ class _MealScheduleViewState extends State<MealScheduleView> {
                 fit: BoxFit.contain,
               ),
             ),
-          )
+          ),
         ],
       ),
       backgroundColor: TColor.white,
@@ -153,19 +162,21 @@ class _MealScheduleViewState extends State<MealScheduleView> {
             appbar: false,
             selectedDayPosition: SelectedDayPosition.center,
             leading: IconButton(
-                onPressed: () {},
-                icon: Image.asset(
-                  "assets/kit/img/ArrowLeft.png",
-                  width: 15,
-                  height: 15,
-                )),
+              onPressed: () {},
+              icon: Image.asset(
+                "assets/kit/img/ArrowLeft.png",
+                width: 15,
+                height: 15,
+              ),
+            ),
             training: IconButton(
-                onPressed: () {},
-                icon: Image.asset(
-                  "assets/kit/img/ArrowRight.png",
-                  width: 15,
-                  height: 15,
-                )),
+              onPressed: () {},
+              icon: Image.asset(
+                "assets/kit/img/ArrowRight.png",
+                width: 15,
+                height: 15,
+              ),
+            ),
             weekDay: WeekDay.short,
             dayNameFontSize: 12,
             dayNumberFontSize: 16,
@@ -192,173 +203,169 @@ class _MealScheduleViewState extends State<MealScheduleView> {
               height: double.maxFinite,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                    colors: TColor.primaryG,
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter),
+                  colors: TColor.primaryG,
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
                 borderRadius: BorderRadius.circular(10.0),
               ),
             ),
           ),
           Expanded(
-              child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "BreakFast",
-                        style: TextStyle(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.l10n.kitMealBreakfast,
+                          style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      TextButton(
-                        onPressed: () {},
-                        child: Text(
-                          "${breakfastArr.length} Items | 230 calories",
-                          style: TextStyle(color: TColor.gray, fontSize: 12),
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      )
-                    ],
+                        TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            context.l10n.kitMealItemsCalories(breakfastArr.length, 230),
+                            style: TextStyle(color: TColor.gray, fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                ListView.builder(
+                  ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemCount: breakfastArr.length,
                     itemBuilder: (context, index) {
                       var mObj = breakfastArr[index] as Map? ?? {};
-                      return MealFoodScheduleRow(
-                        mObj: mObj,
-                        index: index,
-                      );
-                    }),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Lunch",
-                        style: TextStyle(
+                      return MealFoodScheduleRow(mObj: mObj, index: index);
+                    },
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.l10n.kitMealLunch,
+                          style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      TextButton(
-                        onPressed: () {},
-                        child: Text(
-                          "${lunchArr.length} Items | 500 calories",
-                          style: TextStyle(color: TColor.gray, fontSize: 12),
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      )
-                    ],
+                        TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            context.l10n.kitMealItemsCalories(lunchArr.length, 500),
+                            style: TextStyle(color: TColor.gray, fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                ListView.builder(
+                  ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemCount: lunchArr.length,
                     itemBuilder: (context, index) {
                       var mObj = lunchArr[index] as Map? ?? {};
-                      return MealFoodScheduleRow(
-                        mObj: mObj,
-                        index: index,
-                      );
-                    }),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Snacks",
-                        style: TextStyle(
+                      return MealFoodScheduleRow(mObj: mObj, index: index);
+                    },
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.l10n.kitMealSnacks,
+                          style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      TextButton(
-                        onPressed: () {},
-                        child: Text(
-                          "${snacksArr.length} Items | 140 calories",
-                          style: TextStyle(color: TColor.gray, fontSize: 12),
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      )
-                    ],
+                        TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            context.l10n.kitMealItemsCalories(snacksArr.length, 140),
+                            style: TextStyle(color: TColor.gray, fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                ListView.builder(
+                  ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemCount: snacksArr.length,
                     itemBuilder: (context, index) {
                       var mObj = snacksArr[index] as Map? ?? {};
-                      return MealFoodScheduleRow(
-                        mObj: mObj,
-                        index: index,
-                      );
-                    }),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Dinner",
-                        style: TextStyle(
+                      return MealFoodScheduleRow(mObj: mObj, index: index);
+                    },
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.l10n.kitMealDinner,
+                          style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      TextButton(
-                        onPressed: () {},
-                        child: Text(
-                          "${dinnerArr.length} Items | 120 calories",
-                          style: TextStyle(color: TColor.gray, fontSize: 12),
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      )
-                    ],
+                        TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            context.l10n.kitMealItemsCalories(dinnerArr.length, 120),
+                            style: TextStyle(color: TColor.gray, fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                ListView.builder(
+                  ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemCount: dinnerArr.length,
                     itemBuilder: (context, index) {
                       var mObj = dinnerArr[index] as Map? ?? {};
-                      return MealFoodScheduleRow(
-                        mObj: mObj,
-                        index: index,
-                      );
-                    }),
-                SizedBox(
-                  height: media.width * 0.05,
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Today Meal Nutritions",
-                        style: TextStyle(
+                      return MealFoodScheduleRow(mObj: mObj, index: index);
+                    },
+                  ),
+                  SizedBox(height: media.width * 0.05),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          context.l10n.kitMealTodayNutritions,
+                          style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
-                            fontWeight: FontWeight.w700),
-                      ),
-                    ],
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                ListView.builder(
+                  ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 15),
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
@@ -366,16 +373,14 @@ class _MealScheduleViewState extends State<MealScheduleView> {
                     itemBuilder: (context, index) {
                       var nObj = nutritionArr[index] as Map? ?? {};
 
-                      return NutritionRow(
-                        nObj: nObj,
-                      );
-                    }),
-                SizedBox(
-                  height: media.width * 0.05,
-                )
-              ],
+                      return NutritionRow(nObj: nObj);
+                    },
+                  ),
+                  SizedBox(height: media.width * 0.05),
+                ],
+              ),
             ),
-          ))
+          ),
         ],
       ),
     );

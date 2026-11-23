@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/locale_mode.dart';
 import '../../common/colo_extension.dart';
 import '../../common_widget/latest_activity_row.dart';
 import '../../common_widget/today_target_cell.dart';
@@ -15,18 +16,21 @@ class ActivityTrackerView extends StatefulWidget {
 class _ActivityTrackerViewState extends State<ActivityTrackerView> {
     int touchedIndex = -1;
 
-  List latestArr = [
+  List get latestArr {
+    final l = context.l10n;
+    return [
     {
       "image": "assets/kit/img/pic_4.png",
-      "title": "Drinking 300ml Water",
-      "time": "About 1 minutes ago"
+      "title": l.kitActDrinkWater,
+      "time": l.kitActMinAgo
     },
     {
       "image": "assets/kit/img/pic_5.png",
-      "title": "Eat Snack (Fitbar)",
-      "time": "About 3 hours ago"
+      "title": l.kitActSnack,
+      "time": l.kitActHoursAgo
     },
   ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +61,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
           ),
         ),
         title: Text(
-          "Activity Tracker",
+          context.l10n.kitActTitle,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -104,7 +108,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Today Target",
+                          context.l10n.kitActTodayTarget,
                           style: TextStyle(
                               color: TColor.black,
                               fontSize: 14,
@@ -142,13 +146,13 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                     const SizedBox(
                       height: 15,
                     ),
-                    const Row(
+                    Row(
                       children: [
                         Expanded(
                           child: TodayTargetCell(
                             icon: "assets/kit/img/water.png",
                             value: "8L",
-                            title: "Water Intake",
+                            title: context.l10n.kitActWater,
                           ),
                         ),
                         SizedBox(
@@ -158,7 +162,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                           child: TodayTargetCell(
                             icon: "assets/kit/img/foot.png",
                             value: "2400",
-                            title: "Foot Steps",
+                            title: context.l10n.kitActSteps,
                           ),
                         ),
                       ],
@@ -173,7 +177,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Activity  Progress",
+                    context.l10n.kitActProgress,
                     style: TextStyle(
                         color: TColor.black,
                         fontSize: 16,
@@ -188,7 +192,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                       ),
                       child: DropdownButtonHideUnderline(
                         child: DropdownButton(
-                          items: ["Weekly", "Monthly"]
+                          items: [context.l10n.kitActWeekly, context.l10n.kitActMonthly]
                               .map((name) => DropdownMenuItem(
                                     value: name,
                                     child: Text(
@@ -201,7 +205,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                           onChanged: (value) {},
                           icon: Icon(Icons.expand_more, color: TColor.white),
                           hint: Text(
-                            "Weekly",
+                            context.l10n.kitActWeekly,
                             textAlign: TextAlign.center,
                             style: TextStyle(color: TColor.white, fontSize: 12),
                           ),
@@ -235,25 +239,25 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                         String weekDay;
                         switch (group.x) {
                           case 0:
-                            weekDay = 'Monday';
+                            weekDay = context.l10n.kitActLongMon;
                             break;
                           case 1:
-                            weekDay = 'Tuesday';
+                            weekDay = context.l10n.kitActLongTue;
                             break;
                           case 2:
-                            weekDay = 'Wednesday';
+                            weekDay = context.l10n.kitActLongWed;
                             break;
                           case 3:
-                            weekDay = 'Thursday';
+                            weekDay = context.l10n.kitActLongThu;
                             break;
                           case 4:
-                            weekDay = 'Friday';
+                            weekDay = context.l10n.kitActLongFri;
                             break;
                           case 5:
-                            weekDay = 'Saturday';
+                            weekDay = context.l10n.kitActLongSat;
                             break;
                           case 6:
-                            weekDay = 'Sunday';
+                            weekDay = context.l10n.kitActLongSun;
                             break;
                           default:
                             throw Error();
@@ -329,7 +333,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Latest Workout",
+                    context.l10n.kitActLatestWorkout,
                     style: TextStyle(
                         color: TColor.black,
                         fontSize: 16,
@@ -338,7 +342,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                   TextButton(
                     onPressed: () {},
                     child: Text(
-                      "See More",
+                      context.l10n.kitActSeeMore,
                       style: TextStyle(
                           color: TColor.gray,
                           fontSize: 14,
@@ -375,25 +379,25 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
     Widget text;
     switch (value.toInt()) {
       case 0:
-        text =  Text('Sun', style: style);
+        text =  Text(context.l10n.kitActDaySun, style: style);
         break;
       case 1:
-        text =  Text('Mon', style: style);
+        text =  Text(context.l10n.kitActDayMon, style: style);
         break;
       case 2:
-        text =  Text('Tue', style: style);
+        text =  Text(context.l10n.kitActDayTue, style: style);
         break;
       case 3:
-        text =  Text('Wed', style: style);
+        text =  Text(context.l10n.kitActDayWed, style: style);
         break;
       case 4:
-        text =  Text('Thu', style: style);
+        text =  Text(context.l10n.kitActDayThu, style: style);
         break;
       case 5:
-        text =  Text('Fri', style: style);
+        text =  Text(context.l10n.kitActDayFri, style: style);
         break;
       case 6:
-        text =  Text('Sat', style: style);
+        text =  Text(context.l10n.kitActDaySat, style: style);
         break;
       default:
         text =  Text('', style: style);

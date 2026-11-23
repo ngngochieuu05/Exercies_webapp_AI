@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,7 +77,7 @@ class FindEatCell extends StatelessWidget {
                   type: isEvent
                       ? RoundButtonType.bgGradient
                       : RoundButtonType.bgSGradient,
-                  title: "Select",
+                  title: context.l10n.kitCommonSelect,
                   onPressed: () {}),
             ),
           ),

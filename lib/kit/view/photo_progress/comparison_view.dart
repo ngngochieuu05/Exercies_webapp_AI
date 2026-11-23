@@ -1,6 +1,7 @@
 import 'package:exercies_app_vlm/kit/common_widget/icon_title_next_row.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/view/photo_progress/result_view.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
@@ -41,7 +42,7 @@ class _ComparisonViewState extends State<ComparisonView> {
           ),
         ),
         title: Text(
-          "Comparison",
+          context.l10n.kitPhotoComparison,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -73,8 +74,8 @@ class _ComparisonViewState extends State<ComparisonView> {
           children: [
             IconTitleNextRow(
                 icon: "assets/kit/img/date.png",
-                title: "Select Month 1",
-                time: "May",
+                title: context.l10n.kitPhotoSelectMonth1,
+                time: context.l10n.kitPhotoMonth5,
                 onPressed: () {},
                 color: TColor.lightGray),
             const SizedBox(
@@ -82,13 +83,13 @@ class _ComparisonViewState extends State<ComparisonView> {
             ),
             IconTitleNextRow(
                 icon: "assets/kit/img/date.png",
-                title: "Select Month 2",
-                time: "select Month",
+                title: context.l10n.kitPhotoSelectMonth2,
+                time: context.l10n.kitPhotoSelectMonth,
                 onPressed: () {},
                 color: TColor.lightGray),
             const Spacer(),
             RoundButton(
-                title: "Compare",
+                title: context.l10n.kitPhotoCompare,
                 onPressed: () {
                   Navigator.push(
                     context,

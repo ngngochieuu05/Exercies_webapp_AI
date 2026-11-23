@@ -1,0 +1,690 @@
+{
+ "kitMealPlannerTitle": {
+  "en": "Meal Planner",
+  "vi": "Kế hoạch bữa ăn"
+ },
+ "kitMealNutritions": {
+  "en": "Meal Nutritions",
+  "vi": "Dinh dưỡng bữa ăn"
+ },
+ "kitMealWeekly": {
+  "en": "Weekly",
+  "vi": "Hằng tuần"
+ },
+ "kitMealMonthly": {
+  "en": "Monthly",
+  "vi": "Hằng tháng"
+ },
+ "kitMealMinsAgo": {
+  "en": "{n} mins ago",
+  "vi": "{n} phút trước",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitMealDailySchedule": {
+  "en": "Daily Meal Schedule",
+  "vi": "Lịch bữa ăn hằng ngày"
+ },
+ "kitMealCheck": {
+  "en": "Check",
+  "vi": "Xem"
+ },
+ "kitMealTodayMeals": {
+  "en": "Today Meals",
+  "vi": "Bữa ăn hôm nay"
+ },
+ "kitMealBreakfast": {
+  "en": "Breakfast",
+  "vi": "Bữa sáng"
+ },
+ "kitMealLunch": {
+  "en": "Lunch",
+  "vi": "Bữa trưa"
+ },
+ "kitMealDinner": {
+  "en": "Dinner",
+  "vi": "Bữa tối"
+ },
+ "kitMealSnack": {
+  "en": "Snack",
+  "vi": "Bữa phụ"
+ },
+ "kitMealSnacks": {
+  "en": "Snacks",
+  "vi": "Bữa phụ"
+ },
+ "kitMealDessert": {
+  "en": "Dessert",
+  "vi": "Tráng miệng"
+ },
+ "kitMealFoodsCount": {
+  "en": "{n}+ Foods",
+  "vi": "{n}+ món ăn",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitMealFindSomething": {
+  "en": "Find Something to Eat",
+  "vi": "Tìm món để ăn"
+ },
+ "kitMealSun": {
+  "en": "Sun",
+  "vi": "CN"
+ },
+ "kitSleepSun": {
+  "en": "Sun",
+  "vi": "CN"
+ },
+ "kitMealMon": {
+  "en": "Mon",
+  "vi": "T2"
+ },
+ "kitSleepMon": {
+  "en": "Mon",
+  "vi": "T2"
+ },
+ "kitMealTue": {
+  "en": "Tue",
+  "vi": "T3"
+ },
+ "kitSleepTue": {
+  "en": "Tue",
+  "vi": "T3"
+ },
+ "kitMealWed": {
+  "en": "Wed",
+  "vi": "T4"
+ },
+ "kitSleepWed": {
+  "en": "Wed",
+  "vi": "T4"
+ },
+ "kitMealThu": {
+  "en": "Thu",
+  "vi": "T5"
+ },
+ "kitSleepThu": {
+  "en": "Thu",
+  "vi": "T5"
+ },
+ "kitMealFri": {
+  "en": "Fri",
+  "vi": "T6"
+ },
+ "kitSleepFri": {
+  "en": "Fri",
+  "vi": "T6"
+ },
+ "kitMealSat": {
+  "en": "Sat",
+  "vi": "T7"
+ },
+ "kitSleepSat": {
+  "en": "Sat",
+  "vi": "T7"
+ },
+ "kitMealSearchPancake": {
+  "en": "Search Pancake",
+  "vi": "Tìm bánh pancake"
+ },
+ "kitMealCategory": {
+  "en": "Category",
+  "vi": "Danh mục"
+ },
+ "kitMealRecommendation": {
+  "en": "Recommendation\nfor Diet",
+  "vi": "Gợi ý\ncho chế độ ăn"
+ },
+ "kitMealPopular": {
+  "en": "Popular",
+  "vi": "Phổ biến"
+ },
+ "kitMealScheduleTitle": {
+  "en": "Meal Schedule",
+  "vi": "Lịch bữa ăn"
+ },
+ "kitMealItemsCalories": {
+  "en": "{n} Items | {cal} calories",
+  "vi": "{n} món | {cal} kcal",
+  "placeholders": {
+   "n": "int",
+   "cal": "int"
+  }
+ },
+ "kitMealTodayNutritions": {
+  "en": "Today Meal Nutritions",
+  "vi": "Dinh dưỡng bữa ăn hôm nay"
+ },
+ "kitMealCalories": {
+  "en": "Calories",
+  "vi": "Calo"
+ },
+ "kitMealProteins": {
+  "en": "Proteins",
+  "vi": "Protein"
+ },
+ "kitMealFats": {
+  "en": "Fats",
+  "vi": "Chất béo"
+ },
+ "kitMealCarbo": {
+  "en": "Carbo",
+  "vi": "Tinh bột"
+ },
+ "kitFoodSalmonNigiri": {
+  "en": "Salmon Nigiri",
+  "vi": "Sushi cá hồi"
+ },
+ "kitFoodLowfatMilk": {
+  "en": "Lowfat Milk",
+  "vi": "Sữa ít béo"
+ },
+ "kitFoodSalad": {
+  "en": "Salad",
+  "vi": "Salad"
+ },
+ "kitFoodCake": {
+  "en": "Cake",
+  "vi": "Bánh ngọt"
+ },
+ "kitFoodPie": {
+  "en": "Pie",
+  "vi": "Bánh nướng"
+ },
+ "kitFoodSmoothies": {
+  "en": "Smoothies",
+  "vi": "Sinh tố"
+ },
+ "kitFoodBlueberryPancake": {
+  "en": "Blueberry Pancake",
+  "vi": "Bánh pancake việt quất"
+ },
+ "kitFoodHoneyPancake": {
+  "en": "Honey Pancake",
+  "vi": "Bánh pancake mật ong"
+ },
+ "kitFoodCanaiBread": {
+  "en": "Canai Bread",
+  "vi": "Bánh mì canai"
+ },
+ "kitFoodMedium": {
+  "en": "Medium",
+  "vi": "Vừa"
+ },
+ "kitFoodEasy": {
+  "en": "Easy",
+  "vi": "Dễ"
+ },
+ "kitFoodCoffee": {
+  "en": "Coffee",
+  "vi": "Cà phê"
+ },
+ "kitFoodChickenSteak": {
+  "en": "Chicken Steak",
+  "vi": "Bít tết gà"
+ },
+ "kitFoodMilk": {
+  "en": "Milk",
+  "vi": "Sữa"
+ },
+ "kitFoodOrange": {
+  "en": "Orange",
+  "vi": "Cam"
+ },
+ "kitFoodApplePie": {
+  "en": "Apple Pie",
+  "vi": "Bánh táo"
+ },
+ "kitFoodOatmeal": {
+  "en": "Oatmeal",
+  "vi": "Yến mạch"
+ },
+ "kitFoodWheatFlour": {
+  "en": "Wheat Flour",
+  "vi": "Bột mì"
+ },
+ "kitFoodSugar": {
+  "en": "Sugar",
+  "vi": "Đường"
+ },
+ "kitFoodBakingSoda": {
+  "en": "Baking Soda",
+  "vi": "Muối nở"
+ },
+ "kitFoodEggs": {
+  "en": "Eggs",
+  "vi": "Trứng"
+ },
+ "kitFoodNutrition": {
+  "en": "Nutrition",
+  "vi": "Dinh dưỡng"
+ },
+ "kitFoodDescriptions": {
+  "en": "Descriptions",
+  "vi": "Mô tả"
+ },
+ "kitFoodReadMore": {
+  "en": "Read More ...",
+  "vi": "Xem thêm ..."
+ },
+ "kitFoodReadLess": {
+  "en": "Read Less",
+  "vi": "Thu gọn"
+ },
+ "kitFoodIngredientsTitle": {
+  "en": "Ingredients That You\nWill Need",
+  "vi": "Nguyên liệu\nbạn cần chuẩn bị"
+ },
+ "kitFoodStepByStep": {
+  "en": "Step by Step",
+  "vi": "Từng bước thực hiện"
+ },
+ "kitFoodStep1": {
+  "en": "Prepare all of the ingredients that needed",
+  "vi": "Chuẩn bị đầy đủ các nguyên liệu cần thiết"
+ },
+ "kitFoodStep2": {
+  "en": "Mix flour, sugar, salt, and baking powder",
+  "vi": "Trộn bột mì, đường, muối và bột nở"
+ },
+ "kitFoodStep3": {
+  "en": "In a separate bowl, mix the eggs and liquid milk until blended",
+  "vi": "Trong một tô khác, trộn trứng với sữa tươi cho đến khi hòa quyện"
+ },
+ "kitFoodStep4": {
+  "en": "Pour the egg and milk mixture into the dry ingredients and stir until smooth",
+  "vi": "Đổ hỗn hợp trứng sữa vào hỗn hợp khô, khuấy đến khi mịn"
+ },
+ "kitFoodDescription": {
+  "en": "Pancakes are a favorite breakfast for many people, and who can resist them? Especially with a splash of real honey on top, everyone loves that! Besides being delicious, they are quick to make and easy to customize with your favorite toppings.",
+  "vi": "Pancake là món sáng được nhiều người yêu thích, ai mà không thích chứ? Nhất là khi rưới thêm mật ong thật lên trên, ai cũng mê! Ngoài hương vị thơm ngon, món này còn làm nhanh và dễ biến tấu với các loại topping bạn thích."
+ },
+ "kitFoodMins": {
+  "en": "{n}mins",
+  "vi": "{n} phút",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodFats": {
+  "en": "{n}g fats",
+  "vi": "{n}g chất béo",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodProteins": {
+  "en": "{n}g proteins",
+  "vi": "{n}g protein",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodCarbo": {
+  "en": "{n}g carbo",
+  "vi": "{n}g tinh bột",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodGrams": {
+  "en": "{n}grm",
+  "vi": "{n} g",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodTbsp": {
+  "en": "{n} tbsp",
+  "vi": "{n} muỗng canh",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodTsp": {
+  "en": "{n}tsp",
+  "vi": "{n} muỗng cà phê",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodEggCount": {
+  "en": "{n} items",
+  "vi": "{n} quả",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodItemsHeader": {
+  "en": "{n} Items",
+  "vi": "{n} nguyên liệu",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodStepsHeader": {
+  "en": "{n} Steps",
+  "vi": "{n} bước",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitFoodBy": {
+  "en": "by {name}",
+  "vi": "bởi {name}",
+  "placeholders": {
+   "name": "String"
+  }
+ },
+ "kitFoodAddToMeal": {
+  "en": "Add to {meal} Meal",
+  "vi": "Thêm vào {meal}",
+  "placeholders": {
+   "meal": "String"
+  }
+ },
+ "kitSleepTrackerTitle": {
+  "en": "Sleep Tracker",
+  "vi": "Theo dõi giấc ngủ"
+ },
+ "kitSleepHours": {
+  "en": "{n, plural, =1{1 hour} other{{n} hours}}",
+  "vi": "{n} giờ",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitSleepLastNight": {
+  "en": "Last Night Sleep",
+  "vi": "Giấc ngủ đêm qua"
+ },
+ "kitSleepLastNightValue": {
+  "en": "8h 20m",
+  "vi": "8 giờ 20 phút"
+ },
+ "kitSleepDaily": {
+  "en": "Daily Sleep Schedule",
+  "vi": "Lịch ngủ hằng ngày"
+ },
+ "kitSleepCheck": {
+  "en": "Check",
+  "vi": "Xem"
+ },
+ "kitSleepTodaySchedule": {
+  "en": "Today Schedule",
+  "vi": "Lịch hôm nay"
+ },
+ "kitSleepBedtime": {
+  "en": "Bedtime",
+  "vi": "Giờ đi ngủ"
+ },
+ "kitSleepAlarm": {
+  "en": "Alarm",
+  "vi": "Báo thức"
+ },
+ "kitSleepInDuration": {
+  "en": "in {h}hours {m}minutes",
+  "vi": "sau {h} giờ {m} phút",
+  "placeholders": {
+   "h": "int",
+   "m": "int"
+  }
+ },
+ "kitSleepHm": {
+  "en": "{h}hours {m}minutes",
+  "vi": "{h} giờ {m} phút",
+  "placeholders": {
+   "h": "int",
+   "m": "int"
+  }
+ },
+ "kitSleepScheduleTitle": {
+  "en": "Sleep Schedule",
+  "vi": "Lịch ngủ"
+ },
+ "kitSleepIdeal": {
+  "en": "Ideal Hours for Sleep",
+  "vi": "Thời gian ngủ lý tưởng"
+ },
+ "kitSleepLearnMore": {
+  "en": "Learn More",
+  "vi": "Tìm hiểu thêm"
+ },
+ "kitSleepYourSchedule": {
+  "en": "Your Schedule",
+  "vi": "Lịch của bạn"
+ },
+ "kitSleepTonight": {
+  "en": "You will get {h}hours {m}minutes\nfor tonight",
+  "vi": "Đêm nay bạn sẽ ngủ\n{h} giờ {m} phút",
+  "placeholders": {
+   "h": "int",
+   "m": "int"
+  }
+ },
+ "kitSleepAddAlarm": {
+  "en": "Add Alarm",
+  "vi": "Thêm báo thức"
+ },
+ "kitSleepHoursOfSleep": {
+  "en": "Hours of sleep",
+  "vi": "Số giờ ngủ"
+ },
+ "kitSleepRepeat": {
+  "en": "Repeat",
+  "vi": "Lặp lại"
+ },
+ "kitSleepMonToFri": {
+  "en": "Mon to Fri",
+  "vi": "T2 đến T6"
+ },
+ "kitSleepVibrate": {
+  "en": "Vibrate When Alarm Sound",
+  "vi": "Rung khi báo thức kêu"
+ },
+ "kitSleepAdd": {
+  "en": "Add",
+  "vi": "Thêm"
+ },
+ "kitPhotoTitle": {
+  "en": "Progress Photo",
+  "vi": "Ảnh tiến trình"
+ },
+ "kitPhotoReminder": {
+  "en": "Reminder!",
+  "vi": "Nhắc nhở!"
+ },
+ "kitPhotoNext": {
+  "en": "Next Photos Fall On July 08",
+  "vi": "Lần chụp ảnh tiếp theo vào ngày 08 tháng 7"
+ },
+ "kitPhotoTrack": {
+  "en": "Track Your Progress Each\nMonth With Photo",
+  "vi": "Theo dõi tiến trình\nmỗi tháng bằng ảnh"
+ },
+ "kitPhotoLearnMore": {
+  "en": "Learn More",
+  "vi": "Tìm hiểu thêm"
+ },
+ "kitPhotoCompareMy": {
+  "en": "Compare my Photo",
+  "vi": "So sánh ảnh của tôi"
+ },
+ "kitPhotoCompare": {
+  "en": "Compare",
+  "vi": "So sánh"
+ },
+ "kitPhotoGallery": {
+  "en": "Gallery",
+  "vi": "Thư viện ảnh"
+ },
+ "kitPhotoSeeMore": {
+  "en": "See more",
+  "vi": "Xem thêm"
+ },
+ "kitPhotoDate1": {
+  "en": "2 June",
+  "vi": "2 tháng 6"
+ },
+ "kitPhotoDate2": {
+  "en": "5 May",
+  "vi": "5 tháng 5"
+ },
+ "kitPhotoComparison": {
+  "en": "Comparison",
+  "vi": "So sánh"
+ },
+ "kitPhotoSelectMonth1": {
+  "en": "Select Month 1",
+  "vi": "Chọn tháng 1"
+ },
+ "kitPhotoSelectMonth2": {
+  "en": "Select Month 2",
+  "vi": "Chọn tháng 2"
+ },
+ "kitPhotoSelectMonth": {
+  "en": "Select Month",
+  "vi": "Chọn tháng"
+ },
+ "kitPhotoResult": {
+  "en": "Result",
+  "vi": "Kết quả"
+ },
+ "kitPhotoPhoto": {
+  "en": "Photo",
+  "vi": "Ảnh"
+ },
+ "kitPhotoStatistic": {
+  "en": "Statistic",
+  "vi": "Thống kê"
+ },
+ "kitPhotoAvgProgress": {
+  "en": "Average Progress",
+  "vi": "Tiến trình trung bình"
+ },
+ "kitPhotoGood": {
+  "en": "Good",
+  "vi": "Tốt"
+ },
+ "kitPhotoFront": {
+  "en": "Front Facing",
+  "vi": "Mặt trước"
+ },
+ "kitPhotoBack": {
+  "en": "Back Facing",
+  "vi": "Mặt sau"
+ },
+ "kitPhotoLeft": {
+  "en": "Left Facing",
+  "vi": "Bên trái"
+ },
+ "kitPhotoRight": {
+  "en": "Right Facing",
+  "vi": "Bên phải"
+ },
+ "kitPhotoLoseWeight": {
+  "en": "Lose Weight",
+  "vi": "Giảm cân"
+ },
+ "kitPhotoHeight": {
+  "en": "Height Increase",
+  "vi": "Tăng chiều cao"
+ },
+ "kitPhotoMuscle": {
+  "en": "Muscle Mass Increase",
+  "vi": "Tăng khối lượng cơ"
+ },
+ "kitPhotoAbs": {
+  "en": "Abs",
+  "vi": "Cơ bụng"
+ },
+ "kitPhotoBackHome": {
+  "en": "Back to Home",
+  "vi": "Về trang chủ"
+ },
+ "kitPhotoMinsAgo": {
+  "en": "{n} mins ago",
+  "vi": "{n} phút trước",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitPhotoMonth1": {
+  "en": "January",
+  "vi": "Tháng 1"
+ },
+ "kitPhotoMs1": {
+  "en": "Jan",
+  "vi": "Th1"
+ },
+ "kitPhotoMonth2": {
+  "en": "February",
+  "vi": "Tháng 2"
+ },
+ "kitPhotoMs2": {
+  "en": "Feb",
+  "vi": "Th2"
+ },
+ "kitPhotoMonth3": {
+  "en": "March",
+  "vi": "Tháng 3"
+ },
+ "kitPhotoMs3": {
+  "en": "Mar",
+  "vi": "Th3"
+ },
+ "kitPhotoMonth4": {
+  "en": "April",
+  "vi": "Tháng 4"
+ },
+ "kitPhotoMs4": {
+  "en": "Apr",
+  "vi": "Th4"
+ },
+ "kitPhotoMonth5": {
+  "en": "May",
+  "vi": "Tháng 5"
+ },
+ "kitPhotoMs5": {
+  "en": "May",
+  "vi": "Th5"
+ },
+ "kitPhotoMonth6": {
+  "en": "June",
+  "vi": "Tháng 6"
+ },
+ "kitPhotoMs6": {
+  "en": "Jun",
+  "vi": "Th6"
+ },
+ "kitPhotoMonth7": {
+  "en": "July",
+  "vi": "Tháng 7"
+ },
+ "kitPhotoMs7": {
+  "en": "Jul",
+  "vi": "Th7"
+ },
+ "kitPhotoMonth8": {
+  "en": "August",
+  "vi": "Tháng 8"
+ },
+ "kitPhotoMonth9": {
+  "en": "September",
+  "vi": "Tháng 9"
+ },
+ "kitPhotoMonth10": {
+  "en": "October",
+  "vi": "Tháng 10"
+ },
+ "kitPhotoMonth11": {
+  "en": "November",
+  "vi": "Tháng 11"
+ },
+ "kitPhotoMonth12": {
+  "en": "December",
+  "vi": "Tháng 12"
+ }
+}

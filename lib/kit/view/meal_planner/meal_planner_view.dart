@@ -1,4 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
@@ -16,26 +17,26 @@ class MealPlannerView extends StatefulWidget {
 }
 
 class _MealPlannerViewState extends State<MealPlannerView> {
-  List todayMealArr = [
+  List get todayMealArr => [
     {
-      "name": "Salmon Nigiri",
+      "name": context.l10n.kitFoodSalmonNigiri,
       "image": "assets/kit/img/m_1.png",
       "time": "28/05/2023 07:00 AM"
     },
     {
-      "name": "Lowfat Milk",
+      "name": context.l10n.kitFoodLowfatMilk,
       "image": "assets/kit/img/m_2.png",
       "time": "28/05/2023 08:00 AM"
     },
   ];
 
-  List findEatArr = [
+  List get findEatArr => [
     {
-      "name": "Breakfast",
+      "name": context.l10n.kitMealBreakfast,
       "image": "assets/kit/img/m_3.png",
-      "number": "120+ Foods"
+      "number": context.l10n.kitMealFoodsCount(120)
     },
-    {"name": "Lunch", "image": "assets/kit/img/m_4.png", "number": "130+ Foods"},
+    {"name": context.l10n.kitMealLunch, "image": "assets/kit/img/m_4.png", "number": context.l10n.kitMealFoodsCount(130)},
   ];
 
   @override
@@ -68,7 +69,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
           ),
         ),
         title: Text(
-          "Meal Planner",
+          context.l10n.kitMealPlannerTitle,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -107,7 +108,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Meal Nutritions",
+                        context.l10n.kitMealNutritions,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
@@ -122,7 +123,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                           ),
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton(
-                              items: ["Weekly", "Monthly"]
+                              items: [context.l10n.kitMealWeekly, context.l10n.kitMealMonthly]
                                   .map((name) => DropdownMenuItem(
                                         value: name,
                                         child: Text(
@@ -136,7 +137,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                               icon:
                                   Icon(Icons.expand_more, color: TColor.white),
                               hint: Text(
-                                "Weekly",
+                                context.l10n.kitMealWeekly,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: TColor.white, fontSize: 12),
@@ -217,7 +218,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                                   (List<LineBarSpot> lineBarsSpot) {
                                 return lineBarsSpot.map((lineBarSpot) {
                                   return LineTooltipItem(
-                                    "${lineBarSpot.x.toInt()} mins ago",
+                                    context.l10n.kitMealMinsAgo(lineBarSpot.x.toInt()),
                                     const TextStyle(
                                       color: Colors.white,
                                       fontSize: 10,
@@ -275,7 +276,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Daily Meal Schedule",
+                          context.l10n.kitMealDailySchedule,
                           style: TextStyle(
                               color: TColor.black,
                               fontSize: 14,
@@ -285,7 +286,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                           width: 70,
                           height: 25,
                           child: RoundButton(
-                            title: "Check",
+                            title: context.l10n.kitMealCheck,
                             type: RoundButtonType.bgGradient,
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
@@ -310,7 +311,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Today Meals",
+                        context.l10n.kitMealTodayMeals,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 16,
@@ -326,11 +327,11 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton(
                               items: [
-                                "Breakfast",
-                                "Lunch",
-                                "Dinner",
-                                "Snack",
-                                "Dessert"
+                                context.l10n.kitMealBreakfast,
+                                context.l10n.kitMealLunch,
+                                context.l10n.kitMealDinner,
+                                context.l10n.kitMealSnack,
+                                context.l10n.kitMealDessert
                               ]
                                   .map((name) => DropdownMenuItem(
                                         value: name,
@@ -345,7 +346,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                               icon:
                                   Icon(Icons.expand_more, color: TColor.white),
                               hint: Text(
-                                "Breakfast",
+                                context.l10n.kitMealBreakfast,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: TColor.white, fontSize: 12),
@@ -374,7 +375,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Text(
-                "Find Something to Eat",
+                context.l10n.kitMealFindSomething,
                 style: TextStyle(
                     color: TColor.black,
                     fontSize: 16,
@@ -497,25 +498,25 @@ class _MealPlannerViewState extends State<MealPlannerView> {
     Widget text;
     switch (value.toInt()) {
       case 1:
-        text = Text('Sun', style: style);
+        text = Text(context.l10n.kitMealSun, style: style);
         break;
       case 2:
-        text = Text('Mon', style: style);
+        text = Text(context.l10n.kitMealMon, style: style);
         break;
       case 3:
-        text = Text('Tue', style: style);
+        text = Text(context.l10n.kitMealTue, style: style);
         break;
       case 4:
-        text = Text('Wed', style: style);
+        text = Text(context.l10n.kitMealWed, style: style);
         break;
       case 5:
-        text = Text('Thu', style: style);
+        text = Text(context.l10n.kitMealThu, style: style);
         break;
       case 6:
-        text = Text('Fri', style: style);
+        text = Text(context.l10n.kitMealFri, style: style);
         break;
       case 7:
-        text = Text('Sat', style: style);
+        text = Text(context.l10n.kitMealSat, style: style);
         break;
       default:
         text = const Text('');

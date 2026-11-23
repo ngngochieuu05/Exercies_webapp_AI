@@ -3,6 +3,7 @@ import 'package:exercies_app_vlm/kit/common_widget/icon_title_next_row.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/view/workout_tracker/exercises_stpe_details.dart';
 import 'package:exercies_app_vlm/kit/view/workout_tracker/workout_schedule_view.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common_widget/exercises_set_section.dart';
@@ -16,73 +17,82 @@ class WorkoutDetailView extends StatefulWidget {
 }
 
 class _WorkoutDetailViewState extends State<WorkoutDetailView> {
-  List latestArr = [
+  List get latestArr {
+    final l = context.l10n;
+    return [
     {
       "image": "assets/kit/img/Workout1.png",
-      "title": "Fullbody Workout",
-      "time": "Today, 03:00pm"
+      "title": l.kitWorkFullbody,
+      "time": l.kitWorkTodayTime
     },
     {
       "image": "assets/kit/img/Workout2.png",
-      "title": "Upperbody Workout",
-      "time": "June 05, 02:00pm"
+      "title": l.kitWorkUpperbodyWorkout,
+      "time": l.kitWorkJuneTime
     },
   ];
+  }
 
-  List youArr = [
-    {"image": "assets/kit/img/barbell.png", "title": "Barbell"},
-    {"image": "assets/kit/img/skipping_rope.png", "title": "Skipping Rope"},
-    {"image": "assets/kit/img/bottle.png", "title": "Bottle 1 Liters"},
+  List get youArr {
+    final l = context.l10n;
+    return [
+    {"image": "assets/kit/img/barbell.png", "title": l.kitWorkBarbell},
+    {"image": "assets/kit/img/skipping_rope.png", "title": l.kitWorkSkippingRope},
+    {"image": "assets/kit/img/bottle.png", "title": l.kitWorkBottle},
   ];
+  }
 
-  List exercisesArr = [
+  List get exercisesArr {
+    final l = context.l10n;
+    return [
     {
-      "name": "Set 1",
+      "name": l.kitWorkSetN(1),
       "set": [
-        {"image": "assets/kit/img/img_1.png", "title": "Warm Up", "value": "05:00"},
+        {"image": "assets/kit/img/img_1.png", "title": l.kitWorkWarmUp, "value": "05:00"},
         {
           "image": "assets/kit/img/img_2.png",
-          "title": "Jumping Jack",
+          "title": l.kitWorkJumpingJack,
           "value": "12x"
         },
-        {"image": "assets/kit/img/img_1.png", "title": "Skipping", "value": "15x"},
-        {"image": "assets/kit/img/img_2.png", "title": "Squats", "value": "20x"},
+        {"image": "assets/kit/img/img_1.png", "title": l.kitWorkSkipping, "value": "15x"},
+        {"image": "assets/kit/img/img_2.png", "title": l.kitWorkSquats, "value": "20x"},
         {
           "image": "assets/kit/img/img_1.png",
-          "title": "Arm Raises",
+          "title": l.kitWorkArmRaises,
           "value": "00:53"
         },
         {
           "image": "assets/kit/img/img_2.png",
-          "title": "Rest and Drink",
+          "title": l.kitWorkRestDrink,
           "value": "02:00"
         },
       ],
     },
     {
-      "name": "Set 2",
+      "name": l.kitWorkSetN(2),
       "set": [
-        {"image": "assets/kit/img/img_1.png", "title": "Warm Up", "value": "05:00"},
+        {"image": "assets/kit/img/img_1.png", "title": l.kitWorkWarmUp, "value": "05:00"},
         {
           "image": "assets/kit/img/img_2.png",
-          "title": "Jumping Jack",
+          "title": l.kitWorkJumpingJack,
           "value": "12x"
         },
-        {"image": "assets/kit/img/img_1.png", "title": "Skipping", "value": "15x"},
-        {"image": "assets/kit/img/img_2.png", "title": "Squats", "value": "20x"},
+        {"image": "assets/kit/img/img_1.png", "title": l.kitWorkSkipping, "value": "15x"},
+        {"image": "assets/kit/img/img_2.png", "title": l.kitWorkSquats, "value": "20x"},
         {
           "image": "assets/kit/img/img_1.png",
-          "title": "Arm Raises",
+          "title": l.kitWorkArmRaises,
           "value": "00:53"
         },
         {
           "image": "assets/kit/img/img_2.png",
-          "title": "Rest and Drink",
+          "title": l.kitWorkRestDrink,
           "value": "02:00"
         },
       ],
     }
   ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -198,7 +208,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                                       fontWeight: FontWeight.w700),
                                 ),
                                 Text(
-                                  "${widget.dObj["exercises"].toString()} | ${widget.dObj["time"].toString()} | 320 Calories Burn",
+                                  "${widget.dObj["exercises"].toString()} | ${widget.dObj["time"].toString()} | ${context.l10n.kitWorkCaloriesBurn(320)}",
                                   style: TextStyle(
                                       color: TColor.gray, fontSize: 12),
                                 ),
@@ -221,7 +231,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                       ),
                       IconTitleNextRow(
                           icon: "assets/kit/img/time.png",
-                          title: "Schedule Workout",
+                          title: context.l10n.kitWorkScheduleWorkout,
                           time: "5/27, 09:00 AM",
                           color: TColor.primaryColor2.withOpacity(0.3),
                           onPressed: () {
@@ -233,8 +243,8 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                       ),
                       IconTitleNextRow(
                           icon: "assets/kit/img/difficulity.png",
-                          title: "Difficulity",
-                          time: "Beginner",
+                          title: context.l10n.kitWorkDifficulty,
+                          time: context.l10n.kitWorkBeginner,
                           color: TColor.secondaryColor2.withOpacity(0.3),
                           onPressed: () {}),
                       SizedBox(
@@ -244,7 +254,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "You'll Need",
+                            context.l10n.kitWorkYoullNeed,
                             style: TextStyle(
                                 color: TColor.black,
                                 fontSize: 16,
@@ -253,7 +263,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                           TextButton(
                             onPressed: () {},
                             child: Text(
-                              "${youArr.length} Items",
+                              context.l10n.kitWorkItemsCount(youArr.length),
                               style:
                                   TextStyle(color: TColor.gray, fontSize: 12),
                             ),
@@ -310,7 +320,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Exercises",
+                            context.l10n.kitWorkExercises,
                             style: TextStyle(
                                 color: TColor.black,
                                 fontSize: 16,
@@ -319,7 +329,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                           TextButton(
                             onPressed: () {},
                             child: Text(
-                              "${youArr.length} Sets",
+                              context.l10n.kitWorkSetsCount(youArr.length),
                               style:
                                   TextStyle(color: TColor.gray, fontSize: 12),
                             ),
@@ -358,7 +368,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      RoundButton(title: "Start Workout", onPressed: () {})
+                      RoundButton(title: context.l10n.kitWorkStartWorkout, onPressed: () {})
                     ],
                   ),
                 )

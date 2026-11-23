@@ -1,6 +1,7 @@
 import 'package:calendar_agenda/calendar_agenda.dart';
 import 'package:exercies_app_vlm/kit/view/sleep_tracker/sleep_add_alarm_view.dart';
 
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:simple_animation_progress_bar/simple_animation_progress_bar.dart';
 
@@ -20,18 +21,18 @@ class _SleepScheduleViewState extends State<SleepScheduleView> {
       CalendarAgendaController();
   late DateTime _selectedDateAppBBar;
 
-  List todaySleepArr = [
+  List get todaySleepArr => [
     {
-      "name": "Bedtime",
+      "name": context.l10n.kitSleepBedtime,
       "image": "assets/kit/img/bed.png",
       "time": "01/06/2023 09:00 PM",
-      "duration": "in 6hours 22minutes"
+      "duration": context.l10n.kitSleepInDuration(6, 22)
     },
     {
-      "name": "Alarm",
+      "name": context.l10n.kitSleepAlarm,
       "image": "assets/kit/img/alaarm.png",
       "time": "02/06/2023 05:10 AM",
-      "duration": "in 14hours 30minutes"
+      "duration": context.l10n.kitSleepInDuration(14, 30)
     },
   ];
 
@@ -72,7 +73,7 @@ class _SleepScheduleViewState extends State<SleepScheduleView> {
           ),
         ),
         title: Text(
-          "Sleep Schedule",
+          context.l10n.kitSleepScheduleTitle,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -128,14 +129,14 @@ class _SleepScheduleViewState extends State<SleepScheduleView> {
                                 height: 15,
                               ),
                               Text(
-                                "Ideal Hours for Sleep",
+                                context.l10n.kitSleepIdeal,
                                 style: TextStyle(
                                   color: TColor.black,
                                   fontSize: 14,
                                 ),
                               ),
                               Text(
-                                "8hours 30minutes",
+                                context.l10n.kitSleepHm(8, 30),
                                 style: TextStyle(
                                     color: TColor.primaryColor2,
                                     fontSize: 16,
@@ -146,7 +147,7 @@ class _SleepScheduleViewState extends State<SleepScheduleView> {
                                 width: 110,
                                 height: 35,
                                 child: RoundButton(
-                                    title: "Learn More",
+                                    title: context.l10n.kitSleepLearnMore,
                                     fontSize: 12,
                                     onPressed: () {}),
                               )
@@ -166,7 +167,7 @@ class _SleepScheduleViewState extends State<SleepScheduleView> {
                   padding:
                       const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                   child: Text(
-                    "Your Schedule",
+                    context.l10n.kitSleepYourSchedule,
                     style: TextStyle(
                         color: TColor.black,
                         fontSize: 16,
@@ -253,7 +254,7 @@ class _SleepScheduleViewState extends State<SleepScheduleView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "You will get 8hours 10minutes\nfor tonight",
+                          context.l10n.kitSleepTonight(8, 10),
                           style: TextStyle(
                             color: TColor.black,
                             fontSize: 12,

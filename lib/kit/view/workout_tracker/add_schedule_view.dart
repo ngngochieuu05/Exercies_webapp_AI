@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/locale_mode.dart';
 import '../../common/colo_extension.dart';
 import '../../common/common.dart';
 import '../../common_widget/icon_title_next_row.dart';
@@ -45,7 +46,7 @@ class _AddScheduleViewState extends State<AddScheduleView> {
           ),
         ),
         title: Text(
-          "Add Schedule",
+          context.l10n.kitWorkAddSchedule,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -94,7 +95,7 @@ class _AddScheduleViewState extends State<AddScheduleView> {
             height: 20,
           ),
           Text(
-            "Time",
+            context.l10n.kitWorkTime,
             style: TextStyle(
                 color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500),
           ),
@@ -121,7 +122,7 @@ class _AddScheduleViewState extends State<AddScheduleView> {
             height: 20,
           ),
           Text(
-            "Details Workout",
+            context.l10n.kitWorkDetails,
             style: TextStyle(
                 color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500),
           ),
@@ -130,8 +131,8 @@ class _AddScheduleViewState extends State<AddScheduleView> {
           ),
           IconTitleNextRow(
               icon: "assets/kit/img/choose_workout.png",
-              title: "Choose Workout",
-              time: "Upperbody",
+              title: context.l10n.kitWorkChooseWorkout,
+              time: context.l10n.kitWorkUpperbody,
               color: TColor.lightGray,
               onPressed: () {}),
           const SizedBox(
@@ -139,8 +140,8 @@ class _AddScheduleViewState extends State<AddScheduleView> {
           ),
           IconTitleNextRow(
               icon: "assets/kit/img/difficulity.png",
-              title: "Difficulity",
-              time: "Beginner",
+              title: context.l10n.kitWorkDifficulty,
+              time: context.l10n.kitWorkBeginner,
               color: TColor.lightGray,
               onPressed: () {}),
           const SizedBox(
@@ -148,7 +149,7 @@ class _AddScheduleViewState extends State<AddScheduleView> {
           ),
           IconTitleNextRow(
               icon: "assets/kit/img/repetitions.png",
-              title: "Custom Repetitions",
+              title: context.l10n.kitWorkCustomReps,
               time: "",
               color: TColor.lightGray,
               onPressed: () {}),
@@ -157,12 +158,12 @@ class _AddScheduleViewState extends State<AddScheduleView> {
           ),
           IconTitleNextRow(
               icon: "assets/kit/img/repetitions.png",
-              title: "Custom Weights",
+              title: context.l10n.kitWorkCustomWeights,
               time: "",
               color: TColor.lightGray,
               onPressed: () {}),
           Spacer(),
-          RoundButton(title: "Save", onPressed: () {}),
+          RoundButton(title: context.l10n.kitWorkSave, onPressed: () {}),
           const SizedBox(
             height: 20,
           ),

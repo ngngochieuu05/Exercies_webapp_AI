@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_textfield.dart';
@@ -27,11 +28,11 @@ class _SignUpViewState extends State<SignUpView> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  "Hey there,",
+                  context.l10n.kitAuthHey,
                   style: TextStyle(color: TColor.gray, fontSize: 16),
                 ),
                 Text(
-                  "Create an Account",
+                  context.l10n.kitAuthCreate,
                   style: TextStyle(
                       color: TColor.black,
                       fontSize: 20,
@@ -40,22 +41,22 @@ class _SignUpViewState extends State<SignUpView> {
                 SizedBox(
                   height: media.width * 0.05,
                 ),
-                const RoundTextField(
-                  hitText: "First Name",
+                RoundTextField(
+                  hitText: context.l10n.kitAuthFirstName,
                   icon: "assets/kit/img/user_text.png",
                 ),
                 SizedBox(
                   height: media.width * 0.04,
                 ),
-                const RoundTextField(
-                  hitText: "Last Name",
+                RoundTextField(
+                  hitText: context.l10n.kitAuthLastName,
                   icon: "assets/kit/img/user_text.png",
                 ),
                 SizedBox(
                   height: media.width * 0.04,
                 ),
-                const RoundTextField(
-                  hitText: "Email",
+                RoundTextField(
+                  hitText: context.l10n.kitAuthEmail,
                   icon: "assets/kit/img/email.png",
                   keyboardType: TextInputType.emailAddress,
                 ),
@@ -63,7 +64,7 @@ class _SignUpViewState extends State<SignUpView> {
                   height: media.width * 0.04,
                 ),
                 RoundTextField(
-                  hitText: "Password",
+                  hitText: context.l10n.kitAuthPassword,
                   icon: "assets/kit/img/lock.png",
                   obscureText: true,
                   rigtIcon: TextButton(
@@ -100,7 +101,7 @@ class _SignUpViewState extends State<SignUpView> {
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child:  Text(
-                          "By continuing you accept our Privacy Policy and\nTerm of Use",
+                          context.l10n.kitAuthTerms,
                           style: TextStyle(color: TColor.gray, fontSize: 10),
                         ),
                      
@@ -110,7 +111,7 @@ class _SignUpViewState extends State<SignUpView> {
                 SizedBox(
                   height: media.width * 0.4,
                 ),
-                RoundButton(title: "Register", onPressed: () {
+                RoundButton(title: context.l10n.kitAuthRegister, onPressed: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => const CompleteProfileView()  ));
                 }),
                 SizedBox(
@@ -125,7 +126,7 @@ class _SignUpViewState extends State<SignUpView> {
                       color: TColor.gray.withOpacity(0.5),
                     )),
                     Text(
-                      "  Or  ",
+                      context.l10n.kitAuthOr,
                       style: TextStyle(color: TColor.black, fontSize: 12),
                     ),
                     Expanded(
@@ -204,14 +205,14 @@ class _SignUpViewState extends State<SignUpView> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "Already have an account? ",
+                        context.l10n.kitAuthHaveAccount,
                         style: TextStyle(
                           color: TColor.black,
                           fontSize: 14,
                         ),
                       ),
                       Text(
-                        "Login",
+                        context.l10n.kitAuthLogin,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 14,

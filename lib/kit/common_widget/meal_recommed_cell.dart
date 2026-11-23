@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -68,7 +69,7 @@ class MealRecommendCell extends StatelessWidget {
                   type: isEvent
                       ? RoundButtonType.bgGradient
                       : RoundButtonType.bgSGradient,
-                  title: "View",
+                  title: context.l10n.kitCommonView,
                   onPressed: () {}),
             ),
           ),

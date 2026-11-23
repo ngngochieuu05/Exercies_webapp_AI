@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:dotted_dashed_line/dotted_dashed_line.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,7 +53,7 @@ class FoodStepDetailRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Step ${ sObj["no"].toString()}",
+                context.l10n.kitCommonStep(sObj["no"].toString()),
                 style: TextStyle(
                   color: TColor.black,
                   fontSize: 14,

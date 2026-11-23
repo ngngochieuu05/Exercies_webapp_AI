@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:dotted_dashed_line/dotted_dashed_line.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/common_widget/workout_row.dart';
@@ -18,23 +19,23 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
-  List lastWorkoutArr = [
+  List get lastWorkoutArr => [
     {
-      "name": "Full Body Workout",
+      "name": context.l10n.kitHomeWorkoutFull,
       "image": "assets/kit/img/Workout1.png",
       "kcal": "180",
       "time": "20",
       "progress": 0.3
     },
     {
-      "name": "Lower Body Workout",
+      "name": context.l10n.kitHomeWorkoutLower,
       "image": "assets/kit/img/Workout2.png",
       "kcal": "200",
       "time": "30",
       "progress": 0.4
     },
     {
-      "name": "Ab Workout",
+      "name": context.l10n.kitHomeWorkoutAb,
       "image": "assets/kit/img/Workout3.png",
       "kcal": "300",
       "time": "40",
@@ -77,12 +78,12 @@ class _HomeViewState extends State<HomeView> {
         FlSpot(30, 40)
       ];
 
-  List waterArr = [
+  List get waterArr => [
     {"title": "6am - 8am", "subtitle": "600ml"},
     {"title": "9am - 11am", "subtitle": "500ml"},
     {"title": "11am - 2pm", "subtitle": "1000ml"},
     {"title": "2pm - 4pm", "subtitle": "700ml"},
-    {"title": "4pm - now", "subtitle": "900ml"},
+    {"title": context.l10n.kitHomeWaterNow, "subtitle": "900ml"},
   ];
 
   @override
@@ -127,7 +128,7 @@ class _HomeViewState extends State<HomeView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Welcome Back,",
+                          context.l10n.kitHomeWelcomeBack,
                           style: TextStyle(color: TColor.gray, fontSize: 12),
                         ),
                         Text(
@@ -182,14 +183,14 @@ class _HomeViewState extends State<HomeView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "BMI (Body Mass Index)",
+                                context.l10n.kitHomeBmi,
                                 style: TextStyle(
                                     color: TColor.white,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700),
                               ),
                               Text(
-                                "You have a normal weight",
+                                context.l10n.kitHomeNormalWeight,
                                 style: TextStyle(
                                     color: TColor.white.withOpacity(0.7),
                                     fontSize: 12),
@@ -201,7 +202,7 @@ class _HomeViewState extends State<HomeView> {
                                   width: 120,
                                   height: 35,
                                   child: RoundButton(
-                                      title: "View More",
+                                      title: context.l10n.kitCommonViewMore,
                                       type: RoundButtonType.bgSGradient,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w400,
@@ -245,7 +246,7 @@ class _HomeViewState extends State<HomeView> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "Today Target",
+                        context.l10n.kitHomeTodayTarget,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 14,
@@ -255,7 +256,7 @@ class _HomeViewState extends State<HomeView> {
                         width: 70,
                         height: 25,
                         child: RoundButton(
-                          title: "Check",
+                          title: context.l10n.kitHomeCheck,
                           type: RoundButtonType.bgGradient,
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
@@ -277,7 +278,7 @@ class _HomeViewState extends State<HomeView> {
                   height: media.width * 0.05,
                 ),
                 Text(
-                  "Activity Status",
+                  context.l10n.kitHomeActivityStatus,
                   style: TextStyle(
                       color: TColor.black,
                       fontSize: 16,
@@ -307,7 +308,7 @@ class _HomeViewState extends State<HomeView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Heart Rate",
+                                context.l10n.kitHomeHeartRate,
                                 style: TextStyle(
                                     color: TColor.black,
                                     fontSize: 16,
@@ -401,7 +402,7 @@ class _HomeViewState extends State<HomeView> {
                                     (List<LineBarSpot> lineBarsSpot) {
                                   return lineBarsSpot.map((lineBarSpot) {
                                     return LineTooltipItem(
-                                      "${lineBarSpot.x.toInt()} mins ago",
+                                      context.l10n.kitHomeMinsAgo(lineBarSpot.x.toInt()),
                                       const TextStyle(
                                         color: Colors.white,
                                         fontSize: 10,
@@ -472,7 +473,7 @@ class _HomeViewState extends State<HomeView> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Water Intake",
+                                  context.l10n.kitHomeWaterIntake,
                                   style: TextStyle(
                                       color: TColor.black,
                                       fontSize: 12,
@@ -489,7 +490,7 @@ class _HomeViewState extends State<HomeView> {
                                             0, 0, bounds.width, bounds.height));
                                   },
                                   child: Text(
-                                    "4 Liters",
+                                    context.l10n.kitHomeWaterTotal,
                                     style: TextStyle(
                                         color: TColor.white.withOpacity(0.7),
                                         fontWeight: FontWeight.w700,
@@ -500,7 +501,7 @@ class _HomeViewState extends State<HomeView> {
                                   height: 10,
                                 ),
                                 Text(
-                                  "Real time updates",
+                                  context.l10n.kitHomeRealtime,
                                   style: TextStyle(
                                     color: TColor.gray,
                                     fontSize: 12,
@@ -618,7 +619,7 @@ class _HomeViewState extends State<HomeView> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Sleep",
+                                  context.l10n.kitHomeSleep,
                                   style: TextStyle(
                                       color: TColor.black,
                                       fontSize: 12,
@@ -635,7 +636,7 @@ class _HomeViewState extends State<HomeView> {
                                             0, 0, bounds.width, bounds.height));
                                   },
                                   child: Text(
-                                    "8h 20m",
+                                    context.l10n.kitHomeSleepValue,
                                     style: TextStyle(
                                         color: TColor.white.withOpacity(0.7),
                                         fontWeight: FontWeight.w700,
@@ -666,7 +667,7 @@ class _HomeViewState extends State<HomeView> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Calories",
+                                  context.l10n.kitHomeCalories,
                                   style: TextStyle(
                                       color: TColor.black,
                                       fontSize: 12,
@@ -711,7 +712,7 @@ class _HomeViewState extends State<HomeView> {
                                           ),
                                           child: FittedBox(
                                             child: Text(
-                                              "230kCal\nleft",
+                                              context.l10n.kitHomeCalLeft,
                                               textAlign: TextAlign.center,
                                               style: TextStyle(
                                                   color: TColor.white,
@@ -744,7 +745,7 @@ class _HomeViewState extends State<HomeView> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Workout Progress",
+                      context.l10n.kitHomeWorkoutProgress,
                       style: TextStyle(
                           color: TColor.black,
                           fontSize: 16,
@@ -759,7 +760,7 @@ class _HomeViewState extends State<HomeView> {
                         ),
                         child: DropdownButtonHideUnderline(
                           child: DropdownButton(
-                            items: ["Weekly", "Monthly"]
+                            items: [context.l10n.kitHomeWeekly, context.l10n.kitHomeMonthly]
                                 .map((name) => DropdownMenuItem(
                                       value: name,
                                       child: Text(
@@ -772,7 +773,7 @@ class _HomeViewState extends State<HomeView> {
                             onChanged: (value) {},
                             icon: Icon(Icons.expand_more, color: TColor.white),
                             hint: Text(
-                              "Weekly",
+                              context.l10n.kitHomeWeekly,
                               textAlign: TextAlign.center,
                               style:
                                   TextStyle(color: TColor.white, fontSize: 12),
@@ -853,7 +854,7 @@ class _HomeViewState extends State<HomeView> {
                             getTooltipItems: (List<LineBarSpot> lineBarsSpot) {
                               return lineBarsSpot.map((lineBarSpot) {
                                 return LineTooltipItem(
-                                  "${lineBarSpot.x.toInt()} mins ago",
+                                  context.l10n.kitHomeMinsAgo(lineBarSpot.x.toInt()),
                                   const TextStyle(
                                     color: Colors.white,
                                     fontSize: 10,
@@ -904,7 +905,7 @@ class _HomeViewState extends State<HomeView> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "Latest Workout",
+                      context.l10n.kitHomeLatestWorkout,
                       style: TextStyle(
                           color: TColor.black,
                           fontSize: 16,
@@ -913,7 +914,7 @@ class _HomeViewState extends State<HomeView> {
                     TextButton(
                       onPressed: () {},
                       child: Text(
-                        "See More",
+                        context.l10n.kitHomeSeeMore,
                         style: TextStyle(
                             color: TColor.gray,
                             fontSize: 14,
@@ -1100,25 +1101,25 @@ class _HomeViewState extends State<HomeView> {
     Widget text;
     switch (value.toInt()) {
       case 1:
-        text = Text('Sun', style: style);
+        text = Text(context.l10n.kitHomeSun, style: style);
         break;
       case 2:
-        text = Text('Mon', style: style);
+        text = Text(context.l10n.kitHomeMon, style: style);
         break;
       case 3:
-        text = Text('Tue', style: style);
+        text = Text(context.l10n.kitHomeTue, style: style);
         break;
       case 4:
-        text = Text('Wed', style: style);
+        text = Text(context.l10n.kitHomeWed, style: style);
         break;
       case 5:
-        text = Text('Thu', style: style);
+        text = Text(context.l10n.kitHomeThu, style: style);
         break;
       case 6:
-        text = Text('Fri', style: style);
+        text = Text(context.l10n.kitHomeFri, style: style);
         break;
       case 7:
-        text = Text('Sat', style: style);
+        text = Text(context.l10n.kitHomeSat, style: style);
         break;
       default:
         text = const Text('');

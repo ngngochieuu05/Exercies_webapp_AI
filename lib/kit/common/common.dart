@@ -1,4 +1,10 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:intl/intl.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
+import 'package:exercies_app_vlm/l10n/app_localizations.dart';
+
+// Không có BuildContext nên tra bản dịch theo ngôn ngữ đang dùng.
+AppLocalizations _l() => lookupAppLocalizations(Locale(appLang));
 
 String getTime(int value, {String formatStr = "hh:mm a"}) {
   var format = DateFormat(formatStr);
@@ -31,13 +37,13 @@ String getDayTitle(String dateStr, {String formatStr = "dd/MM/yyyy hh:mm a"} ) {
   var date = stringToDate(dateStr, formatStr: formatStr);
 
   if (date.isToday) {
-    return "Today";
+    return _l().kitCommonToday;
   } else if (date.isTomorrow) {
-    return "Tomorrow";
+    return _l().kitCommonTomorrow;
   } else if (date.isYesterday) {
-    return "Yesterday";
+    return _l().kitCommonYesterday;
   } else {
-    var outFormat = DateFormat("E");
+    var outFormat = DateFormat("E", appLang);
     return outFormat.format(date) ;
   }
 }

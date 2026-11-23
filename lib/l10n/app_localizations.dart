@@ -104,557 +104,17 @@ abstract class AppLocalizations {
   /// **'FitApp'**
   String get appTitle;
 
-  /// No description provided for @tabExercises.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercises'**
-  String get tabExercises;
-
-  /// No description provided for @tabSchedule.
-  ///
-  /// In en, this message translates to:
-  /// **'Schedule'**
-  String get tabSchedule;
-
-  /// No description provided for @tabCoach.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Coach'**
-  String get tabCoach;
-
-  /// No description provided for @tabStats.
-  ///
-  /// In en, this message translates to:
-  /// **'Stats'**
-  String get tabStats;
-
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:
   /// **'Try again'**
   String get retry;
 
-  /// No description provided for @exercisesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily Training'**
-  String get exercisesTitle;
-
-  /// No description provided for @exercisesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Explore exercises and improve your fitness'**
-  String get exercisesSubtitle;
-
-  /// No description provided for @searchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search exercises, muscle groups, equipment...'**
-  String get searchHint;
-
-  /// No description provided for @filterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get filterAll;
-
-  /// No description provided for @filterCardio.
-  ///
-  /// In en, this message translates to:
-  /// **'Cardio'**
-  String get filterCardio;
-
-  /// No description provided for @filterChest.
-  ///
-  /// In en, this message translates to:
-  /// **'Chest'**
-  String get filterChest;
-
-  /// No description provided for @filterBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get filterBack;
-
-  /// No description provided for @filterWaist.
-  ///
-  /// In en, this message translates to:
-  /// **'Abs'**
-  String get filterWaist;
-
-  /// No description provided for @filterUpperArms.
-  ///
-  /// In en, this message translates to:
-  /// **'Arms'**
-  String get filterUpperArms;
-
-  /// No description provided for @filterUpperLegs.
-  ///
-  /// In en, this message translates to:
-  /// **'Legs'**
-  String get filterUpperLegs;
-
-  /// No description provided for @loadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load data: {error}'**
-  String loadError(String error);
-
-  /// No description provided for @noExercisesFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching exercises found.'**
-  String get noExercisesFound;
-
-  /// No description provided for @muscleGroupLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Muscle group: {value}'**
-  String muscleGroupLabel(String value);
-
-  /// No description provided for @targetLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Target: {value}'**
-  String targetLabel(String value);
-
-  /// No description provided for @equipmentLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Equipment: {value}'**
-  String equipmentLabel(String value);
-
-  /// No description provided for @secondaryMusclesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Secondary muscles: {value}'**
-  String secondaryMusclesLabel(String value);
-
-  /// No description provided for @howToTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How to do it:'**
-  String get howToTitle;
-
-  /// No description provided for @noInstructions.
-  ///
-  /// In en, this message translates to:
-  /// **'No instructions for this exercise yet.'**
-  String get noInstructions;
-
-  /// No description provided for @viewDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'View details'**
-  String get viewDetails;
-
-  /// No description provided for @stepByStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Step-by-step instructions'**
-  String get stepByStep;
-
   /// No description provided for @tips.
   ///
   /// In en, this message translates to:
   /// **'Tips'**
   String get tips;
-
-  /// No description provided for @addToSchedule.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to schedule'**
-  String get addToSchedule;
-
-  /// No description provided for @scheduleAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Added to your schedule.'**
-  String get scheduleAdded;
-
-  /// No description provided for @checkFormWithCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your form with the camera'**
-  String get checkFormWithCamera;
-
-  /// No description provided for @poseNotSupported.
-  ///
-  /// In en, this message translates to:
-  /// **'Form check not available yet'**
-  String get poseNotSupported;
-
-  /// No description provided for @categoryWaist.
-  ///
-  /// In en, this message translates to:
-  /// **'Abs / Waist'**
-  String get categoryWaist;
-
-  /// No description provided for @categoryUpperArms.
-  ///
-  /// In en, this message translates to:
-  /// **'Upper arms (biceps / triceps)'**
-  String get categoryUpperArms;
-
-  /// No description provided for @categoryLowerArms.
-  ///
-  /// In en, this message translates to:
-  /// **'Forearms'**
-  String get categoryLowerArms;
-
-  /// No description provided for @categoryUpperLegs.
-  ///
-  /// In en, this message translates to:
-  /// **'Thighs / Upper legs'**
-  String get categoryUpperLegs;
-
-  /// No description provided for @categoryLowerLegs.
-  ///
-  /// In en, this message translates to:
-  /// **'Calves / Lower legs'**
-  String get categoryLowerLegs;
-
-  /// No description provided for @categoryBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get categoryBack;
-
-  /// No description provided for @categoryChest.
-  ///
-  /// In en, this message translates to:
-  /// **'Chest'**
-  String get categoryChest;
-
-  /// No description provided for @categoryShoulders.
-  ///
-  /// In en, this message translates to:
-  /// **'Shoulders'**
-  String get categoryShoulders;
-
-  /// No description provided for @categoryCardio.
-  ///
-  /// In en, this message translates to:
-  /// **'Cardio'**
-  String get categoryCardio;
-
-  /// No description provided for @categoryNeck.
-  ///
-  /// In en, this message translates to:
-  /// **'Neck'**
-  String get categoryNeck;
-
-  /// No description provided for @equipmentBodyWeight.
-  ///
-  /// In en, this message translates to:
-  /// **'Body weight'**
-  String get equipmentBodyWeight;
-
-  /// No description provided for @equipmentDumbbell.
-  ///
-  /// In en, this message translates to:
-  /// **'Dumbbell'**
-  String get equipmentDumbbell;
-
-  /// No description provided for @equipmentBarbell.
-  ///
-  /// In en, this message translates to:
-  /// **'Barbell'**
-  String get equipmentBarbell;
-
-  /// No description provided for @equipmentCable.
-  ///
-  /// In en, this message translates to:
-  /// **'Cable machine'**
-  String get equipmentCable;
-
-  /// No description provided for @equipmentLeverageMachine.
-  ///
-  /// In en, this message translates to:
-  /// **'Leverage machine'**
-  String get equipmentLeverageMachine;
-
-  /// No description provided for @equipmentBand.
-  ///
-  /// In en, this message translates to:
-  /// **'Resistance band'**
-  String get equipmentBand;
-
-  /// No description provided for @equipmentSmithMachine.
-  ///
-  /// In en, this message translates to:
-  /// **'Smith machine'**
-  String get equipmentSmithMachine;
-
-  /// No description provided for @equipmentKettlebell.
-  ///
-  /// In en, this message translates to:
-  /// **'Kettlebell'**
-  String get equipmentKettlebell;
-
-  /// No description provided for @equipmentWeighted.
-  ///
-  /// In en, this message translates to:
-  /// **'Added weight'**
-  String get equipmentWeighted;
-
-  /// No description provided for @equipmentStabilityBall.
-  ///
-  /// In en, this message translates to:
-  /// **'Stability ball'**
-  String get equipmentStabilityBall;
-
-  /// No description provided for @equipmentEzBarbell.
-  ///
-  /// In en, this message translates to:
-  /// **'EZ bar'**
-  String get equipmentEzBarbell;
-
-  /// No description provided for @scheduleTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Schedule'**
-  String get scheduleTitle;
-
-  /// No description provided for @scheduleSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan and track your workouts'**
-  String get scheduleSubtitle;
-
-  /// No description provided for @scheduleEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No workouts planned for this day.'**
-  String get scheduleEmpty;
-
-  /// No description provided for @addScheduleTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add workout'**
-  String get addScheduleTitle;
-
-  /// No description provided for @markDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark as done'**
-  String get markDone;
-
-  /// No description provided for @unmarkDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark as not done'**
-  String get unmarkDone;
-
-  /// No description provided for @delete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
-
-  /// No description provided for @setsReps.
-  ///
-  /// In en, this message translates to:
-  /// **'{sets, plural, =1{1 set} other{{sets} sets}} x {reps, plural, =1{1 rep} other{{reps} reps}}'**
-  String setsReps(int sets, int reps);
-
-  /// No description provided for @fieldExercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise'**
-  String get fieldExercise;
-
-  /// No description provided for @pickExercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose an exercise'**
-  String get pickExercise;
-
-  /// No description provided for @fieldDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get fieldDate;
-
-  /// No description provided for @fieldTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Time'**
-  String get fieldTime;
-
-  /// No description provided for @fieldSets.
-  ///
-  /// In en, this message translates to:
-  /// **'Sets'**
-  String get fieldSets;
-
-  /// No description provided for @fieldReps.
-  ///
-  /// In en, this message translates to:
-  /// **'Reps'**
-  String get fieldReps;
-
-  /// No description provided for @decreaseField.
-  ///
-  /// In en, this message translates to:
-  /// **'Decrease {label}'**
-  String decreaseField(String label);
-
-  /// No description provided for @increaseField.
-  ///
-  /// In en, this message translates to:
-  /// **'Increase {label}'**
-  String increaseField(String label);
-
-  /// No description provided for @saveSchedule.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get saveSchedule;
-
-  /// No description provided for @loadExercisesFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load the exercise list.'**
-  String get loadExercisesFailed;
-
-  /// No description provided for @weekdayMon.
-  ///
-  /// In en, this message translates to:
-  /// **'Mon'**
-  String get weekdayMon;
-
-  /// No description provided for @weekdayTue.
-  ///
-  /// In en, this message translates to:
-  /// **'Tue'**
-  String get weekdayTue;
-
-  /// No description provided for @weekdayWed.
-  ///
-  /// In en, this message translates to:
-  /// **'Wed'**
-  String get weekdayWed;
-
-  /// No description provided for @weekdayThu.
-  ///
-  /// In en, this message translates to:
-  /// **'Thu'**
-  String get weekdayThu;
-
-  /// No description provided for @weekdayFri.
-  ///
-  /// In en, this message translates to:
-  /// **'Fri'**
-  String get weekdayFri;
-
-  /// No description provided for @weekdaySat.
-  ///
-  /// In en, this message translates to:
-  /// **'Sat'**
-  String get weekdaySat;
-
-  /// No description provided for @weekdaySun.
-  ///
-  /// In en, this message translates to:
-  /// **'Sun'**
-  String get weekdaySun;
-
-  /// No description provided for @statsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Health & Stats'**
-  String get statsTitle;
-
-  /// No description provided for @days7.
-  ///
-  /// In en, this message translates to:
-  /// **'7 days'**
-  String get days7;
-
-  /// No description provided for @days30.
-  ///
-  /// In en, this message translates to:
-  /// **'30 days'**
-  String get days30;
-
-  /// No description provided for @statSessions.
-  ///
-  /// In en, this message translates to:
-  /// **'Workouts'**
-  String get statSessions;
-
-  /// No description provided for @statReps.
-  ///
-  /// In en, this message translates to:
-  /// **'Reps'**
-  String get statReps;
-
-  /// No description provided for @statMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'Minutes'**
-  String get statMinutes;
-
-  /// No description provided for @repsPerDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Reps per day'**
-  String get repsPerDay;
-
-  /// No description provided for @noSessionsInRange.
-  ///
-  /// In en, this message translates to:
-  /// **'No workouts in this period'**
-  String get noSessionsInRange;
-
-  /// No description provided for @recentActivity.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent activity'**
-  String get recentActivity;
-
-  /// No description provided for @noActivity.
-  ///
-  /// In en, this message translates to:
-  /// **'No activity yet. Complete an exercise to see it here.'**
-  String get noActivity;
-
-  /// No description provided for @exerciseFallback.
-  ///
-  /// In en, this message translates to:
-  /// **'Exercise {id}'**
-  String exerciseFallback(String id);
-
-  /// No description provided for @activitySummary.
-  ///
-  /// In en, this message translates to:
-  /// **'{sets, plural, =1{{reps} reps x 1 set} other{{reps} reps x {sets} sets}}'**
-  String activitySummary(int reps, int sets);
-
-  /// No description provided for @activitySummaryMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'{sets, plural, =1{{reps} reps x 1 set - {minutes} min} other{{reps} reps x {sets} sets - {minutes} min}}'**
-  String activitySummaryMinutes(int reps, int sets, int minutes);
-
-  /// No description provided for @loadWorkoutsError.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load workout data: {error}'**
-  String loadWorkoutsError(String error);
-
-  /// No description provided for @coachSuggestions.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggestions from your coach'**
-  String get coachSuggestions;
-
-  /// No description provided for @actionEvent.
-  ///
-  /// In en, this message translates to:
-  /// **'Action: {name}'**
-  String actionEvent(String name);
 
   /// No description provided for @themeTooltip.
   ///
@@ -703,42 +163,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get languageEn;
-
-  /// No description provided for @coachTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Coach assistant'**
-  String get coachTitle;
-
-  /// No description provided for @coachGreeting.
-  ///
-  /// In en, this message translates to:
-  /// **'Hi! I\'m your AI Coach. Ask me about exercises or say \'recommend a workout\'!'**
-  String get coachGreeting;
-
-  /// No description provided for @coachConnError.
-  ///
-  /// In en, this message translates to:
-  /// **'Sorry, a connection error occurred: {error}'**
-  String coachConnError(String error);
-
-  /// No description provided for @coachRecorded.
-  ///
-  /// In en, this message translates to:
-  /// **'AI Coach recorded your completed exercise!'**
-  String get coachRecorded;
-
-  /// No description provided for @coachSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save the workout: {error}'**
-  String coachSaveFailed(String error);
-
-  /// No description provided for @messageHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Type a message...'**
-  String get messageHint;
 
   /// No description provided for @send.
   ///
@@ -793,6 +217,2262 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place the camera at your side (side view)'**
   String get poseCameraSide;
+
+  /// No description provided for @kitWorkAddSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Schedule'**
+  String get kitWorkAddSchedule;
+
+  /// No description provided for @kitWorkTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get kitWorkTime;
+
+  /// No description provided for @kitWorkDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details Workout'**
+  String get kitWorkDetails;
+
+  /// No description provided for @kitWorkChooseWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Workout'**
+  String get kitWorkChooseWorkout;
+
+  /// No description provided for @kitWorkUpperbody.
+  ///
+  /// In en, this message translates to:
+  /// **'Upperbody'**
+  String get kitWorkUpperbody;
+
+  /// No description provided for @kitWorkDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get kitWorkDifficulty;
+
+  /// No description provided for @kitWorkBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get kitWorkBeginner;
+
+  /// No description provided for @kitWorkCustomReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Repetitions'**
+  String get kitWorkCustomReps;
+
+  /// No description provided for @kitWorkCustomWeights.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Weights'**
+  String get kitWorkCustomWeights;
+
+  /// No description provided for @kitWorkSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get kitWorkSave;
+
+  /// No description provided for @kitWorkStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread Your Arms'**
+  String get kitWorkStep1Title;
+
+  /// No description provided for @kitWorkStep1Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'To make the gestures feel more relaxed, stretch your arms as you start this movement. No bending of hands.'**
+  String get kitWorkStep1Detail;
+
+  /// No description provided for @kitWorkStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest at The Toe'**
+  String get kitWorkStep2Title;
+
+  /// No description provided for @kitWorkStep2Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'The basis of this movement is jumping. Now, what needs to be considered is that you have to use the tips of your feet'**
+  String get kitWorkStep2Detail;
+
+  /// No description provided for @kitWorkStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust Foot Movement'**
+  String get kitWorkStep3Title;
+
+  /// No description provided for @kitWorkStep3Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumping Jack is not just an ordinary jump. But, you also have to pay close attention to leg movements.'**
+  String get kitWorkStep3Detail;
+
+  /// No description provided for @kitWorkStep4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clapping Both Hands'**
+  String get kitWorkStep4Title;
+
+  /// No description provided for @kitWorkStep4Detail.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be taken lightly. You see, without realizing it, the clapping of your hands helps you to keep your rhythm while doing the Jumping Jack'**
+  String get kitWorkStep4Detail;
+
+  /// No description provided for @kitWorkEasyCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy | 390 Calories Burn'**
+  String get kitWorkEasyCalories;
+
+  /// No description provided for @kitWorkDescriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Descriptions'**
+  String get kitWorkDescriptions;
+
+  /// No description provided for @kitWorkJumpingJackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A jumping jack, also known as a star jump and called a side-straddle hop in the US military, is a physical jumping exercise performed by jumping to a position with the legs spread wide A jumping jack, also known as a star jump and called a side-straddle hop in the US military, is a physical jumping exercise performed by jumping to a position with the legs spread wide'**
+  String get kitWorkJumpingJackDesc;
+
+  /// No description provided for @kitWorkReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **' Read More ...'**
+  String get kitWorkReadMore;
+
+  /// No description provided for @kitWorkReadLess.
+  ///
+  /// In en, this message translates to:
+  /// **' Read Less'**
+  String get kitWorkReadLess;
+
+  /// No description provided for @kitWorkHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How To Do It'**
+  String get kitWorkHowTo;
+
+  /// No description provided for @kitWorkSetsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Sets'**
+  String kitWorkSetsCount(int n);
+
+  /// No description provided for @kitWorkCaloriesBurn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Calories Burn'**
+  String kitWorkCaloriesBurn(int n);
+
+  /// No description provided for @kitWorkTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'times'**
+  String get kitWorkTimes;
+
+  /// No description provided for @kitWorkFullbody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullbody Workout'**
+  String get kitWorkFullbody;
+
+  /// No description provided for @kitWorkUpperbodyWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Upperbody Workout'**
+  String get kitWorkUpperbodyWorkout;
+
+  /// No description provided for @kitWorkLowerbodyWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowerbody Workout'**
+  String get kitWorkLowerbodyWorkout;
+
+  /// No description provided for @kitWorkAbWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Ab Workout'**
+  String get kitWorkAbWorkout;
+
+  /// No description provided for @kitWorkTodayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, 03:00pm'**
+  String get kitWorkTodayTime;
+
+  /// No description provided for @kitWorkJuneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'June 05, 02:00pm'**
+  String get kitWorkJuneTime;
+
+  /// No description provided for @kitWorkBarbell.
+  ///
+  /// In en, this message translates to:
+  /// **'Barbell'**
+  String get kitWorkBarbell;
+
+  /// No description provided for @kitWorkSkippingRope.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipping Rope'**
+  String get kitWorkSkippingRope;
+
+  /// No description provided for @kitWorkBottle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottle 1 Liters'**
+  String get kitWorkBottle;
+
+  /// No description provided for @kitWorkSetN.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {n}'**
+  String kitWorkSetN(int n);
+
+  /// No description provided for @kitWorkWarmUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Up'**
+  String get kitWorkWarmUp;
+
+  /// No description provided for @kitWorkJumpingJack.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumping Jack'**
+  String get kitWorkJumpingJack;
+
+  /// No description provided for @kitWorkSkipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipping'**
+  String get kitWorkSkipping;
+
+  /// No description provided for @kitWorkSquats.
+  ///
+  /// In en, this message translates to:
+  /// **'Squats'**
+  String get kitWorkSquats;
+
+  /// No description provided for @kitWorkArmRaises.
+  ///
+  /// In en, this message translates to:
+  /// **'Arm Raises'**
+  String get kitWorkArmRaises;
+
+  /// No description provided for @kitWorkRestDrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest and Drink'**
+  String get kitWorkRestDrink;
+
+  /// No description provided for @kitWorkScheduleWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Workout'**
+  String get kitWorkScheduleWorkout;
+
+  /// No description provided for @kitWorkYoullNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll Need'**
+  String get kitWorkYoullNeed;
+
+  /// No description provided for @kitWorkItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Items'**
+  String kitWorkItemsCount(int n);
+
+  /// No description provided for @kitWorkExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get kitWorkExercises;
+
+  /// No description provided for @kitWorkStartWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Workout'**
+  String get kitWorkStartWorkout;
+
+  /// No description provided for @kitWorkExercisesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Exercises'**
+  String kitWorkExercisesCount(int n);
+
+  /// No description provided for @kitWorkMinsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}mins'**
+  String kitWorkMinsShort(int n);
+
+  /// No description provided for @kitWorkTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Tracker'**
+  String get kitWorkTrackerTitle;
+
+  /// No description provided for @kitWorkMinsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} mins ago'**
+  String kitWorkMinsAgo(int n);
+
+  /// No description provided for @kitWorkDailySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Workout Schedule'**
+  String get kitWorkDailySchedule;
+
+  /// No description provided for @kitWorkCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get kitWorkCheck;
+
+  /// No description provided for @kitWorkUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Workout'**
+  String get kitWorkUpcoming;
+
+  /// No description provided for @kitWorkSeeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See More'**
+  String get kitWorkSeeMore;
+
+  /// No description provided for @kitWorkWhatTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'What Do You Want to Train'**
+  String get kitWorkWhatTrain;
+
+  /// No description provided for @kitWorkDaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get kitWorkDaySun;
+
+  /// No description provided for @kitWorkDayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get kitWorkDayMon;
+
+  /// No description provided for @kitWorkDayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get kitWorkDayTue;
+
+  /// No description provided for @kitWorkDayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get kitWorkDayWed;
+
+  /// No description provided for @kitWorkDayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get kitWorkDayThu;
+
+  /// No description provided for @kitWorkDayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get kitWorkDayFri;
+
+  /// No description provided for @kitWorkDaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get kitWorkDaySat;
+
+  /// No description provided for @kitWorkScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Schedule'**
+  String get kitWorkScheduleTitle;
+
+  /// No description provided for @kitWorkMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Done'**
+  String get kitWorkMarkDone;
+
+  /// No description provided for @kitActTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Tracker'**
+  String get kitActTitle;
+
+  /// No description provided for @kitActTodayTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Target'**
+  String get kitActTodayTarget;
+
+  /// No description provided for @kitActWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Intake'**
+  String get kitActWater;
+
+  /// No description provided for @kitActSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Foot Steps'**
+  String get kitActSteps;
+
+  /// No description provided for @kitActProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Progress'**
+  String get kitActProgress;
+
+  /// No description provided for @kitActWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get kitActWeekly;
+
+  /// No description provided for @kitActMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get kitActMonthly;
+
+  /// No description provided for @kitActLatestWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Workout'**
+  String get kitActLatestWorkout;
+
+  /// No description provided for @kitActSeeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See More'**
+  String get kitActSeeMore;
+
+  /// No description provided for @kitActDrinkWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Drinking 300ml Water'**
+  String get kitActDrinkWater;
+
+  /// No description provided for @kitActSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat Snack (Fitbar)'**
+  String get kitActSnack;
+
+  /// No description provided for @kitActMinAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'About 1 minutes ago'**
+  String get kitActMinAgo;
+
+  /// No description provided for @kitActHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'About 3 hours ago'**
+  String get kitActHoursAgo;
+
+  /// No description provided for @kitActDaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get kitActDaySun;
+
+  /// No description provided for @kitActDayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get kitActDayMon;
+
+  /// No description provided for @kitActDayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get kitActDayTue;
+
+  /// No description provided for @kitActDayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get kitActDayWed;
+
+  /// No description provided for @kitActDayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get kitActDayThu;
+
+  /// No description provided for @kitActDayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get kitActDayFri;
+
+  /// No description provided for @kitActDaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get kitActDaySat;
+
+  /// No description provided for @kitActLongMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get kitActLongMon;
+
+  /// No description provided for @kitActLongTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get kitActLongTue;
+
+  /// No description provided for @kitActLongWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get kitActLongWed;
+
+  /// No description provided for @kitActLongThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get kitActLongThu;
+
+  /// No description provided for @kitActLongFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get kitActLongFri;
+
+  /// No description provided for @kitActLongSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get kitActLongSat;
+
+  /// No description provided for @kitActLongSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get kitActLongSun;
+
+  /// No description provided for @kitNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get kitNotifTitle;
+
+  /// No description provided for @kitNotif1.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey, it’s time for lunch'**
+  String get kitNotif1;
+
+  /// No description provided for @kitNotif1Time.
+  ///
+  /// In en, this message translates to:
+  /// **'About 1 minutes ago'**
+  String get kitNotif1Time;
+
+  /// No description provided for @kitNotif2.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t miss your lowerbody workout'**
+  String get kitNotif2;
+
+  /// No description provided for @kitNotif3.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey, let’s add some meals for your b'**
+  String get kitNotif3;
+
+  /// No description provided for @kitNotifHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'About 3 hours ago'**
+  String get kitNotifHoursAgo;
+
+  /// No description provided for @kitNotif4.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations, You have finished A..'**
+  String get kitNotif4;
+
+  /// No description provided for @kitNotif4Time.
+  ///
+  /// In en, this message translates to:
+  /// **'29 May'**
+  String get kitNotif4Time;
+
+  /// No description provided for @kitNotif6.
+  ///
+  /// In en, this message translates to:
+  /// **'Ups, You have missed your Lowerbo...'**
+  String get kitNotif6;
+
+  /// No description provided for @kitNotifApr8.
+  ///
+  /// In en, this message translates to:
+  /// **'8 April'**
+  String get kitNotifApr8;
+
+  /// No description provided for @kitFinishedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations, You Have Finished Your Workout'**
+  String get kitFinishedTitle;
+
+  /// No description provided for @kitFinishedQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises is king and nutrition is queen. Combine the two and you will have a kingdom'**
+  String get kitFinishedQuote;
+
+  /// No description provided for @kitFinishedBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back To Home'**
+  String get kitFinishedBack;
+
+  /// No description provided for @kitTabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get kitTabHome;
+
+  /// No description provided for @kitTabActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get kitTabActivity;
+
+  /// No description provided for @kitTabPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get kitTabPhoto;
+
+  /// No description provided for @kitTabProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get kitTabProfile;
+
+  /// No description provided for @kitTabWorkoutTracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Tracker'**
+  String get kitTabWorkoutTracker;
+
+  /// No description provided for @kitTabMealPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal Planner'**
+  String get kitTabMealPlanner;
+
+  /// No description provided for @kitTabSleepTracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Tracker'**
+  String get kitTabSleepTracker;
+
+  /// No description provided for @kitOnbTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Your Goal'**
+  String get kitOnbTitle1;
+
+  /// No description provided for @kitOnbSub1.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t worry if you have trouble determining your goals, We can help you determine your goals and track your goals'**
+  String get kitOnbSub1;
+
+  /// No description provided for @kitOnbTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Burn'**
+  String get kitOnbTitle2;
+
+  /// No description provided for @kitOnbSub2.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s keep burning, to achive yours goals, it hurts only temporarily, if you give up now you will be in pain forever'**
+  String get kitOnbSub2;
+
+  /// No description provided for @kitOnbTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat Well'**
+  String get kitOnbTitle3;
+
+  /// No description provided for @kitOnbSub3.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s start a healthy lifestyle with us, we can determine your diet every day. healthy eating is fun'**
+  String get kitOnbSub3;
+
+  /// No description provided for @kitOnbTitle4.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve Sleep\nQuality'**
+  String get kitOnbTitle4;
+
+  /// No description provided for @kitOnbSub4.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve the quality of your sleep with us, good quality sleep can bring a good mood in the morning'**
+  String get kitOnbSub4;
+
+  /// No description provided for @kitOnbFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness'**
+  String get kitOnbFitness;
+
+  /// No description provided for @kitOnbTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody Can Train'**
+  String get kitOnbTagline;
+
+  /// No description provided for @kitOnbGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get kitOnbGetStarted;
+
+  /// No description provided for @kitCommonSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get kitCommonSelect;
+
+  /// No description provided for @kitCommonView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get kitCommonView;
+
+  /// No description provided for @kitCommonViewMore.
+  ///
+  /// In en, this message translates to:
+  /// **'View More'**
+  String get kitCommonViewMore;
+
+  /// No description provided for @kitCommonToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get kitCommonToday;
+
+  /// No description provided for @kitCommonTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get kitCommonTomorrow;
+
+  /// No description provided for @kitCommonYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get kitCommonYesterday;
+
+  /// No description provided for @kitAuthHey.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey there,'**
+  String get kitAuthHey;
+
+  /// No description provided for @kitAuthWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get kitAuthWelcomeBack;
+
+  /// No description provided for @kitAuthEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get kitAuthEmail;
+
+  /// No description provided for @kitAuthPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get kitAuthPassword;
+
+  /// No description provided for @kitAuthForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get kitAuthForgot;
+
+  /// No description provided for @kitAuthLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get kitAuthLogin;
+
+  /// No description provided for @kitAuthOr.
+  ///
+  /// In en, this message translates to:
+  /// **'  Or  '**
+  String get kitAuthOr;
+
+  /// No description provided for @kitAuthNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t have an account yet? '**
+  String get kitAuthNoAccount;
+
+  /// No description provided for @kitAuthRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get kitAuthRegister;
+
+  /// No description provided for @kitAuthCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an Account'**
+  String get kitAuthCreate;
+
+  /// No description provided for @kitAuthFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First Name'**
+  String get kitAuthFirstName;
+
+  /// No description provided for @kitAuthLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Name'**
+  String get kitAuthLastName;
+
+  /// No description provided for @kitAuthTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you accept our Privacy Policy and\nTerm of Use'**
+  String get kitAuthTerms;
+
+  /// No description provided for @kitAuthHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get kitAuthHaveAccount;
+
+  /// No description provided for @kitAuthCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s complete your profile'**
+  String get kitAuthCompleteTitle;
+
+  /// No description provided for @kitAuthCompleteSub.
+  ///
+  /// In en, this message translates to:
+  /// **'It will help us to know more about you!'**
+  String get kitAuthCompleteSub;
+
+  /// No description provided for @kitAuthMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get kitAuthMale;
+
+  /// No description provided for @kitAuthFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get kitAuthFemale;
+
+  /// No description provided for @kitAuthChooseGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Gender'**
+  String get kitAuthChooseGender;
+
+  /// No description provided for @kitAuthDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of Birth'**
+  String get kitAuthDob;
+
+  /// No description provided for @kitAuthWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Weight'**
+  String get kitAuthWeight;
+
+  /// No description provided for @kitAuthHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Height'**
+  String get kitAuthHeight;
+
+  /// No description provided for @kitAuthKg.
+  ///
+  /// In en, this message translates to:
+  /// **'KG'**
+  String get kitAuthKg;
+
+  /// No description provided for @kitAuthCm.
+  ///
+  /// In en, this message translates to:
+  /// **'CM'**
+  String get kitAuthCm;
+
+  /// No description provided for @kitAuthNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next >'**
+  String get kitAuthNext;
+
+  /// No description provided for @kitAuthWelcomeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, Stefani'**
+  String get kitAuthWelcomeName;
+
+  /// No description provided for @kitAuthAllSet.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all set now, let’s reach your\ngoals together with us'**
+  String get kitAuthAllSet;
+
+  /// No description provided for @kitAuthGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go To Home'**
+  String get kitAuthGoHome;
+
+  /// No description provided for @kitAuthGoal1.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve Shape'**
+  String get kitAuthGoal1;
+
+  /// No description provided for @kitAuthGoal1Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a low amount of body fat\nand need / want to build more\nmuscle'**
+  String get kitAuthGoal1Sub;
+
+  /// No description provided for @kitAuthGoal2.
+  ///
+  /// In en, this message translates to:
+  /// **'Lean & Tone'**
+  String get kitAuthGoal2;
+
+  /// No description provided for @kitAuthGoal2Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m “skinny fat”. look thin but have\nno shape. I want to add learn\nmuscle in the right way'**
+  String get kitAuthGoal2Sub;
+
+  /// No description provided for @kitAuthGoal3.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose a Fat'**
+  String get kitAuthGoal3;
+
+  /// No description provided for @kitAuthGoal3Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'I have over 20 lbs to lose. I want to\ndrop all this fat and gain muscle\nmass'**
+  String get kitAuthGoal3Sub;
+
+  /// No description provided for @kitAuthGoalQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your goal ?'**
+  String get kitAuthGoalQ;
+
+  /// No description provided for @kitAuthGoalHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'It will help us to choose a best\nprogram for you'**
+  String get kitAuthGoalHelp;
+
+  /// No description provided for @kitAuthConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get kitAuthConfirm;
+
+  /// No description provided for @kitCommonStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {no}'**
+  String kitCommonStep(String no);
+
+  /// No description provided for @kitMealPlannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal Planner'**
+  String get kitMealPlannerTitle;
+
+  /// No description provided for @kitMealNutritions.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal Nutritions'**
+  String get kitMealNutritions;
+
+  /// No description provided for @kitMealWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get kitMealWeekly;
+
+  /// No description provided for @kitMealMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get kitMealMonthly;
+
+  /// No description provided for @kitMealMinsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} mins ago'**
+  String kitMealMinsAgo(int n);
+
+  /// No description provided for @kitMealDailySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Meal Schedule'**
+  String get kitMealDailySchedule;
+
+  /// No description provided for @kitMealCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get kitMealCheck;
+
+  /// No description provided for @kitMealTodayMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Meals'**
+  String get kitMealTodayMeals;
+
+  /// No description provided for @kitMealBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get kitMealBreakfast;
+
+  /// No description provided for @kitMealLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get kitMealLunch;
+
+  /// No description provided for @kitMealDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get kitMealDinner;
+
+  /// No description provided for @kitMealSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Snack'**
+  String get kitMealSnack;
+
+  /// No description provided for @kitMealSnacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks'**
+  String get kitMealSnacks;
+
+  /// No description provided for @kitMealDessert.
+  ///
+  /// In en, this message translates to:
+  /// **'Dessert'**
+  String get kitMealDessert;
+
+  /// No description provided for @kitMealFoodsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}+ Foods'**
+  String kitMealFoodsCount(int n);
+
+  /// No description provided for @kitMealFindSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Something to Eat'**
+  String get kitMealFindSomething;
+
+  /// No description provided for @kitMealSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get kitMealSun;
+
+  /// No description provided for @kitSleepSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get kitSleepSun;
+
+  /// No description provided for @kitMealMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get kitMealMon;
+
+  /// No description provided for @kitSleepMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get kitSleepMon;
+
+  /// No description provided for @kitMealTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get kitMealTue;
+
+  /// No description provided for @kitSleepTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get kitSleepTue;
+
+  /// No description provided for @kitMealWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get kitMealWed;
+
+  /// No description provided for @kitSleepWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get kitSleepWed;
+
+  /// No description provided for @kitMealThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get kitMealThu;
+
+  /// No description provided for @kitSleepThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get kitSleepThu;
+
+  /// No description provided for @kitMealFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get kitMealFri;
+
+  /// No description provided for @kitSleepFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get kitSleepFri;
+
+  /// No description provided for @kitMealSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get kitMealSat;
+
+  /// No description provided for @kitSleepSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get kitSleepSat;
+
+  /// No description provided for @kitMealSearchPancake.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Pancake'**
+  String get kitMealSearchPancake;
+
+  /// No description provided for @kitMealCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get kitMealCategory;
+
+  /// No description provided for @kitMealRecommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation\nfor Diet'**
+  String get kitMealRecommendation;
+
+  /// No description provided for @kitMealPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get kitMealPopular;
+
+  /// No description provided for @kitMealScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal Schedule'**
+  String get kitMealScheduleTitle;
+
+  /// No description provided for @kitMealItemsCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Items | {cal} calories'**
+  String kitMealItemsCalories(int n, int cal);
+
+  /// No description provided for @kitMealTodayNutritions.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Meal Nutritions'**
+  String get kitMealTodayNutritions;
+
+  /// No description provided for @kitMealCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get kitMealCalories;
+
+  /// No description provided for @kitMealProteins.
+  ///
+  /// In en, this message translates to:
+  /// **'Proteins'**
+  String get kitMealProteins;
+
+  /// No description provided for @kitMealFats.
+  ///
+  /// In en, this message translates to:
+  /// **'Fats'**
+  String get kitMealFats;
+
+  /// No description provided for @kitMealCarbo.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbo'**
+  String get kitMealCarbo;
+
+  /// No description provided for @kitFoodSalmonNigiri.
+  ///
+  /// In en, this message translates to:
+  /// **'Salmon Nigiri'**
+  String get kitFoodSalmonNigiri;
+
+  /// No description provided for @kitFoodLowfatMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowfat Milk'**
+  String get kitFoodLowfatMilk;
+
+  /// No description provided for @kitFoodSalad.
+  ///
+  /// In en, this message translates to:
+  /// **'Salad'**
+  String get kitFoodSalad;
+
+  /// No description provided for @kitFoodCake.
+  ///
+  /// In en, this message translates to:
+  /// **'Cake'**
+  String get kitFoodCake;
+
+  /// No description provided for @kitFoodPie.
+  ///
+  /// In en, this message translates to:
+  /// **'Pie'**
+  String get kitFoodPie;
+
+  /// No description provided for @kitFoodSmoothies.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoothies'**
+  String get kitFoodSmoothies;
+
+  /// No description provided for @kitFoodBlueberryPancake.
+  ///
+  /// In en, this message translates to:
+  /// **'Blueberry Pancake'**
+  String get kitFoodBlueberryPancake;
+
+  /// No description provided for @kitFoodHoneyPancake.
+  ///
+  /// In en, this message translates to:
+  /// **'Honey Pancake'**
+  String get kitFoodHoneyPancake;
+
+  /// No description provided for @kitFoodCanaiBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Canai Bread'**
+  String get kitFoodCanaiBread;
+
+  /// No description provided for @kitFoodMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get kitFoodMedium;
+
+  /// No description provided for @kitFoodEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get kitFoodEasy;
+
+  /// No description provided for @kitFoodCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get kitFoodCoffee;
+
+  /// No description provided for @kitFoodChickenSteak.
+  ///
+  /// In en, this message translates to:
+  /// **'Chicken Steak'**
+  String get kitFoodChickenSteak;
+
+  /// No description provided for @kitFoodMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get kitFoodMilk;
+
+  /// No description provided for @kitFoodOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get kitFoodOrange;
+
+  /// No description provided for @kitFoodApplePie.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Pie'**
+  String get kitFoodApplePie;
+
+  /// No description provided for @kitFoodOatmeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Oatmeal'**
+  String get kitFoodOatmeal;
+
+  /// No description provided for @kitFoodWheatFlour.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat Flour'**
+  String get kitFoodWheatFlour;
+
+  /// No description provided for @kitFoodSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar'**
+  String get kitFoodSugar;
+
+  /// No description provided for @kitFoodBakingSoda.
+  ///
+  /// In en, this message translates to:
+  /// **'Baking Soda'**
+  String get kitFoodBakingSoda;
+
+  /// No description provided for @kitFoodEggs.
+  ///
+  /// In en, this message translates to:
+  /// **'Eggs'**
+  String get kitFoodEggs;
+
+  /// No description provided for @kitFoodNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition'**
+  String get kitFoodNutrition;
+
+  /// No description provided for @kitFoodDescriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Descriptions'**
+  String get kitFoodDescriptions;
+
+  /// No description provided for @kitFoodReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read More ...'**
+  String get kitFoodReadMore;
+
+  /// No description provided for @kitFoodReadLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Read Less'**
+  String get kitFoodReadLess;
+
+  /// No description provided for @kitFoodIngredientsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients That You\nWill Need'**
+  String get kitFoodIngredientsTitle;
+
+  /// No description provided for @kitFoodStepByStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step by Step'**
+  String get kitFoodStepByStep;
+
+  /// No description provided for @kitFoodStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare all of the ingredients that needed'**
+  String get kitFoodStep1;
+
+  /// No description provided for @kitFoodStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix flour, sugar, salt, and baking powder'**
+  String get kitFoodStep2;
+
+  /// No description provided for @kitFoodStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'In a separate bowl, mix the eggs and liquid milk until blended'**
+  String get kitFoodStep3;
+
+  /// No description provided for @kitFoodStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Pour the egg and milk mixture into the dry ingredients and stir until smooth'**
+  String get kitFoodStep4;
+
+  /// No description provided for @kitFoodDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pancakes are a favorite breakfast for many people, and who can resist them? Especially with a splash of real honey on top, everyone loves that! Besides being delicious, they are quick to make and easy to customize with your favorite toppings.'**
+  String get kitFoodDescription;
+
+  /// No description provided for @kitFoodMins.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}mins'**
+  String kitFoodMins(int n);
+
+  /// No description provided for @kitFoodFats.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}g fats'**
+  String kitFoodFats(int n);
+
+  /// No description provided for @kitFoodProteins.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}g proteins'**
+  String kitFoodProteins(int n);
+
+  /// No description provided for @kitFoodCarbo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}g carbo'**
+  String kitFoodCarbo(int n);
+
+  /// No description provided for @kitFoodGrams.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}grm'**
+  String kitFoodGrams(int n);
+
+  /// No description provided for @kitFoodTbsp.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} tbsp'**
+  String kitFoodTbsp(int n);
+
+  /// No description provided for @kitFoodTsp.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}tsp'**
+  String kitFoodTsp(int n);
+
+  /// No description provided for @kitFoodEggCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} items'**
+  String kitFoodEggCount(int n);
+
+  /// No description provided for @kitFoodItemsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Items'**
+  String kitFoodItemsHeader(int n);
+
+  /// No description provided for @kitFoodStepsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} Steps'**
+  String kitFoodStepsHeader(int n);
+
+  /// No description provided for @kitFoodBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String kitFoodBy(String name);
+
+  /// No description provided for @kitFoodAddToMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {meal} Meal'**
+  String kitFoodAddToMeal(String meal);
+
+  /// No description provided for @kitSleepTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Tracker'**
+  String get kitSleepTrackerTitle;
+
+  /// No description provided for @kitSleepHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 hour} other{{n} hours}}'**
+  String kitSleepHours(int n);
+
+  /// No description provided for @kitSleepLastNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Night Sleep'**
+  String get kitSleepLastNight;
+
+  /// No description provided for @kitSleepLastNightValue.
+  ///
+  /// In en, this message translates to:
+  /// **'8h 20m'**
+  String get kitSleepLastNightValue;
+
+  /// No description provided for @kitSleepDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Sleep Schedule'**
+  String get kitSleepDaily;
+
+  /// No description provided for @kitSleepCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get kitSleepCheck;
+
+  /// No description provided for @kitSleepTodaySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Schedule'**
+  String get kitSleepTodaySchedule;
+
+  /// No description provided for @kitSleepBedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime'**
+  String get kitSleepBedtime;
+
+  /// No description provided for @kitSleepAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm'**
+  String get kitSleepAlarm;
+
+  /// No description provided for @kitSleepInDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'in {h}hours {m}minutes'**
+  String kitSleepInDuration(int h, int m);
+
+  /// No description provided for @kitSleepHm.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}hours {m}minutes'**
+  String kitSleepHm(int h, int m);
+
+  /// No description provided for @kitSleepScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Schedule'**
+  String get kitSleepScheduleTitle;
+
+  /// No description provided for @kitSleepIdeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideal Hours for Sleep'**
+  String get kitSleepIdeal;
+
+  /// No description provided for @kitSleepLearnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn More'**
+  String get kitSleepLearnMore;
+
+  /// No description provided for @kitSleepYourSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Schedule'**
+  String get kitSleepYourSchedule;
+
+  /// No description provided for @kitSleepTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'You will get {h}hours {m}minutes\nfor tonight'**
+  String kitSleepTonight(int h, int m);
+
+  /// No description provided for @kitSleepAddAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Alarm'**
+  String get kitSleepAddAlarm;
+
+  /// No description provided for @kitSleepHoursOfSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours of sleep'**
+  String get kitSleepHoursOfSleep;
+
+  /// No description provided for @kitSleepRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get kitSleepRepeat;
+
+  /// No description provided for @kitSleepMonToFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon to Fri'**
+  String get kitSleepMonToFri;
+
+  /// No description provided for @kitSleepVibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate When Alarm Sound'**
+  String get kitSleepVibrate;
+
+  /// No description provided for @kitSleepAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get kitSleepAdd;
+
+  /// No description provided for @kitPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress Photo'**
+  String get kitPhotoTitle;
+
+  /// No description provided for @kitPhotoReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder!'**
+  String get kitPhotoReminder;
+
+  /// No description provided for @kitPhotoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Photos Fall On July 08'**
+  String get kitPhotoNext;
+
+  /// No description provided for @kitPhotoTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Your Progress Each\nMonth With Photo'**
+  String get kitPhotoTrack;
+
+  /// No description provided for @kitPhotoLearnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn More'**
+  String get kitPhotoLearnMore;
+
+  /// No description provided for @kitPhotoCompareMy.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare my Photo'**
+  String get kitPhotoCompareMy;
+
+  /// No description provided for @kitPhotoCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get kitPhotoCompare;
+
+  /// No description provided for @kitPhotoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get kitPhotoGallery;
+
+  /// No description provided for @kitPhotoSeeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See more'**
+  String get kitPhotoSeeMore;
+
+  /// No description provided for @kitPhotoDate1.
+  ///
+  /// In en, this message translates to:
+  /// **'2 June'**
+  String get kitPhotoDate1;
+
+  /// No description provided for @kitPhotoDate2.
+  ///
+  /// In en, this message translates to:
+  /// **'5 May'**
+  String get kitPhotoDate2;
+
+  /// No description provided for @kitPhotoComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison'**
+  String get kitPhotoComparison;
+
+  /// No description provided for @kitPhotoSelectMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Month 1'**
+  String get kitPhotoSelectMonth1;
+
+  /// No description provided for @kitPhotoSelectMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Month 2'**
+  String get kitPhotoSelectMonth2;
+
+  /// No description provided for @kitPhotoSelectMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Month'**
+  String get kitPhotoSelectMonth;
+
+  /// No description provided for @kitPhotoResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get kitPhotoResult;
+
+  /// No description provided for @kitPhotoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get kitPhotoPhoto;
+
+  /// No description provided for @kitPhotoStatistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistic'**
+  String get kitPhotoStatistic;
+
+  /// No description provided for @kitPhotoAvgProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Average Progress'**
+  String get kitPhotoAvgProgress;
+
+  /// No description provided for @kitPhotoGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get kitPhotoGood;
+
+  /// No description provided for @kitPhotoFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front Facing'**
+  String get kitPhotoFront;
+
+  /// No description provided for @kitPhotoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back Facing'**
+  String get kitPhotoBack;
+
+  /// No description provided for @kitPhotoLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left Facing'**
+  String get kitPhotoLeft;
+
+  /// No description provided for @kitPhotoRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right Facing'**
+  String get kitPhotoRight;
+
+  /// No description provided for @kitPhotoLoseWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose Weight'**
+  String get kitPhotoLoseWeight;
+
+  /// No description provided for @kitPhotoHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height Increase'**
+  String get kitPhotoHeight;
+
+  /// No description provided for @kitPhotoMuscle.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscle Mass Increase'**
+  String get kitPhotoMuscle;
+
+  /// No description provided for @kitPhotoAbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Abs'**
+  String get kitPhotoAbs;
+
+  /// No description provided for @kitPhotoBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get kitPhotoBackHome;
+
+  /// No description provided for @kitPhotoMinsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} mins ago'**
+  String kitPhotoMinsAgo(int n);
+
+  /// No description provided for @kitPhotoMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'January'**
+  String get kitPhotoMonth1;
+
+  /// No description provided for @kitPhotoMs1.
+  ///
+  /// In en, this message translates to:
+  /// **'Jan'**
+  String get kitPhotoMs1;
+
+  /// No description provided for @kitPhotoMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'February'**
+  String get kitPhotoMonth2;
+
+  /// No description provided for @kitPhotoMs2.
+  ///
+  /// In en, this message translates to:
+  /// **'Feb'**
+  String get kitPhotoMs2;
+
+  /// No description provided for @kitPhotoMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get kitPhotoMonth3;
+
+  /// No description provided for @kitPhotoMs3.
+  ///
+  /// In en, this message translates to:
+  /// **'Mar'**
+  String get kitPhotoMs3;
+
+  /// No description provided for @kitPhotoMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'April'**
+  String get kitPhotoMonth4;
+
+  /// No description provided for @kitPhotoMs4.
+  ///
+  /// In en, this message translates to:
+  /// **'Apr'**
+  String get kitPhotoMs4;
+
+  /// No description provided for @kitPhotoMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get kitPhotoMonth5;
+
+  /// No description provided for @kitPhotoMs5.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get kitPhotoMs5;
+
+  /// No description provided for @kitPhotoMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get kitPhotoMonth6;
+
+  /// No description provided for @kitPhotoMs6.
+  ///
+  /// In en, this message translates to:
+  /// **'Jun'**
+  String get kitPhotoMs6;
+
+  /// No description provided for @kitPhotoMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get kitPhotoMonth7;
+
+  /// No description provided for @kitPhotoMs7.
+  ///
+  /// In en, this message translates to:
+  /// **'Jul'**
+  String get kitPhotoMs7;
+
+  /// No description provided for @kitPhotoMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'August'**
+  String get kitPhotoMonth8;
+
+  /// No description provided for @kitPhotoMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get kitPhotoMonth9;
+
+  /// No description provided for @kitPhotoMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get kitPhotoMonth10;
+
+  /// No description provided for @kitPhotoMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get kitPhotoMonth11;
+
+  /// No description provided for @kitPhotoMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get kitPhotoMonth12;
+
+  /// No description provided for @kitHomeWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back,'**
+  String get kitHomeWelcomeBack;
+
+  /// No description provided for @kitHomeBmi.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI (Body Mass Index)'**
+  String get kitHomeBmi;
+
+  /// No description provided for @kitHomeNormalWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a normal weight'**
+  String get kitHomeNormalWeight;
+
+  /// No description provided for @kitHomeTodayTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Today Target'**
+  String get kitHomeTodayTarget;
+
+  /// No description provided for @kitHomeCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get kitHomeCheck;
+
+  /// No description provided for @kitHomeActivityStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Status'**
+  String get kitHomeActivityStatus;
+
+  /// No description provided for @kitHomeHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Rate'**
+  String get kitHomeHeartRate;
+
+  /// No description provided for @kitHomeWaterIntake.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Intake'**
+  String get kitHomeWaterIntake;
+
+  /// No description provided for @kitHomeWaterTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'4 Liters'**
+  String get kitHomeWaterTotal;
+
+  /// No description provided for @kitHomeRealtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Real time updates'**
+  String get kitHomeRealtime;
+
+  /// No description provided for @kitHomeWaterNow.
+  ///
+  /// In en, this message translates to:
+  /// **'4pm - now'**
+  String get kitHomeWaterNow;
+
+  /// No description provided for @kitHomeSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get kitHomeSleep;
+
+  /// No description provided for @kitHomeSleepValue.
+  ///
+  /// In en, this message translates to:
+  /// **'8h 20m'**
+  String get kitHomeSleepValue;
+
+  /// No description provided for @kitHomeCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get kitHomeCalories;
+
+  /// No description provided for @kitHomeCalLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'230kCal\nleft'**
+  String get kitHomeCalLeft;
+
+  /// No description provided for @kitHomeWorkoutProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Progress'**
+  String get kitHomeWorkoutProgress;
+
+  /// No description provided for @kitHomeWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get kitHomeWeekly;
+
+  /// No description provided for @kitHomeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get kitHomeMonthly;
+
+  /// No description provided for @kitHomeLatestWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Workout'**
+  String get kitHomeLatestWorkout;
+
+  /// No description provided for @kitHomeSeeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See More'**
+  String get kitHomeSeeMore;
+
+  /// No description provided for @kitHomeWorkoutFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Body Workout'**
+  String get kitHomeWorkoutFull;
+
+  /// No description provided for @kitHomeWorkoutLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower Body Workout'**
+  String get kitHomeWorkoutLower;
+
+  /// No description provided for @kitHomeWorkoutAb.
+  ///
+  /// In en, this message translates to:
+  /// **'Ab Workout'**
+  String get kitHomeWorkoutAb;
+
+  /// No description provided for @kitHomeSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get kitHomeSun;
+
+  /// No description provided for @kitHomeMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get kitHomeMon;
+
+  /// No description provided for @kitHomeTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get kitHomeTue;
+
+  /// No description provided for @kitHomeWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get kitHomeWed;
+
+  /// No description provided for @kitHomeThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get kitHomeThu;
+
+  /// No description provided for @kitHomeFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get kitHomeFri;
+
+  /// No description provided for @kitHomeSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get kitHomeSat;
+
+  /// No description provided for @kitHomeMinsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} mins ago'**
+  String kitHomeMinsAgo(int n);
+
+  /// No description provided for @kitCommonWorkoutMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{kcal} Calories Burn | {time}minutes'**
+  String kitCommonWorkoutMeta(String kcal, String time);
+
+  /// No description provided for @kitProfilePersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Data'**
+  String get kitProfilePersonal;
+
+  /// No description provided for @kitProfileAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement'**
+  String get kitProfileAchievement;
+
+  /// No description provided for @kitProfileActivityHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity History'**
+  String get kitProfileActivityHistory;
+
+  /// No description provided for @kitProfileWorkoutProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout Progress'**
+  String get kitProfileWorkoutProgress;
+
+  /// No description provided for @kitProfileContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get kitProfileContact;
+
+  /// No description provided for @kitProfilePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get kitProfilePrivacy;
+
+  /// No description provided for @kitProfileSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting'**
+  String get kitProfileSetting;
+
+  /// No description provided for @kitProfileProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose a Fat Program'**
+  String get kitProfileProgram;
+
+  /// No description provided for @kitProfileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get kitProfileEdit;
+
+  /// No description provided for @kitProfileHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get kitProfileHeight;
+
+  /// No description provided for @kitProfileWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get kitProfileWeight;
+
+  /// No description provided for @kitProfileAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get kitProfileAge;
+
+  /// No description provided for @kitProfileAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get kitProfileAccount;
+
+  /// No description provided for @kitProfileNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get kitProfileNotification;
+
+  /// No description provided for @kitProfilePopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop-up Notification'**
+  String get kitProfilePopup;
+
+  /// No description provided for @kitProfileOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kitProfileOther;
+
+  /// No description provided for @kitProfileLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get kitProfileLanguage;
+
+  /// No description provided for @kitProfileLangSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get kitProfileLangSystem;
+
+  /// No description provided for @kitProfileLangVi.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiếng Việt'**
+  String get kitProfileLangVi;
+
+  /// No description provided for @kitProfileLangEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get kitProfileLangEn;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/view/login/what_your_goal_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,14 +36,14 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                   height: media.width * 0.05,
                 ),
                 Text(
-                  "Let’s complete your profile",
+                  context.l10n.kitAuthCompleteTitle,
                   style: TextStyle(
                       color: TColor.black,
                       fontSize: 20,
                       fontWeight: FontWeight.w700),
                 ),
                 Text(
-                  "It will help us to know more about you!",
+                  context.l10n.kitAuthCompleteSub,
                   style: TextStyle(color: TColor.gray, fontSize: 12),
                 ),
                 SizedBox(
@@ -75,7 +76,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                               Expanded(
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton(
-                                    items: ["Male", "Female"]
+                                    items: [context.l10n.kitAuthMale, context.l10n.kitAuthFemale]
                                         .map((name) => DropdownMenuItem(
                                               value: name,
                                               child: Text(
@@ -89,7 +90,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                                     onChanged: (value) {},
                                     isExpanded: true,
                                     hint: Text(
-                                      "Choose Gender",
+                                      context.l10n.kitAuthChooseGender,
                                       style: TextStyle(
                                           color: TColor.gray, fontSize: 12),
                                     ),
@@ -106,7 +107,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                       ),
                       RoundTextField(
                         controller: txtDate,
-                        hitText: "Date of Birth",
+                        hitText: context.l10n.kitAuthDob,
                         icon: "assets/kit/img/date.png",
                       ),
                       SizedBox(
@@ -117,7 +118,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                           Expanded(
                             child: RoundTextField(
                               controller: txtDate,
-                              hitText: "Your Weight",
+                              hitText: context.l10n.kitAuthWeight,
                               icon: "assets/kit/img/weight.png",
                             ),
                           ),
@@ -135,7 +136,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                               borderRadius: BorderRadius.circular(15),
                             ),
                             child: Text(
-                              "KG",
+                              context.l10n.kitAuthKg,
                               style:
                                   TextStyle(color: TColor.white, fontSize: 12),
                             ),
@@ -150,7 +151,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                           Expanded(
                             child: RoundTextField(
                               controller: txtDate,
-                              hitText: "Your Height",
+                              hitText: context.l10n.kitAuthHeight,
                               icon: "assets/kit/img/hight.png",
                             ),
                           ),
@@ -168,7 +169,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                               borderRadius: BorderRadius.circular(15),
                             ),
                             child: Text(
-                              "CM",
+                              context.l10n.kitAuthCm,
                               style:
                                   TextStyle(color: TColor.white, fontSize: 12),
                             ),
@@ -179,7 +180,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                         height: media.width * 0.07,
                       ),
                       RoundButton(
-                          title: "Next >",
+                          title: context.l10n.kitAuthNext,
                           onPressed: () {
                             Navigator.push(
                                 context,

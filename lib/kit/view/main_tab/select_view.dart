@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/view/meal_planner/meal_planner_view.dart';
 import 'package:exercies_app_vlm/kit/view/workout_tracker/workout_tracker_view.dart';
@@ -19,7 +20,7 @@ class SelectView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             RoundButton(
-                title: "Workout Tracker",
+                title: context.l10n.kitTabWorkoutTracker,
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -32,7 +33,7 @@ class SelectView extends StatelessWidget {
                 const SizedBox(height: 15,),
 
                   RoundButton(
-                title: "Meal Planner",
+                title: context.l10n.kitTabMealPlanner,
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -45,7 +46,7 @@ class SelectView extends StatelessWidget {
                 const SizedBox(height: 15,),
 
                   RoundButton(
-                title: "Sleep Tracker",
+                title: context.l10n.kitTabSleepTracker,
                 onPressed: () {
                   Navigator.push(
                     context,

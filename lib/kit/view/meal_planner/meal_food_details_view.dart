@@ -1,10 +1,10 @@
 import 'package:exercies_app_vlm/kit/common_widget/meal_recommed_cell.dart';
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
 import '../../common_widget/meal_category_cell.dart';
 import '../../common_widget/popular_meal_row.dart';
-import '../../common_widget/today_meal_row.dart';
 import 'food_info_details_view.dart';
 
 class MealFoodDetailsView extends StatefulWidget {
@@ -18,74 +18,50 @@ class MealFoodDetailsView extends StatefulWidget {
 class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
   TextEditingController txtSearch = TextEditingController();
 
-  List categoryArr = [
-    {
-      "name": "Salad",
-      "image": "assets/kit/img/c_1.png",
-    },
-    {
-      "name": "Cake",
-      "image": "assets/kit/img/c_2.png",
-    },
-    {
-      "name": "Pie",
-      "image": "assets/kit/img/c_3.png",
-    },
-    {
-      "name": "Smoothies",
-      "image": "assets/kit/img/c_4.png",
-    },
-    {
-      "name": "Salad",
-      "image": "assets/kit/img/c_1.png",
-    },
-    {
-      "name": "Cake",
-      "image": "assets/kit/img/c_2.png",
-    },
-    {
-      "name": "Pie",
-      "image": "assets/kit/img/c_3.png",
-    },
-    {
-      "name": "Smoothies",
-      "image": "assets/kit/img/c_4.png",
-    },
+  List get categoryArr => [
+    {"name": context.l10n.kitFoodSalad, "image": "assets/kit/img/c_1.png"},
+    {"name": context.l10n.kitFoodCake, "image": "assets/kit/img/c_2.png"},
+    {"name": context.l10n.kitFoodPie, "image": "assets/kit/img/c_3.png"},
+    {"name": context.l10n.kitFoodSmoothies, "image": "assets/kit/img/c_4.png"},
+    {"name": context.l10n.kitFoodSalad, "image": "assets/kit/img/c_1.png"},
+    {"name": context.l10n.kitFoodCake, "image": "assets/kit/img/c_2.png"},
+    {"name": context.l10n.kitFoodPie, "image": "assets/kit/img/c_3.png"},
+    {"name": context.l10n.kitFoodSmoothies, "image": "assets/kit/img/c_4.png"},
   ];
 
-  List popularArr = [
+  List get popularArr => [
     {
-      "name": "Blueberry Pancake",
+      "name": context.l10n.kitFoodBlueberryPancake,
       "image": "assets/kit/img/f_1.png",
-      "b_image":"assets/kit/img/pancake_1.png",
-      "size": "Medium",
-      "time": "30mins",
-      "kcal": "230kCal"
+      "b_image": "assets/kit/img/pancake_1.png",
+      "size": context.l10n.kitFoodMedium,
+      "time": context.l10n.kitFoodMins(30),
+      "kcal": "230kCal",
     },
     {
-      "name": "Salmon Nigiri",
+      "name": context.l10n.kitFoodSalmonNigiri,
       "image": "assets/kit/img/f_2.png",
-       "b_image": "assets/kit/img/nigiri.png",
-      "size": "Medium",
-      "time": "20mins",
-      "kcal": "120kCal"
+      "b_image": "assets/kit/img/nigiri.png",
+      "size": context.l10n.kitFoodMedium,
+      "time": context.l10n.kitFoodMins(20),
+      "kcal": "120kCal",
     },
   ];
 
-  List recommendArr = [
+  List get recommendArr => [
     {
-      "name": "Honey Pancake",
+      "name": context.l10n.kitFoodHoneyPancake,
       "image": "assets/kit/img/rd_1.png",
-      "size": "Easy",
-      "time": "30mins",
-      "kcal": "180kCal"
+      "size": context.l10n.kitFoodEasy,
+      "time": context.l10n.kitFoodMins(30),
+      "kcal": "180kCal",
     },
     {
-      "name": "Canai Bread",
+      "name": context.l10n.kitFoodCanaiBread,
       "image": "assets/kit/img/m_4.png",
-      "size": "Easy",
-      "time": "20mins",
-      "kcal": "230kCal"
+      "size": context.l10n.kitFoodEasy,
+      "time": context.l10n.kitFoodMins(20),
+      "kcal": "230kCal",
     },
   ];
 
@@ -108,8 +84,9 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
             width: 40,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-                color: TColor.lightGray,
-                borderRadius: BorderRadius.circular(10)),
+              color: TColor.lightGray,
+              borderRadius: BorderRadius.circular(10),
+            ),
             child: Image.asset(
               "assets/kit/img/black_btn.png",
               width: 15,
@@ -121,7 +98,10 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
         title: Text(
           widget.eObj["name"].toString(),
           style: TextStyle(
-              color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
+            color: TColor.black,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         actions: [
           InkWell(
@@ -132,8 +112,9 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
               width: 40,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                  color: TColor.lightGray,
-                  borderRadius: BorderRadius.circular(10)),
+                color: TColor.lightGray,
+                borderRadius: BorderRadius.circular(10),
+              ),
               child: Image.asset(
                 "assets/kit/img/more_btn.png",
                 width: 15,
@@ -141,7 +122,7 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
                 fit: BoxFit.contain,
               ),
             ),
-          )
+          ),
         ],
       ),
       backgroundColor: TColor.white,
@@ -153,20 +134,22 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
               margin: const EdgeInsets.symmetric(horizontal: 20),
               padding: const EdgeInsets.symmetric(horizontal: 8),
               decoration: BoxDecoration(
-                  color: TColor.white,
-                  borderRadius: BorderRadius.circular(15),
-                  boxShadow: const [
-                    BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 2,
-                        offset: Offset(0, 1))
-                  ]),
+                color: TColor.white,
+                borderRadius: BorderRadius.circular(15),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 2,
+                    offset: Offset(0, 1),
+                  ),
+                ],
+              ),
               child: Row(
                 children: [
                   Expanded(
-                      child: TextField(
-                    controller: txtSearch,
-                    decoration: InputDecoration(
+                    child: TextField(
+                      controller: txtSearch,
+                      decoration: InputDecoration(
                         focusedBorder: InputBorder.none,
                         enabledBorder: InputBorder.none,
                         prefixIcon: Image.asset(
@@ -174,8 +157,10 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
                           width: 25,
                           height: 25,
                         ),
-                        hintText: "Search Pancake"),
-                  )),
+                        hintText: context.l10n.kitMealSearchPancake,
+                      ),
+                    ),
+                  ),
                   Container(
                     margin: const EdgeInsets.symmetric(horizontal: 8),
                     width: 1,
@@ -189,24 +174,23 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
                       width: 25,
                       height: 25,
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
-            SizedBox(
-              height: media.width * 0.05,
-            ),
+            SizedBox(height: media.width * 0.05),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Category",
+                    context.l10n.kitMealCategory,
                     style: TextStyle(
-                        color: TColor.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700),
+                      color: TColor.black,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ],
               ),
@@ -214,84 +198,73 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
             SizedBox(
               height: 120,
               child: ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: categoryArr.length,
-                  itemBuilder: (context, index) {
-                    var cObj = categoryArr[index] as Map? ?? {};
-                    return MealCategoryCell(
-                      cObj: cObj,
-                      index: index,
-                    );
-                  }),
+                padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                scrollDirection: Axis.horizontal,
+                itemCount: categoryArr.length,
+                itemBuilder: (context, index) {
+                  var cObj = categoryArr[index] as Map? ?? {};
+                  return MealCategoryCell(cObj: cObj, index: index);
+                },
+              ),
             ),
-            SizedBox(
-              height: media.width * 0.05,
-            ),
+            SizedBox(height: media.width * 0.05),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Text(
-                "Recommendation\nfor Diet",
+                context.l10n.kitMealRecommendation,
                 style: TextStyle(
-                    color: TColor.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700),
+                  color: TColor.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             SizedBox(
               height: media.width * 0.6,
               child: ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: recommendArr.length,
-                  itemBuilder: (context, index) {
-                    var fObj = recommendArr[index] as Map? ?? {};
-                    return MealRecommendCell(
-                      fObj: fObj,
-                      index: index,
-                    );
-                  }),
+                padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                scrollDirection: Axis.horizontal,
+                itemCount: recommendArr.length,
+                itemBuilder: (context, index) {
+                  var fObj = recommendArr[index] as Map? ?? {};
+                  return MealRecommendCell(fObj: fObj, index: index);
+                },
+              ),
             ),
-            SizedBox(
-              height: media.width * 0.05,
-            ),
+            SizedBox(height: media.width * 0.05),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Text(
-                "Popular",
+                context.l10n.kitMealPopular,
                 style: TextStyle(
-                    color: TColor.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700),
+                  color: TColor.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemCount: popularArr.length,
-                itemBuilder: (context, index) {
-                  var fObj = popularArr[index] as Map? ?? {};
-                  return InkWell(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => FoodInfoDetailsView(
-                            dObj: fObj,
-                            mObj: widget.eObj,
-                          ),
-                        ),
-                      );
-                    },
-                    child: PopularMealRow(
-                      mObj: fObj,
-                    ),
-                  );
-                }),
-            SizedBox(
-              height: media.width * 0.05,
+              padding: const EdgeInsets.symmetric(horizontal: 15.0),
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: popularArr.length,
+              itemBuilder: (context, index) {
+                var fObj = popularArr[index] as Map? ?? {};
+                return InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            FoodInfoDetailsView(dObj: fObj, mObj: widget.eObj),
+                      ),
+                    );
+                  },
+                  child: PopularMealRow(mObj: fObj),
+                );
+              },
             ),
+            SizedBox(height: media.width * 0.05),
           ],
         ),
       ),

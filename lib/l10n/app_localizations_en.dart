@@ -13,331 +13,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'FitApp';
 
   @override
-  String get tabExercises => 'Exercises';
-
-  @override
-  String get tabSchedule => 'Schedule';
-
-  @override
-  String get tabCoach => 'AI Coach';
-
-  @override
-  String get tabStats => 'Stats';
-
-  @override
   String get retry => 'Try again';
 
   @override
-  String get exercisesTitle => 'Daily Training';
-
-  @override
-  String get exercisesSubtitle => 'Explore exercises and improve your fitness';
-
-  @override
-  String get searchHint => 'Search exercises, muscle groups, equipment...';
-
-  @override
-  String get filterAll => 'All';
-
-  @override
-  String get filterCardio => 'Cardio';
-
-  @override
-  String get filterChest => 'Chest';
-
-  @override
-  String get filterBack => 'Back';
-
-  @override
-  String get filterWaist => 'Abs';
-
-  @override
-  String get filterUpperArms => 'Arms';
-
-  @override
-  String get filterUpperLegs => 'Legs';
-
-  @override
-  String loadError(String error) {
-    return 'Failed to load data: $error';
-  }
-
-  @override
-  String get noExercisesFound => 'No matching exercises found.';
-
-  @override
-  String muscleGroupLabel(String value) {
-    return 'Muscle group: $value';
-  }
-
-  @override
-  String targetLabel(String value) {
-    return 'Target: $value';
-  }
-
-  @override
-  String equipmentLabel(String value) {
-    return 'Equipment: $value';
-  }
-
-  @override
-  String secondaryMusclesLabel(String value) {
-    return 'Secondary muscles: $value';
-  }
-
-  @override
-  String get howToTitle => 'How to do it:';
-
-  @override
-  String get noInstructions => 'No instructions for this exercise yet.';
-
-  @override
-  String get viewDetails => 'View details';
-
-  @override
-  String get stepByStep => 'Step-by-step instructions';
-
-  @override
   String get tips => 'Tips';
-
-  @override
-  String get addToSchedule => 'Add to schedule';
-
-  @override
-  String get scheduleAdded => 'Added to your schedule.';
-
-  @override
-  String get checkFormWithCamera => 'Check your form with the camera';
-
-  @override
-  String get poseNotSupported => 'Form check not available yet';
-
-  @override
-  String get categoryWaist => 'Abs / Waist';
-
-  @override
-  String get categoryUpperArms => 'Upper arms (biceps / triceps)';
-
-  @override
-  String get categoryLowerArms => 'Forearms';
-
-  @override
-  String get categoryUpperLegs => 'Thighs / Upper legs';
-
-  @override
-  String get categoryLowerLegs => 'Calves / Lower legs';
-
-  @override
-  String get categoryBack => 'Back';
-
-  @override
-  String get categoryChest => 'Chest';
-
-  @override
-  String get categoryShoulders => 'Shoulders';
-
-  @override
-  String get categoryCardio => 'Cardio';
-
-  @override
-  String get categoryNeck => 'Neck';
-
-  @override
-  String get equipmentBodyWeight => 'Body weight';
-
-  @override
-  String get equipmentDumbbell => 'Dumbbell';
-
-  @override
-  String get equipmentBarbell => 'Barbell';
-
-  @override
-  String get equipmentCable => 'Cable machine';
-
-  @override
-  String get equipmentLeverageMachine => 'Leverage machine';
-
-  @override
-  String get equipmentBand => 'Resistance band';
-
-  @override
-  String get equipmentSmithMachine => 'Smith machine';
-
-  @override
-  String get equipmentKettlebell => 'Kettlebell';
-
-  @override
-  String get equipmentWeighted => 'Added weight';
-
-  @override
-  String get equipmentStabilityBall => 'Stability ball';
-
-  @override
-  String get equipmentEzBarbell => 'EZ bar';
-
-  @override
-  String get scheduleTitle => 'Schedule';
-
-  @override
-  String get scheduleSubtitle => 'Plan and track your workouts';
-
-  @override
-  String get scheduleEmpty => 'No workouts planned for this day.';
-
-  @override
-  String get addScheduleTitle => 'Add workout';
-
-  @override
-  String get markDone => 'Mark as done';
-
-  @override
-  String get unmarkDone => 'Mark as not done';
-
-  @override
-  String get delete => 'Delete';
-
-  @override
-  String setsReps(int sets, int reps) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sets,
-      locale: localeName,
-      other: '$sets sets',
-      one: '1 set',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      reps,
-      locale: localeName,
-      other: '$reps reps',
-      one: '1 rep',
-    );
-    return '$_temp0 x $_temp1';
-  }
-
-  @override
-  String get fieldExercise => 'Exercise';
-
-  @override
-  String get pickExercise => 'Choose an exercise';
-
-  @override
-  String get fieldDate => 'Date';
-
-  @override
-  String get fieldTime => 'Time';
-
-  @override
-  String get fieldSets => 'Sets';
-
-  @override
-  String get fieldReps => 'Reps';
-
-  @override
-  String decreaseField(String label) {
-    return 'Decrease $label';
-  }
-
-  @override
-  String increaseField(String label) {
-    return 'Increase $label';
-  }
-
-  @override
-  String get saveSchedule => 'Save';
-
-  @override
-  String get loadExercisesFailed => 'Could not load the exercise list.';
-
-  @override
-  String get weekdayMon => 'Mon';
-
-  @override
-  String get weekdayTue => 'Tue';
-
-  @override
-  String get weekdayWed => 'Wed';
-
-  @override
-  String get weekdayThu => 'Thu';
-
-  @override
-  String get weekdayFri => 'Fri';
-
-  @override
-  String get weekdaySat => 'Sat';
-
-  @override
-  String get weekdaySun => 'Sun';
-
-  @override
-  String get statsTitle => 'Health & Stats';
-
-  @override
-  String get days7 => '7 days';
-
-  @override
-  String get days30 => '30 days';
-
-  @override
-  String get statSessions => 'Workouts';
-
-  @override
-  String get statReps => 'Reps';
-
-  @override
-  String get statMinutes => 'Minutes';
-
-  @override
-  String get repsPerDay => 'Reps per day';
-
-  @override
-  String get noSessionsInRange => 'No workouts in this period';
-
-  @override
-  String get recentActivity => 'Recent activity';
-
-  @override
-  String get noActivity =>
-      'No activity yet. Complete an exercise to see it here.';
-
-  @override
-  String exerciseFallback(String id) {
-    return 'Exercise $id';
-  }
-
-  @override
-  String activitySummary(int reps, int sets) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sets,
-      locale: localeName,
-      other: '$reps reps x $sets sets',
-      one: '$reps reps x 1 set',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activitySummaryMinutes(int reps, int sets, int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sets,
-      locale: localeName,
-      other: '$reps reps x $sets sets - $minutes min',
-      one: '$reps reps x 1 set - $minutes min',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String loadWorkoutsError(String error) {
-    return 'Could not load workout data: $error';
-  }
-
-  @override
-  String get coachSuggestions => 'Suggestions from your coach';
-
-  @override
-  String actionEvent(String name) {
-    return 'Action: $name';
-  }
 
   @override
   String get themeTooltip => 'Appearance';
@@ -362,29 +41,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEn => 'English';
-
-  @override
-  String get coachTitle => 'AI Coach assistant';
-
-  @override
-  String get coachGreeting =>
-      'Hi! I\'m your AI Coach. Ask me about exercises or say \'recommend a workout\'!';
-
-  @override
-  String coachConnError(String error) {
-    return 'Sorry, a connection error occurred: $error';
-  }
-
-  @override
-  String get coachRecorded => 'AI Coach recorded your completed exercise!';
-
-  @override
-  String coachSaveFailed(String error) {
-    return 'Could not save the workout: $error';
-  }
-
-  @override
-  String get messageHint => 'Type a message...';
 
   @override
   String get send => 'Send';
@@ -418,4 +74,1218 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get poseCameraSide => 'Place the camera at your side (side view)';
+
+  @override
+  String get kitWorkAddSchedule => 'Add Schedule';
+
+  @override
+  String get kitWorkTime => 'Time';
+
+  @override
+  String get kitWorkDetails => 'Details Workout';
+
+  @override
+  String get kitWorkChooseWorkout => 'Choose Workout';
+
+  @override
+  String get kitWorkUpperbody => 'Upperbody';
+
+  @override
+  String get kitWorkDifficulty => 'Difficulty';
+
+  @override
+  String get kitWorkBeginner => 'Beginner';
+
+  @override
+  String get kitWorkCustomReps => 'Custom Repetitions';
+
+  @override
+  String get kitWorkCustomWeights => 'Custom Weights';
+
+  @override
+  String get kitWorkSave => 'Save';
+
+  @override
+  String get kitWorkStep1Title => 'Spread Your Arms';
+
+  @override
+  String get kitWorkStep1Detail =>
+      'To make the gestures feel more relaxed, stretch your arms as you start this movement. No bending of hands.';
+
+  @override
+  String get kitWorkStep2Title => 'Rest at The Toe';
+
+  @override
+  String get kitWorkStep2Detail =>
+      'The basis of this movement is jumping. Now, what needs to be considered is that you have to use the tips of your feet';
+
+  @override
+  String get kitWorkStep3Title => 'Adjust Foot Movement';
+
+  @override
+  String get kitWorkStep3Detail =>
+      'Jumping Jack is not just an ordinary jump. But, you also have to pay close attention to leg movements.';
+
+  @override
+  String get kitWorkStep4Title => 'Clapping Both Hands';
+
+  @override
+  String get kitWorkStep4Detail =>
+      'This cannot be taken lightly. You see, without realizing it, the clapping of your hands helps you to keep your rhythm while doing the Jumping Jack';
+
+  @override
+  String get kitWorkEasyCalories => 'Easy | 390 Calories Burn';
+
+  @override
+  String get kitWorkDescriptions => 'Descriptions';
+
+  @override
+  String get kitWorkJumpingJackDesc =>
+      'A jumping jack, also known as a star jump and called a side-straddle hop in the US military, is a physical jumping exercise performed by jumping to a position with the legs spread wide A jumping jack, also known as a star jump and called a side-straddle hop in the US military, is a physical jumping exercise performed by jumping to a position with the legs spread wide';
+
+  @override
+  String get kitWorkReadMore => ' Read More ...';
+
+  @override
+  String get kitWorkReadLess => ' Read Less';
+
+  @override
+  String get kitWorkHowTo => 'How To Do It';
+
+  @override
+  String kitWorkSetsCount(int n) {
+    return '$n Sets';
+  }
+
+  @override
+  String kitWorkCaloriesBurn(int n) {
+    return '$n Calories Burn';
+  }
+
+  @override
+  String get kitWorkTimes => 'times';
+
+  @override
+  String get kitWorkFullbody => 'Fullbody Workout';
+
+  @override
+  String get kitWorkUpperbodyWorkout => 'Upperbody Workout';
+
+  @override
+  String get kitWorkLowerbodyWorkout => 'Lowerbody Workout';
+
+  @override
+  String get kitWorkAbWorkout => 'Ab Workout';
+
+  @override
+  String get kitWorkTodayTime => 'Today, 03:00pm';
+
+  @override
+  String get kitWorkJuneTime => 'June 05, 02:00pm';
+
+  @override
+  String get kitWorkBarbell => 'Barbell';
+
+  @override
+  String get kitWorkSkippingRope => 'Skipping Rope';
+
+  @override
+  String get kitWorkBottle => 'Bottle 1 Liters';
+
+  @override
+  String kitWorkSetN(int n) {
+    return 'Set $n';
+  }
+
+  @override
+  String get kitWorkWarmUp => 'Warm Up';
+
+  @override
+  String get kitWorkJumpingJack => 'Jumping Jack';
+
+  @override
+  String get kitWorkSkipping => 'Skipping';
+
+  @override
+  String get kitWorkSquats => 'Squats';
+
+  @override
+  String get kitWorkArmRaises => 'Arm Raises';
+
+  @override
+  String get kitWorkRestDrink => 'Rest and Drink';
+
+  @override
+  String get kitWorkScheduleWorkout => 'Schedule Workout';
+
+  @override
+  String get kitWorkYoullNeed => 'You\'ll Need';
+
+  @override
+  String kitWorkItemsCount(int n) {
+    return '$n Items';
+  }
+
+  @override
+  String get kitWorkExercises => 'Exercises';
+
+  @override
+  String get kitWorkStartWorkout => 'Start Workout';
+
+  @override
+  String kitWorkExercisesCount(int n) {
+    return '$n Exercises';
+  }
+
+  @override
+  String kitWorkMinsShort(int n) {
+    return '${n}mins';
+  }
+
+  @override
+  String get kitWorkTrackerTitle => 'Workout Tracker';
+
+  @override
+  String kitWorkMinsAgo(int n) {
+    return '$n mins ago';
+  }
+
+  @override
+  String get kitWorkDailySchedule => 'Daily Workout Schedule';
+
+  @override
+  String get kitWorkCheck => 'Check';
+
+  @override
+  String get kitWorkUpcoming => 'Upcoming Workout';
+
+  @override
+  String get kitWorkSeeMore => 'See More';
+
+  @override
+  String get kitWorkWhatTrain => 'What Do You Want to Train';
+
+  @override
+  String get kitWorkDaySun => 'Sun';
+
+  @override
+  String get kitWorkDayMon => 'Mon';
+
+  @override
+  String get kitWorkDayTue => 'Tue';
+
+  @override
+  String get kitWorkDayWed => 'Wed';
+
+  @override
+  String get kitWorkDayThu => 'Thu';
+
+  @override
+  String get kitWorkDayFri => 'Fri';
+
+  @override
+  String get kitWorkDaySat => 'Sat';
+
+  @override
+  String get kitWorkScheduleTitle => 'Workout Schedule';
+
+  @override
+  String get kitWorkMarkDone => 'Mark Done';
+
+  @override
+  String get kitActTitle => 'Activity Tracker';
+
+  @override
+  String get kitActTodayTarget => 'Today Target';
+
+  @override
+  String get kitActWater => 'Water Intake';
+
+  @override
+  String get kitActSteps => 'Foot Steps';
+
+  @override
+  String get kitActProgress => 'Activity Progress';
+
+  @override
+  String get kitActWeekly => 'Weekly';
+
+  @override
+  String get kitActMonthly => 'Monthly';
+
+  @override
+  String get kitActLatestWorkout => 'Latest Workout';
+
+  @override
+  String get kitActSeeMore => 'See More';
+
+  @override
+  String get kitActDrinkWater => 'Drinking 300ml Water';
+
+  @override
+  String get kitActSnack => 'Eat Snack (Fitbar)';
+
+  @override
+  String get kitActMinAgo => 'About 1 minutes ago';
+
+  @override
+  String get kitActHoursAgo => 'About 3 hours ago';
+
+  @override
+  String get kitActDaySun => 'Sun';
+
+  @override
+  String get kitActDayMon => 'Mon';
+
+  @override
+  String get kitActDayTue => 'Tue';
+
+  @override
+  String get kitActDayWed => 'Wed';
+
+  @override
+  String get kitActDayThu => 'Thu';
+
+  @override
+  String get kitActDayFri => 'Fri';
+
+  @override
+  String get kitActDaySat => 'Sat';
+
+  @override
+  String get kitActLongMon => 'Monday';
+
+  @override
+  String get kitActLongTue => 'Tuesday';
+
+  @override
+  String get kitActLongWed => 'Wednesday';
+
+  @override
+  String get kitActLongThu => 'Thursday';
+
+  @override
+  String get kitActLongFri => 'Friday';
+
+  @override
+  String get kitActLongSat => 'Saturday';
+
+  @override
+  String get kitActLongSun => 'Sunday';
+
+  @override
+  String get kitNotifTitle => 'Notification';
+
+  @override
+  String get kitNotif1 => 'Hey, it’s time for lunch';
+
+  @override
+  String get kitNotif1Time => 'About 1 minutes ago';
+
+  @override
+  String get kitNotif2 => 'Don’t miss your lowerbody workout';
+
+  @override
+  String get kitNotif3 => 'Hey, let’s add some meals for your b';
+
+  @override
+  String get kitNotifHoursAgo => 'About 3 hours ago';
+
+  @override
+  String get kitNotif4 => 'Congratulations, You have finished A..';
+
+  @override
+  String get kitNotif4Time => '29 May';
+
+  @override
+  String get kitNotif6 => 'Ups, You have missed your Lowerbo...';
+
+  @override
+  String get kitNotifApr8 => '8 April';
+
+  @override
+  String get kitFinishedTitle =>
+      'Congratulations, You Have Finished Your Workout';
+
+  @override
+  String get kitFinishedQuote =>
+      'Exercises is king and nutrition is queen. Combine the two and you will have a kingdom';
+
+  @override
+  String get kitFinishedBack => 'Back To Home';
+
+  @override
+  String get kitTabHome => 'Home';
+
+  @override
+  String get kitTabActivity => 'Activity';
+
+  @override
+  String get kitTabPhoto => 'Photo';
+
+  @override
+  String get kitTabProfile => 'Profile';
+
+  @override
+  String get kitTabWorkoutTracker => 'Workout Tracker';
+
+  @override
+  String get kitTabMealPlanner => 'Meal Planner';
+
+  @override
+  String get kitTabSleepTracker => 'Sleep Tracker';
+
+  @override
+  String get kitOnbTitle1 => 'Track Your Goal';
+
+  @override
+  String get kitOnbSub1 =>
+      'Don\'t worry if you have trouble determining your goals, We can help you determine your goals and track your goals';
+
+  @override
+  String get kitOnbTitle2 => 'Get Burn';
+
+  @override
+  String get kitOnbSub2 =>
+      'Let’s keep burning, to achive yours goals, it hurts only temporarily, if you give up now you will be in pain forever';
+
+  @override
+  String get kitOnbTitle3 => 'Eat Well';
+
+  @override
+  String get kitOnbSub3 =>
+      'Let\'s start a healthy lifestyle with us, we can determine your diet every day. healthy eating is fun';
+
+  @override
+  String get kitOnbTitle4 => 'Improve Sleep\nQuality';
+
+  @override
+  String get kitOnbSub4 =>
+      'Improve the quality of your sleep with us, good quality sleep can bring a good mood in the morning';
+
+  @override
+  String get kitOnbFitness => 'Fitness';
+
+  @override
+  String get kitOnbTagline => 'Everybody Can Train';
+
+  @override
+  String get kitOnbGetStarted => 'Get Started';
+
+  @override
+  String get kitCommonSelect => 'Select';
+
+  @override
+  String get kitCommonView => 'View';
+
+  @override
+  String get kitCommonViewMore => 'View More';
+
+  @override
+  String get kitCommonToday => 'Today';
+
+  @override
+  String get kitCommonTomorrow => 'Tomorrow';
+
+  @override
+  String get kitCommonYesterday => 'Yesterday';
+
+  @override
+  String get kitAuthHey => 'Hey there,';
+
+  @override
+  String get kitAuthWelcomeBack => 'Welcome Back';
+
+  @override
+  String get kitAuthEmail => 'Email';
+
+  @override
+  String get kitAuthPassword => 'Password';
+
+  @override
+  String get kitAuthForgot => 'Forgot your password?';
+
+  @override
+  String get kitAuthLogin => 'Login';
+
+  @override
+  String get kitAuthOr => '  Or  ';
+
+  @override
+  String get kitAuthNoAccount => 'Don’t have an account yet? ';
+
+  @override
+  String get kitAuthRegister => 'Register';
+
+  @override
+  String get kitAuthCreate => 'Create an Account';
+
+  @override
+  String get kitAuthFirstName => 'First Name';
+
+  @override
+  String get kitAuthLastName => 'Last Name';
+
+  @override
+  String get kitAuthTerms =>
+      'By continuing you accept our Privacy Policy and\nTerm of Use';
+
+  @override
+  String get kitAuthHaveAccount => 'Already have an account? ';
+
+  @override
+  String get kitAuthCompleteTitle => 'Let’s complete your profile';
+
+  @override
+  String get kitAuthCompleteSub => 'It will help us to know more about you!';
+
+  @override
+  String get kitAuthMale => 'Male';
+
+  @override
+  String get kitAuthFemale => 'Female';
+
+  @override
+  String get kitAuthChooseGender => 'Choose Gender';
+
+  @override
+  String get kitAuthDob => 'Date of Birth';
+
+  @override
+  String get kitAuthWeight => 'Your Weight';
+
+  @override
+  String get kitAuthHeight => 'Your Height';
+
+  @override
+  String get kitAuthKg => 'KG';
+
+  @override
+  String get kitAuthCm => 'CM';
+
+  @override
+  String get kitAuthNext => 'Next >';
+
+  @override
+  String get kitAuthWelcomeName => 'Welcome, Stefani';
+
+  @override
+  String get kitAuthAllSet =>
+      'You are all set now, let’s reach your\ngoals together with us';
+
+  @override
+  String get kitAuthGoHome => 'Go To Home';
+
+  @override
+  String get kitAuthGoal1 => 'Improve Shape';
+
+  @override
+  String get kitAuthGoal1Sub =>
+      'I have a low amount of body fat\nand need / want to build more\nmuscle';
+
+  @override
+  String get kitAuthGoal2 => 'Lean & Tone';
+
+  @override
+  String get kitAuthGoal2Sub =>
+      'I’m “skinny fat”. look thin but have\nno shape. I want to add learn\nmuscle in the right way';
+
+  @override
+  String get kitAuthGoal3 => 'Lose a Fat';
+
+  @override
+  String get kitAuthGoal3Sub =>
+      'I have over 20 lbs to lose. I want to\ndrop all this fat and gain muscle\nmass';
+
+  @override
+  String get kitAuthGoalQ => 'What is your goal ?';
+
+  @override
+  String get kitAuthGoalHelp =>
+      'It will help us to choose a best\nprogram for you';
+
+  @override
+  String get kitAuthConfirm => 'Confirm';
+
+  @override
+  String kitCommonStep(String no) {
+    return 'Step $no';
+  }
+
+  @override
+  String get kitMealPlannerTitle => 'Meal Planner';
+
+  @override
+  String get kitMealNutritions => 'Meal Nutritions';
+
+  @override
+  String get kitMealWeekly => 'Weekly';
+
+  @override
+  String get kitMealMonthly => 'Monthly';
+
+  @override
+  String kitMealMinsAgo(int n) {
+    return '$n mins ago';
+  }
+
+  @override
+  String get kitMealDailySchedule => 'Daily Meal Schedule';
+
+  @override
+  String get kitMealCheck => 'Check';
+
+  @override
+  String get kitMealTodayMeals => 'Today Meals';
+
+  @override
+  String get kitMealBreakfast => 'Breakfast';
+
+  @override
+  String get kitMealLunch => 'Lunch';
+
+  @override
+  String get kitMealDinner => 'Dinner';
+
+  @override
+  String get kitMealSnack => 'Snack';
+
+  @override
+  String get kitMealSnacks => 'Snacks';
+
+  @override
+  String get kitMealDessert => 'Dessert';
+
+  @override
+  String kitMealFoodsCount(int n) {
+    return '$n+ Foods';
+  }
+
+  @override
+  String get kitMealFindSomething => 'Find Something to Eat';
+
+  @override
+  String get kitMealSun => 'Sun';
+
+  @override
+  String get kitSleepSun => 'Sun';
+
+  @override
+  String get kitMealMon => 'Mon';
+
+  @override
+  String get kitSleepMon => 'Mon';
+
+  @override
+  String get kitMealTue => 'Tue';
+
+  @override
+  String get kitSleepTue => 'Tue';
+
+  @override
+  String get kitMealWed => 'Wed';
+
+  @override
+  String get kitSleepWed => 'Wed';
+
+  @override
+  String get kitMealThu => 'Thu';
+
+  @override
+  String get kitSleepThu => 'Thu';
+
+  @override
+  String get kitMealFri => 'Fri';
+
+  @override
+  String get kitSleepFri => 'Fri';
+
+  @override
+  String get kitMealSat => 'Sat';
+
+  @override
+  String get kitSleepSat => 'Sat';
+
+  @override
+  String get kitMealSearchPancake => 'Search Pancake';
+
+  @override
+  String get kitMealCategory => 'Category';
+
+  @override
+  String get kitMealRecommendation => 'Recommendation\nfor Diet';
+
+  @override
+  String get kitMealPopular => 'Popular';
+
+  @override
+  String get kitMealScheduleTitle => 'Meal Schedule';
+
+  @override
+  String kitMealItemsCalories(int n, int cal) {
+    return '$n Items | $cal calories';
+  }
+
+  @override
+  String get kitMealTodayNutritions => 'Today Meal Nutritions';
+
+  @override
+  String get kitMealCalories => 'Calories';
+
+  @override
+  String get kitMealProteins => 'Proteins';
+
+  @override
+  String get kitMealFats => 'Fats';
+
+  @override
+  String get kitMealCarbo => 'Carbo';
+
+  @override
+  String get kitFoodSalmonNigiri => 'Salmon Nigiri';
+
+  @override
+  String get kitFoodLowfatMilk => 'Lowfat Milk';
+
+  @override
+  String get kitFoodSalad => 'Salad';
+
+  @override
+  String get kitFoodCake => 'Cake';
+
+  @override
+  String get kitFoodPie => 'Pie';
+
+  @override
+  String get kitFoodSmoothies => 'Smoothies';
+
+  @override
+  String get kitFoodBlueberryPancake => 'Blueberry Pancake';
+
+  @override
+  String get kitFoodHoneyPancake => 'Honey Pancake';
+
+  @override
+  String get kitFoodCanaiBread => 'Canai Bread';
+
+  @override
+  String get kitFoodMedium => 'Medium';
+
+  @override
+  String get kitFoodEasy => 'Easy';
+
+  @override
+  String get kitFoodCoffee => 'Coffee';
+
+  @override
+  String get kitFoodChickenSteak => 'Chicken Steak';
+
+  @override
+  String get kitFoodMilk => 'Milk';
+
+  @override
+  String get kitFoodOrange => 'Orange';
+
+  @override
+  String get kitFoodApplePie => 'Apple Pie';
+
+  @override
+  String get kitFoodOatmeal => 'Oatmeal';
+
+  @override
+  String get kitFoodWheatFlour => 'Wheat Flour';
+
+  @override
+  String get kitFoodSugar => 'Sugar';
+
+  @override
+  String get kitFoodBakingSoda => 'Baking Soda';
+
+  @override
+  String get kitFoodEggs => 'Eggs';
+
+  @override
+  String get kitFoodNutrition => 'Nutrition';
+
+  @override
+  String get kitFoodDescriptions => 'Descriptions';
+
+  @override
+  String get kitFoodReadMore => 'Read More ...';
+
+  @override
+  String get kitFoodReadLess => 'Read Less';
+
+  @override
+  String get kitFoodIngredientsTitle => 'Ingredients That You\nWill Need';
+
+  @override
+  String get kitFoodStepByStep => 'Step by Step';
+
+  @override
+  String get kitFoodStep1 => 'Prepare all of the ingredients that needed';
+
+  @override
+  String get kitFoodStep2 => 'Mix flour, sugar, salt, and baking powder';
+
+  @override
+  String get kitFoodStep3 =>
+      'In a separate bowl, mix the eggs and liquid milk until blended';
+
+  @override
+  String get kitFoodStep4 =>
+      'Pour the egg and milk mixture into the dry ingredients and stir until smooth';
+
+  @override
+  String get kitFoodDescription =>
+      'Pancakes are a favorite breakfast for many people, and who can resist them? Especially with a splash of real honey on top, everyone loves that! Besides being delicious, they are quick to make and easy to customize with your favorite toppings.';
+
+  @override
+  String kitFoodMins(int n) {
+    return '${n}mins';
+  }
+
+  @override
+  String kitFoodFats(int n) {
+    return '${n}g fats';
+  }
+
+  @override
+  String kitFoodProteins(int n) {
+    return '${n}g proteins';
+  }
+
+  @override
+  String kitFoodCarbo(int n) {
+    return '${n}g carbo';
+  }
+
+  @override
+  String kitFoodGrams(int n) {
+    return '${n}grm';
+  }
+
+  @override
+  String kitFoodTbsp(int n) {
+    return '$n tbsp';
+  }
+
+  @override
+  String kitFoodTsp(int n) {
+    return '${n}tsp';
+  }
+
+  @override
+  String kitFoodEggCount(int n) {
+    return '$n items';
+  }
+
+  @override
+  String kitFoodItemsHeader(int n) {
+    return '$n Items';
+  }
+
+  @override
+  String kitFoodStepsHeader(int n) {
+    return '$n Steps';
+  }
+
+  @override
+  String kitFoodBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String kitFoodAddToMeal(String meal) {
+    return 'Add to $meal Meal';
+  }
+
+  @override
+  String get kitSleepTrackerTitle => 'Sleep Tracker';
+
+  @override
+  String kitSleepHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kitSleepLastNight => 'Last Night Sleep';
+
+  @override
+  String get kitSleepLastNightValue => '8h 20m';
+
+  @override
+  String get kitSleepDaily => 'Daily Sleep Schedule';
+
+  @override
+  String get kitSleepCheck => 'Check';
+
+  @override
+  String get kitSleepTodaySchedule => 'Today Schedule';
+
+  @override
+  String get kitSleepBedtime => 'Bedtime';
+
+  @override
+  String get kitSleepAlarm => 'Alarm';
+
+  @override
+  String kitSleepInDuration(int h, int m) {
+    return 'in ${h}hours ${m}minutes';
+  }
+
+  @override
+  String kitSleepHm(int h, int m) {
+    return '${h}hours ${m}minutes';
+  }
+
+  @override
+  String get kitSleepScheduleTitle => 'Sleep Schedule';
+
+  @override
+  String get kitSleepIdeal => 'Ideal Hours for Sleep';
+
+  @override
+  String get kitSleepLearnMore => 'Learn More';
+
+  @override
+  String get kitSleepYourSchedule => 'Your Schedule';
+
+  @override
+  String kitSleepTonight(int h, int m) {
+    return 'You will get ${h}hours ${m}minutes\nfor tonight';
+  }
+
+  @override
+  String get kitSleepAddAlarm => 'Add Alarm';
+
+  @override
+  String get kitSleepHoursOfSleep => 'Hours of sleep';
+
+  @override
+  String get kitSleepRepeat => 'Repeat';
+
+  @override
+  String get kitSleepMonToFri => 'Mon to Fri';
+
+  @override
+  String get kitSleepVibrate => 'Vibrate When Alarm Sound';
+
+  @override
+  String get kitSleepAdd => 'Add';
+
+  @override
+  String get kitPhotoTitle => 'Progress Photo';
+
+  @override
+  String get kitPhotoReminder => 'Reminder!';
+
+  @override
+  String get kitPhotoNext => 'Next Photos Fall On July 08';
+
+  @override
+  String get kitPhotoTrack => 'Track Your Progress Each\nMonth With Photo';
+
+  @override
+  String get kitPhotoLearnMore => 'Learn More';
+
+  @override
+  String get kitPhotoCompareMy => 'Compare my Photo';
+
+  @override
+  String get kitPhotoCompare => 'Compare';
+
+  @override
+  String get kitPhotoGallery => 'Gallery';
+
+  @override
+  String get kitPhotoSeeMore => 'See more';
+
+  @override
+  String get kitPhotoDate1 => '2 June';
+
+  @override
+  String get kitPhotoDate2 => '5 May';
+
+  @override
+  String get kitPhotoComparison => 'Comparison';
+
+  @override
+  String get kitPhotoSelectMonth1 => 'Select Month 1';
+
+  @override
+  String get kitPhotoSelectMonth2 => 'Select Month 2';
+
+  @override
+  String get kitPhotoSelectMonth => 'Select Month';
+
+  @override
+  String get kitPhotoResult => 'Result';
+
+  @override
+  String get kitPhotoPhoto => 'Photo';
+
+  @override
+  String get kitPhotoStatistic => 'Statistic';
+
+  @override
+  String get kitPhotoAvgProgress => 'Average Progress';
+
+  @override
+  String get kitPhotoGood => 'Good';
+
+  @override
+  String get kitPhotoFront => 'Front Facing';
+
+  @override
+  String get kitPhotoBack => 'Back Facing';
+
+  @override
+  String get kitPhotoLeft => 'Left Facing';
+
+  @override
+  String get kitPhotoRight => 'Right Facing';
+
+  @override
+  String get kitPhotoLoseWeight => 'Lose Weight';
+
+  @override
+  String get kitPhotoHeight => 'Height Increase';
+
+  @override
+  String get kitPhotoMuscle => 'Muscle Mass Increase';
+
+  @override
+  String get kitPhotoAbs => 'Abs';
+
+  @override
+  String get kitPhotoBackHome => 'Back to Home';
+
+  @override
+  String kitPhotoMinsAgo(int n) {
+    return '$n mins ago';
+  }
+
+  @override
+  String get kitPhotoMonth1 => 'January';
+
+  @override
+  String get kitPhotoMs1 => 'Jan';
+
+  @override
+  String get kitPhotoMonth2 => 'February';
+
+  @override
+  String get kitPhotoMs2 => 'Feb';
+
+  @override
+  String get kitPhotoMonth3 => 'March';
+
+  @override
+  String get kitPhotoMs3 => 'Mar';
+
+  @override
+  String get kitPhotoMonth4 => 'April';
+
+  @override
+  String get kitPhotoMs4 => 'Apr';
+
+  @override
+  String get kitPhotoMonth5 => 'May';
+
+  @override
+  String get kitPhotoMs5 => 'May';
+
+  @override
+  String get kitPhotoMonth6 => 'June';
+
+  @override
+  String get kitPhotoMs6 => 'Jun';
+
+  @override
+  String get kitPhotoMonth7 => 'July';
+
+  @override
+  String get kitPhotoMs7 => 'Jul';
+
+  @override
+  String get kitPhotoMonth8 => 'August';
+
+  @override
+  String get kitPhotoMonth9 => 'September';
+
+  @override
+  String get kitPhotoMonth10 => 'October';
+
+  @override
+  String get kitPhotoMonth11 => 'November';
+
+  @override
+  String get kitPhotoMonth12 => 'December';
+
+  @override
+  String get kitHomeWelcomeBack => 'Welcome Back,';
+
+  @override
+  String get kitHomeBmi => 'BMI (Body Mass Index)';
+
+  @override
+  String get kitHomeNormalWeight => 'You have a normal weight';
+
+  @override
+  String get kitHomeTodayTarget => 'Today Target';
+
+  @override
+  String get kitHomeCheck => 'Check';
+
+  @override
+  String get kitHomeActivityStatus => 'Activity Status';
+
+  @override
+  String get kitHomeHeartRate => 'Heart Rate';
+
+  @override
+  String get kitHomeWaterIntake => 'Water Intake';
+
+  @override
+  String get kitHomeWaterTotal => '4 Liters';
+
+  @override
+  String get kitHomeRealtime => 'Real time updates';
+
+  @override
+  String get kitHomeWaterNow => '4pm - now';
+
+  @override
+  String get kitHomeSleep => 'Sleep';
+
+  @override
+  String get kitHomeSleepValue => '8h 20m';
+
+  @override
+  String get kitHomeCalories => 'Calories';
+
+  @override
+  String get kitHomeCalLeft => '230kCal\nleft';
+
+  @override
+  String get kitHomeWorkoutProgress => 'Workout Progress';
+
+  @override
+  String get kitHomeWeekly => 'Weekly';
+
+  @override
+  String get kitHomeMonthly => 'Monthly';
+
+  @override
+  String get kitHomeLatestWorkout => 'Latest Workout';
+
+  @override
+  String get kitHomeSeeMore => 'See More';
+
+  @override
+  String get kitHomeWorkoutFull => 'Full Body Workout';
+
+  @override
+  String get kitHomeWorkoutLower => 'Lower Body Workout';
+
+  @override
+  String get kitHomeWorkoutAb => 'Ab Workout';
+
+  @override
+  String get kitHomeSun => 'Sun';
+
+  @override
+  String get kitHomeMon => 'Mon';
+
+  @override
+  String get kitHomeTue => 'Tue';
+
+  @override
+  String get kitHomeWed => 'Wed';
+
+  @override
+  String get kitHomeThu => 'Thu';
+
+  @override
+  String get kitHomeFri => 'Fri';
+
+  @override
+  String get kitHomeSat => 'Sat';
+
+  @override
+  String kitHomeMinsAgo(int n) {
+    return '$n mins ago';
+  }
+
+  @override
+  String kitCommonWorkoutMeta(String kcal, String time) {
+    return '$kcal Calories Burn | ${time}minutes';
+  }
+
+  @override
+  String get kitProfilePersonal => 'Personal Data';
+
+  @override
+  String get kitProfileAchievement => 'Achievement';
+
+  @override
+  String get kitProfileActivityHistory => 'Activity History';
+
+  @override
+  String get kitProfileWorkoutProgress => 'Workout Progress';
+
+  @override
+  String get kitProfileContact => 'Contact Us';
+
+  @override
+  String get kitProfilePrivacy => 'Privacy Policy';
+
+  @override
+  String get kitProfileSetting => 'Setting';
+
+  @override
+  String get kitProfileProgram => 'Lose a Fat Program';
+
+  @override
+  String get kitProfileEdit => 'Edit';
+
+  @override
+  String get kitProfileHeight => 'Height';
+
+  @override
+  String get kitProfileWeight => 'Weight';
+
+  @override
+  String get kitProfileAge => 'Age';
+
+  @override
+  String get kitProfileAccount => 'Account';
+
+  @override
+  String get kitProfileNotification => 'Notification';
+
+  @override
+  String get kitProfilePopup => 'Pop-up Notification';
+
+  @override
+  String get kitProfileOther => 'Other';
+
+  @override
+  String get kitProfileLanguage => 'Language';
+
+  @override
+  String get kitProfileLangSystem => 'System';
+
+  @override
+  String get kitProfileLangVi => 'Tiếng Việt';
+
+  @override
+  String get kitProfileLangEn => 'English';
 }

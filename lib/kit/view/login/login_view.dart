@@ -1,3 +1,4 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_textfield.dart';
@@ -27,11 +28,11 @@ class _LoginViewState extends State<LoginView> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  "Hey there,",
+                  context.l10n.kitAuthHey,
                   style: TextStyle(color: TColor.gray, fontSize: 16),
                 ),
                 Text(
-                  "Welcome Back",
+                  context.l10n.kitAuthWelcomeBack,
                   style: TextStyle(
                       color: TColor.black,
                       fontSize: 20,
@@ -43,8 +44,8 @@ class _LoginViewState extends State<LoginView> {
                 SizedBox(
                   height: media.width * 0.04,
                 ),
-                const RoundTextField(
-                  hitText: "Email",
+                RoundTextField(
+                  hitText: context.l10n.kitAuthEmail,
                   icon: "assets/kit/img/email.png",
                   keyboardType: TextInputType.emailAddress,
                 ),
@@ -52,7 +53,7 @@ class _LoginViewState extends State<LoginView> {
                   height: media.width * 0.04,
                 ),
                 RoundTextField(
-                  hitText: "Password",
+                  hitText: context.l10n.kitAuthPassword,
                   icon: "assets/kit/img/lock.png",
                   obscureText: true,
                   rigtIcon: TextButton(
@@ -73,7 +74,7 @@ class _LoginViewState extends State<LoginView> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "Forgot your password?",
+                      context.l10n.kitAuthForgot,
                       style: TextStyle(
                           color: TColor.gray,
                           fontSize: 10,
@@ -83,7 +84,7 @@ class _LoginViewState extends State<LoginView> {
                 ),
                const Spacer(),
                 RoundButton(
-                    title: "Login",
+                    title: context.l10n.kitAuthLogin,
                     onPressed: () {
                       Navigator.push(
                           context,
@@ -103,7 +104,7 @@ class _LoginViewState extends State<LoginView> {
                       color: TColor.gray.withOpacity(0.5),
                     )),
                     Text(
-                      "  Or  ",
+                      context.l10n.kitAuthOr,
                       style: TextStyle(color: TColor.black, fontSize: 12),
                     ),
                     Expanded(
@@ -177,14 +178,14 @@ class _LoginViewState extends State<LoginView> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "Don’t have an account yet? ",
+                        context.l10n.kitAuthNoAccount,
                         style: TextStyle(
                           color: TColor.black,
                           fontSize: 14,
                         ),
                       ),
                       Text(
-                        "Register",
+                        context.l10n.kitAuthRegister,
                         style: TextStyle(
                             color: TColor.black,
                             fontSize: 14,

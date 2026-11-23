@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/locale_mode.dart';
 import '../../common/colo_extension.dart';
 import '../../common_widget/notification_row.dart';
 
@@ -11,14 +12,17 @@ class NotificationView extends StatefulWidget {
 }
 
 class _NotificationViewState extends State<NotificationView> {
-  List notificationArr = [
-    {"image": "assets/kit/img/Workout1.png", "title": "Hey, it’s time for lunch", "time": "About 1 minutes ago"},
-    {"image": "assets/kit/img/Workout2.png", "title": "Don’t miss your lowerbody workout", "time": "About 3 hours ago"},
-    {"image": "assets/kit/img/Workout3.png", "title": "Hey, let’s add some meals for your b", "time": "About 3 hours ago"},
-    {"image": "assets/kit/img/Workout1.png", "title": "Congratulations, You have finished A..", "time": "29 May"},
-    {"image": "assets/kit/img/Workout2.png", "title": "Hey, it’s time for lunch", "time": "8 April"},
-    {"image": "assets/kit/img/Workout3.png", "title": "Ups, You have missed your Lowerbo...", "time": "8 April"},
+  List get notificationArr {
+    final l = context.l10n;
+    return [
+    {"image": "assets/kit/img/Workout1.png", "title": l.kitNotif1, "time": l.kitNotif1Time},
+    {"image": "assets/kit/img/Workout2.png", "title": l.kitNotif2, "time": l.kitNotifHoursAgo},
+    {"image": "assets/kit/img/Workout3.png", "title": l.kitNotif3, "time": l.kitNotifHoursAgo},
+    {"image": "assets/kit/img/Workout1.png", "title": l.kitNotif4, "time": l.kitNotif4Time},
+    {"image": "assets/kit/img/Workout2.png", "title": l.kitNotif1, "time": l.kitNotifApr8},
+    {"image": "assets/kit/img/Workout3.png", "title": l.kitNotif6, "time": l.kitNotifApr8},
   ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +52,7 @@ class _NotificationViewState extends State<NotificationView> {
           ),
         ),
         title: Text(
-          "Notification",
+          context.l10n.kitNotifTitle,
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),

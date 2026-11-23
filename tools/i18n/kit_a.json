@@ -1,0 +1,468 @@
+{
+ "kitTabHome": {
+  "en": "Home",
+  "vi": "Trang chủ"
+ },
+ "kitTabActivity": {
+  "en": "Activity",
+  "vi": "Hoạt động"
+ },
+ "kitTabPhoto": {
+  "en": "Photo",
+  "vi": "Ảnh"
+ },
+ "kitTabProfile": {
+  "en": "Profile",
+  "vi": "Hồ sơ"
+ },
+ "kitTabWorkoutTracker": {
+  "en": "Workout Tracker",
+  "vi": "Theo dõi tập luyện"
+ },
+ "kitTabMealPlanner": {
+  "en": "Meal Planner",
+  "vi": "Kế hoạch bữa ăn"
+ },
+ "kitTabSleepTracker": {
+  "en": "Sleep Tracker",
+  "vi": "Theo dõi giấc ngủ"
+ },
+ "kitOnbTitle1": {
+  "en": "Track Your Goal",
+  "vi": "Theo dõi mục tiêu"
+ },
+ "kitOnbSub1": {
+  "en": "Don't worry if you have trouble determining your goals, We can help you determine your goals and track your goals",
+  "vi": "Đừng lo nếu bạn chưa xác định được mục tiêu, chúng tôi sẽ giúp bạn đặt mục tiêu và theo dõi chúng"
+ },
+ "kitOnbTitle2": {
+  "en": "Get Burn",
+  "vi": "Đốt cháy năng lượng"
+ },
+ "kitOnbSub2": {
+  "en": "Let’s keep burning, to achive yours goals, it hurts only temporarily, if you give up now you will be in pain forever",
+  "vi": "Hãy tiếp tục cố gắng để đạt mục tiêu. Mệt chỉ là tạm thời, bỏ cuộc bây giờ bạn sẽ tiếc nuối mãi"
+ },
+ "kitOnbTitle3": {
+  "en": "Eat Well",
+  "vi": "Ăn uống lành mạnh"
+ },
+ "kitOnbSub3": {
+  "en": "Let's start a healthy lifestyle with us, we can determine your diet every day. healthy eating is fun",
+  "vi": "Cùng bắt đầu lối sống lành mạnh, chúng tôi giúp bạn lên thực đơn mỗi ngày. Ăn uống lành mạnh thật vui"
+ },
+ "kitOnbTitle4": {
+  "en": "Improve Sleep\nQuality",
+  "vi": "Cải thiện\nchất lượng giấc ngủ"
+ },
+ "kitOnbSub4": {
+  "en": "Improve the quality of your sleep with us, good quality sleep can bring a good mood in the morning",
+  "vi": "Cải thiện giấc ngủ cùng chúng tôi, ngủ ngon sẽ mang lại tinh thần tốt vào buổi sáng"
+ },
+ "kitOnbFitness": {
+  "en": "Fitness",
+  "vi": "Thể hình"
+ },
+ "kitOnbTagline": {
+  "en": "Everybody Can Train",
+  "vi": "Ai cũng có thể tập luyện"
+ },
+ "kitOnbGetStarted": {
+  "en": "Get Started",
+  "vi": "Bắt đầu"
+ },
+ "kitCommonSelect": {
+  "en": "Select",
+  "vi": "Chọn"
+ },
+ "kitCommonView": {
+  "en": "View",
+  "vi": "Xem"
+ },
+ "kitCommonViewMore": {
+  "en": "View More",
+  "vi": "Xem thêm"
+ },
+ "kitCommonToday": {
+  "en": "Today",
+  "vi": "Hôm nay"
+ },
+ "kitCommonTomorrow": {
+  "en": "Tomorrow",
+  "vi": "Ngày mai"
+ },
+ "kitCommonYesterday": {
+  "en": "Yesterday",
+  "vi": "Hôm qua"
+ },
+ "kitAuthHey": {
+  "en": "Hey there,",
+  "vi": "Xin chào,"
+ },
+ "kitAuthWelcomeBack": {
+  "en": "Welcome Back",
+  "vi": "Chào mừng trở lại"
+ },
+ "kitAuthEmail": {
+  "en": "Email",
+  "vi": "Email"
+ },
+ "kitAuthPassword": {
+  "en": "Password",
+  "vi": "Mật khẩu"
+ },
+ "kitAuthForgot": {
+  "en": "Forgot your password?",
+  "vi": "Quên mật khẩu?"
+ },
+ "kitAuthLogin": {
+  "en": "Login",
+  "vi": "Đăng nhập"
+ },
+ "kitAuthOr": {
+  "en": "  Or  ",
+  "vi": "  Hoặc  "
+ },
+ "kitAuthNoAccount": {
+  "en": "Don’t have an account yet? ",
+  "vi": "Chưa có tài khoản? "
+ },
+ "kitAuthRegister": {
+  "en": "Register",
+  "vi": "Đăng ký"
+ },
+ "kitAuthCreate": {
+  "en": "Create an Account",
+  "vi": "Tạo tài khoản"
+ },
+ "kitAuthFirstName": {
+  "en": "First Name",
+  "vi": "Tên"
+ },
+ "kitAuthLastName": {
+  "en": "Last Name",
+  "vi": "Họ"
+ },
+ "kitAuthTerms": {
+  "en": "By continuing you accept our Privacy Policy and\nTerm of Use",
+  "vi": "Tiếp tục nghĩa là bạn đồng ý với Chính sách bảo mật\nvà Điều khoản sử dụng"
+ },
+ "kitAuthHaveAccount": {
+  "en": "Already have an account? ",
+  "vi": "Đã có tài khoản? "
+ },
+ "kitAuthCompleteTitle": {
+  "en": "Let’s complete your profile",
+  "vi": "Hoàn thiện hồ sơ của bạn"
+ },
+ "kitAuthCompleteSub": {
+  "en": "It will help us to know more about you!",
+  "vi": "Điều này giúp chúng tôi hiểu bạn hơn!"
+ },
+ "kitAuthMale": {
+  "en": "Male",
+  "vi": "Nam"
+ },
+ "kitAuthFemale": {
+  "en": "Female",
+  "vi": "Nữ"
+ },
+ "kitAuthChooseGender": {
+  "en": "Choose Gender",
+  "vi": "Chọn giới tính"
+ },
+ "kitAuthDob": {
+  "en": "Date of Birth",
+  "vi": "Ngày sinh"
+ },
+ "kitAuthWeight": {
+  "en": "Your Weight",
+  "vi": "Cân nặng"
+ },
+ "kitAuthHeight": {
+  "en": "Your Height",
+  "vi": "Chiều cao"
+ },
+ "kitAuthKg": {
+  "en": "KG",
+  "vi": "KG"
+ },
+ "kitAuthCm": {
+  "en": "CM",
+  "vi": "CM"
+ },
+ "kitAuthNext": {
+  "en": "Next >",
+  "vi": "Tiếp >"
+ },
+ "kitAuthWelcomeName": {
+  "en": "Welcome, Stefani",
+  "vi": "Chào mừng, Stefani"
+ },
+ "kitAuthAllSet": {
+  "en": "You are all set now, let’s reach your\ngoals together with us",
+  "vi": "Mọi thứ đã sẵn sàng, cùng chinh phục\nmục tiêu của bạn nhé"
+ },
+ "kitAuthGoHome": {
+  "en": "Go To Home",
+  "vi": "Vào trang chủ"
+ },
+ "kitAuthGoal1": {
+  "en": "Improve Shape",
+  "vi": "Cải thiện vóc dáng"
+ },
+ "kitAuthGoal1Sub": {
+  "en": "I have a low amount of body fat\nand need / want to build more\nmuscle",
+  "vi": "Tôi ít mỡ cơ thể\nvà cần / muốn tăng\nthêm cơ bắp"
+ },
+ "kitAuthGoal2": {
+  "en": "Lean & Tone",
+  "vi": "Thon gọn & săn chắc"
+ },
+ "kitAuthGoal2Sub": {
+  "en": "I’m “skinny fat”. look thin but have\nno shape. I want to add learn\nmuscle in the right way",
+  "vi": "Tôi gầy nhưng nhiều mỡ, trông thon\nnhưng không có dáng. Tôi muốn\ntăng cơ nạc đúng cách"
+ },
+ "kitAuthGoal3": {
+  "en": "Lose a Fat",
+  "vi": "Giảm mỡ"
+ },
+ "kitAuthGoal3Sub": {
+  "en": "I have over 20 lbs to lose. I want to\ndrop all this fat and gain muscle\nmass",
+  "vi": "Tôi cần giảm hơn 9 kg. Tôi muốn\ngiảm hết mỡ thừa và tăng\nkhối lượng cơ"
+ },
+ "kitAuthGoalQ": {
+  "en": "What is your goal ?",
+  "vi": "Mục tiêu của bạn là gì?"
+ },
+ "kitAuthGoalHelp": {
+  "en": "It will help us to choose a best\nprogram for you",
+  "vi": "Điều này giúp chúng tôi chọn\nchương trình phù hợp nhất cho bạn"
+ },
+ "kitAuthConfirm": {
+  "en": "Confirm",
+  "vi": "Xác nhận"
+ },
+ "kitCommonStep": {
+  "en": "Step {no}",
+  "vi": "Bước {no}",
+  "placeholders": {
+   "no": "String"
+  }
+ },
+ "kitHomeWelcomeBack": {
+  "en": "Welcome Back,",
+  "vi": "Chào mừng trở lại,"
+ },
+ "kitHomeBmi": {
+  "en": "BMI (Body Mass Index)",
+  "vi": "BMI (Chỉ số khối cơ thể)"
+ },
+ "kitHomeNormalWeight": {
+  "en": "You have a normal weight",
+  "vi": "Cân nặng của bạn bình thường"
+ },
+ "kitHomeTodayTarget": {
+  "en": "Today Target",
+  "vi": "Mục tiêu hôm nay"
+ },
+ "kitHomeCheck": {
+  "en": "Check",
+  "vi": "Kiểm tra"
+ },
+ "kitHomeActivityStatus": {
+  "en": "Activity Status",
+  "vi": "Trạng thái hoạt động"
+ },
+ "kitHomeHeartRate": {
+  "en": "Heart Rate",
+  "vi": "Nhịp tim"
+ },
+ "kitHomeWaterIntake": {
+  "en": "Water Intake",
+  "vi": "Lượng nước uống"
+ },
+ "kitHomeWaterTotal": {
+  "en": "4 Liters",
+  "vi": "4 lít"
+ },
+ "kitHomeRealtime": {
+  "en": "Real time updates",
+  "vi": "Cập nhật theo thời gian thực"
+ },
+ "kitHomeWaterNow": {
+  "en": "4pm - now",
+  "vi": "4pm - nay"
+ },
+ "kitHomeSleep": {
+  "en": "Sleep",
+  "vi": "Giấc ngủ"
+ },
+ "kitHomeSleepValue": {
+  "en": "8h 20m",
+  "vi": "8 giờ 20 phút"
+ },
+ "kitHomeCalories": {
+  "en": "Calories",
+  "vi": "Calo"
+ },
+ "kitHomeCalLeft": {
+  "en": "230kCal\nleft",
+  "vi": "230kCal\ncòn lại"
+ },
+ "kitHomeWorkoutProgress": {
+  "en": "Workout Progress",
+  "vi": "Tiến độ tập luyện"
+ },
+ "kitHomeWeekly": {
+  "en": "Weekly",
+  "vi": "Hàng tuần"
+ },
+ "kitHomeMonthly": {
+  "en": "Monthly",
+  "vi": "Hàng tháng"
+ },
+ "kitHomeLatestWorkout": {
+  "en": "Latest Workout",
+  "vi": "Bài tập gần đây"
+ },
+ "kitHomeSeeMore": {
+  "en": "See More",
+  "vi": "Xem thêm"
+ },
+ "kitHomeWorkoutFull": {
+  "en": "Full Body Workout",
+  "vi": "Tập toàn thân"
+ },
+ "kitHomeWorkoutLower": {
+  "en": "Lower Body Workout",
+  "vi": "Tập thân dưới"
+ },
+ "kitHomeWorkoutAb": {
+  "en": "Ab Workout",
+  "vi": "Tập cơ bụng"
+ },
+ "kitHomeSun": {
+  "en": "Sun",
+  "vi": "CN"
+ },
+ "kitHomeMon": {
+  "en": "Mon",
+  "vi": "T2"
+ },
+ "kitHomeTue": {
+  "en": "Tue",
+  "vi": "T3"
+ },
+ "kitHomeWed": {
+  "en": "Wed",
+  "vi": "T4"
+ },
+ "kitHomeThu": {
+  "en": "Thu",
+  "vi": "T5"
+ },
+ "kitHomeFri": {
+  "en": "Fri",
+  "vi": "T6"
+ },
+ "kitHomeSat": {
+  "en": "Sat",
+  "vi": "T7"
+ },
+ "kitHomeMinsAgo": {
+  "en": "{n} mins ago",
+  "vi": "{n} phút trước",
+  "placeholders": {
+   "n": "int"
+  }
+ },
+ "kitCommonWorkoutMeta": {
+  "en": "{kcal} Calories Burn | {time}minutes",
+  "vi": "Đốt {kcal} calo | {time} phút",
+  "placeholders": {
+   "kcal": "String",
+   "time": "String"
+  }
+ },
+ "kitProfilePersonal": {
+  "en": "Personal Data",
+  "vi": "Thông tin cá nhân"
+ },
+ "kitProfileAchievement": {
+  "en": "Achievement",
+  "vi": "Thành tích"
+ },
+ "kitProfileActivityHistory": {
+  "en": "Activity History",
+  "vi": "Lịch sử hoạt động"
+ },
+ "kitProfileWorkoutProgress": {
+  "en": "Workout Progress",
+  "vi": "Tiến độ tập luyện"
+ },
+ "kitProfileContact": {
+  "en": "Contact Us",
+  "vi": "Liên hệ"
+ },
+ "kitProfilePrivacy": {
+  "en": "Privacy Policy",
+  "vi": "Chính sách bảo mật"
+ },
+ "kitProfileSetting": {
+  "en": "Setting",
+  "vi": "Cài đặt"
+ },
+ "kitProfileProgram": {
+  "en": "Lose a Fat Program",
+  "vi": "Chương trình giảm mỡ"
+ },
+ "kitProfileEdit": {
+  "en": "Edit",
+  "vi": "Sửa"
+ },
+ "kitProfileHeight": {
+  "en": "Height",
+  "vi": "Chiều cao"
+ },
+ "kitProfileWeight": {
+  "en": "Weight",
+  "vi": "Cân nặng"
+ },
+ "kitProfileAge": {
+  "en": "Age",
+  "vi": "Tuổi"
+ },
+ "kitProfileAccount": {
+  "en": "Account",
+  "vi": "Tài khoản"
+ },
+ "kitProfileNotification": {
+  "en": "Notification",
+  "vi": "Thông báo"
+ },
+ "kitProfilePopup": {
+  "en": "Pop-up Notification",
+  "vi": "Thông báo bật lên"
+ },
+ "kitProfileOther": {
+  "en": "Other",
+  "vi": "Khác"
+ },
+ "kitProfileLanguage": {
+  "en": "Language",
+  "vi": "Ngôn ngữ"
+ },
+ "kitProfileLangSystem": {
+  "en": "System",
+  "vi": "Hệ thống"
+ },
+ "kitProfileLangVi": {
+  "en": "Tiếng Việt",
+  "vi": "Tiếng Việt"
+ },
+ "kitProfileLangEn": {
+  "en": "English",
+  "vi": "English"
+ }
+}

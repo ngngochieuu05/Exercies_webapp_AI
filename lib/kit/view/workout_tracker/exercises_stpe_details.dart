@@ -1,7 +1,8 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:readmore/readmore.dart';
 
+import '../../../core/locale_mode.dart';
 import '../../common/colo_extension.dart';
 import '../../common_widget/round_button.dart';
 import '../../common_widget/step_detail_row.dart';
@@ -15,32 +16,31 @@ class ExercisesStepDetails extends StatefulWidget {
 }
 
 class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
-  List stepArr = [
+  List get stepArr {
+    final l = context.l10n;
+    return [
     {
       "no": "01",
-      "title": "Spread Your Arms",
-      "detail":
-          "To make the gestures feel more relaxed, stretch your arms as you start this movement. No bending of hands."
+      "title": l.kitWorkStep1Title,
+      "detail": l.kitWorkStep1Detail,
     },
     {
       "no": "02",
-      "title": "Rest at The Toe",
-      "detail":
-          "The basis of this movement is jumping. Now, what needs to be considered is that you have to use the tips of your feet"
+      "title": l.kitWorkStep2Title,
+      "detail": l.kitWorkStep2Detail,
     },
     {
       "no": "03",
-      "title": "Adjust Foot Movement",
-      "detail":
-          "Jumping Jack is not just an ordinary jump. But, you also have to pay close attention to leg movements."
+      "title": l.kitWorkStep3Title,
+      "detail": l.kitWorkStep3Detail,
     },
     {
       "no": "04",
-      "title": "Clapping Both Hands",
-      "detail":
-          "This cannot be taken lightly. You see, without realizing it, the clapping of your hands helps you to keep your rhythm while doing the Jumping Jack"
+      "title": l.kitWorkStep4Title,
+      "detail": l.kitWorkStep4Detail,
     },
   ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,8 +60,9 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
             width: 40,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-                color: TColor.lightGray,
-                borderRadius: BorderRadius.circular(10)),
+              color: TColor.lightGray,
+              borderRadius: BorderRadius.circular(10),
+            ),
             child: Image.asset(
               "assets/kit/img/closed_btn.png",
               width: 15,
@@ -79,8 +80,9 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
               width: 40,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                  color: TColor.lightGray,
-                  borderRadius: BorderRadius.circular(10)),
+                color: TColor.lightGray,
+                borderRadius: BorderRadius.circular(10),
+              ),
               child: Image.asset(
                 "assets/kit/img/more_btn.png",
                 width: 15,
@@ -88,7 +90,7 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                 fit: BoxFit.contain,
               ),
             ),
-          )
+          ),
         ],
       ),
       backgroundColor: TColor.white,
@@ -105,8 +107,9 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                     width: media.width,
                     height: media.width * 0.43,
                     decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: TColor.primaryG),
-                        borderRadius: BorderRadius.circular(20)),
+                      gradient: LinearGradient(colors: TColor.primaryG),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                     child: Image.asset(
                       "assets/kit/img/video_temp.png",
                       width: media.width,
@@ -118,8 +121,9 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                     width: media.width,
                     height: media.width * 0.43,
                     decoration: BoxDecoration(
-                        color: TColor.black.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(20)),
+                      color: TColor.black.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
                   ),
                   IconButton(
                     onPressed: () {},
@@ -131,73 +135,62 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                   ),
                 ],
               ),
-              const SizedBox(
-                height: 15,
-              ),
+              const SizedBox(height: 15),
               Text(
                 widget.eObj["title"].toString(),
                 style: TextStyle(
-                    color: TColor.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(
-                height: 4,
-              ),
-              Text(
-                "Easy | 390 Calories Burn",
-                style: TextStyle(
-                  color: TColor.gray,
-                  fontSize: 12,
+                  color: TColor.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(
-                height: 15,
-              ),
+              const SizedBox(height: 4),
               Text(
-                "Descriptions",
+                context.l10n.kitWorkEasyCalories,
+                style: TextStyle(color: TColor.gray, fontSize: 12),
+              ),
+              const SizedBox(height: 15),
+              Text(
+                context.l10n.kitWorkDescriptions,
                 style: TextStyle(
-                    color: TColor.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700),
+                  color: TColor.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-              const SizedBox(
-                height: 4,
-              ),
-              ReadMoreText(
-                'A jumping jack, also known as a star jump and called a side-straddle hop in the US military, is a physical jumping exercise performed by jumping to a position with the legs spread wide A jumping jack, also known as a star jump and called a side-straddle hop in the US military, is a physical jumping exercise performed by jumping to a position with the legs spread wide',
+              const SizedBox(height: 4),
+               ReadMoreText(
+                context.l10n.kitWorkJumpingJackDesc,
                 trimLines: 4,
                 colorClickableText: TColor.black,
                 trimMode: TrimMode.Line,
-                trimCollapsedText: ' Read More ...',
-                trimExpandedText: ' Read Less',
-                style: TextStyle(
-                  color: TColor.gray,
+                trimCollapsedText: context.l10n.kitWorkReadMore,
+                trimExpandedText: context.l10n.kitWorkReadLess,
+                style: TextStyle(color: TColor.gray, fontSize: 12),
+                moreStyle: const TextStyle(
                   fontSize: 12,
+                  fontWeight: FontWeight.w700,
                 ),
-                moreStyle:
-                    const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
               ),
-              const SizedBox(
-                height: 15,
-              ),
+              const SizedBox(height: 15),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "How To Do It",
+                    context.l10n.kitWorkHowTo,
                     style: TextStyle(
-                        color: TColor.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700),
+                      color: TColor.black,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   TextButton(
                     onPressed: () {},
                     child: Text(
-                      "${stepArr.length} Sets",
+                      context.l10n.kitWorkSetsCount(stepArr.length),
                       style: TextStyle(color: TColor.gray, fontSize: 12),
                     ),
-                  )
+                  ),
                 ],
               ),
               ListView.builder(
@@ -214,11 +207,12 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                 }),
               ),
               Text(
-                "Custom Repetitions",
+                context.l10n.kitWorkCustomReps,
                 style: TextStyle(
-                    color: TColor.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700),
+                  color: TColor.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               SizedBox(
                 height: 150,
@@ -229,9 +223,14 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                     height: 40,
                     decoration: BoxDecoration(
                       border: Border(
-                        top: BorderSide(color: TColor.gray.withOpacity(0.2), width: 1),
+                        top: BorderSide(
+                          color: TColor.gray.withValues(alpha: 0.2),
+                          width: 1,
+                        ),
                         bottom: BorderSide(
-                            color: TColor.gray.withOpacity(0.2), width: 1),
+                          color: TColor.gray.withValues(alpha: 0.2),
+                          width: 1,
+                        ),
                       ),
                     ),
                   ),
@@ -248,29 +247,28 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                           fit: BoxFit.contain,
                         ),
                         Text(
-                          " ${(index + 1) * 15} Calories Burn",
+                          " ${context.l10n.kitWorkCaloriesBurn((index + 1) * 15)}",
                           style: TextStyle(color: TColor.gray, fontSize: 10),
                         ),
                         Text(
                           " ${index + 1} ",
                           style: TextStyle(
-                              color: TColor.gray,
-                              fontSize: 24,
-                              fontWeight: FontWeight.w500),
+                            color: TColor.gray,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                         Text(
-                          " times",
+                          " ${context.l10n.kitWorkTimes}",
                           style: TextStyle(color: TColor.gray, fontSize: 16),
-                        )
+                        ),
                       ],
                     );
                   },
                 ),
               ),
-              RoundButton(title: "Save", elevation: 0, onPressed: () {}),
-              const SizedBox(
-                height: 15,
-              ),
+              RoundButton(title: context.l10n.kitWorkSave, elevation: 0, onPressed: () {}),
+              const SizedBox(height: 15),
             ],
           ),
         ),
