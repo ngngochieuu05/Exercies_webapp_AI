@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
+import 'test_app.dart';
 import 'package:exercies_app_vlm/core/theme.dart';
 import 'package:exercies_app_vlm/data/workout_log.dart';
 import 'package:exercies_app_vlm/features/dashboard/dashboard_screen.dart';
@@ -14,7 +14,7 @@ void main() {
 
   for (final (n, t) in [('sáng', lightTheme), ('tối', darkTheme)]) {
     testWidgets('hiện số liệu và tên bài ($n)', (tester) async {
-      await tester.pumpWidget(MaterialApp(
+      await tester.pumpWidget(testApp(
           theme: t,
           home: DashboardScreen(
             loadLogs: () async => logs,
@@ -31,7 +31,7 @@ void main() {
 
   testWidgets('lỗi backend có nút thử lại', (tester) async {
     var calls = 0;
-    await tester.pumpWidget(MaterialApp(
+    await tester.pumpWidget(testApp(
         theme: darkTheme,
         home: DashboardScreen(
           loadLogs: () async => calls++ == 0 ? throw Exception('x') : <WorkoutLog>[],

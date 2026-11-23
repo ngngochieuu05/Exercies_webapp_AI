@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/locale_mode.dart';
 import '../../core/theme.dart';
 import '../../data/api_service.dart';
 import '../../data/exercise.dart';
@@ -38,7 +39,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Không tải được danh sách bài tập.')));
+            .showSnackBar(SnackBar(content: Text(context.l10n.loadExercisesFailed)));
       }
       return;
     }
@@ -106,12 +107,12 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
         child: Row(children: [
           Expanded(child: Text(label)),
           IconButton(
-              tooltip: 'Giảm $label',
+              tooltip: context.l10n.decreaseField(label),
               onPressed: v > 1 ? () => on(v - 1) : null,
               icon: const Icon(Icons.remove_circle_outline)),
           Text('$v', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
           IconButton(
-              tooltip: 'Tăng $label',
+              tooltip: context.l10n.increaseField(label),
               onPressed: v < 99 ? () => on(v + 1) : null,
               icon: const Icon(Icons.add_circle_outline)),
         ]),
@@ -120,26 +121,27 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   @override
   Widget build(BuildContext context) {
     final l = MaterialLocalizations.of(context);
+    final t = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Thêm lịch tập')),
+      appBar: AppBar(title: Text(t.addScheduleTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _row('Bài tập', exercise == null ? 'Chọn bài tập' : cap(exercise!.displayName), _pickExercise,
+          _row(t.fieldExercise, exercise == null ? t.pickExercise : cap(exercise!.displayName), _pickExercise,
               key: const Key('pickExercise')),
           const SizedBox(height: 12),
-          _row('Ngày', l.formatFullDate(day), _pickDay),
+          _row(t.fieldDate, l.formatFullDate(day), _pickDay),
           const SizedBox(height: 12),
-          _row('Giờ', l.formatTimeOfDay(time, alwaysUse24HourFormat: true), _pickTime),
+          _row(t.fieldTime, l.formatTimeOfDay(time, alwaysUse24HourFormat: true), _pickTime),
           const SizedBox(height: 12),
-          _stepper('Số hiệp', sets, (v) => setState(() => sets = v)),
+          _stepper(t.fieldSets, sets, (v) => setState(() => sets = v)),
           const SizedBox(height: 12),
-          _stepper('Số lần', reps, (v) => setState(() => reps = v)),
+          _stepper(t.fieldReps, reps, (v) => setState(() => reps = v)),
           const SizedBox(height: 24),
           GradientButton(
             onPressed: exercise == null ? null : _save,
             icon: Icons.check,
-            child: const Text('Lưu lịch'),
+            child: Text(t.saveSchedule),
           ),
         ],
       ),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/a2ui/a2ui.dart';
+import '../../core/locale_mode.dart';
 import '../../core/theme.dart';
 import '../../data/api_service.dart';
 
@@ -34,13 +35,22 @@ class CoachScreen extends StatefulWidget {
 class _CoachScreenState extends State<CoachScreen> {
   final ctrl = TextEditingController();
   final scroll = ScrollController();
-  final messages = <Message>[
-    Message(
-      false,
-      "Chào bạn! Tôi là trợ lý AI Coach. Hãy hỏi tôi về các bài tập hoặc nói 'đề xuất bài tập' nhé!",
-    ),
-  ];
+  final messages = <Message>[]; // lời chào (messages[0]) thêm ở didChangeDependencies để theo ngôn ngữ
+  bool _greeted = false;
   bool sending = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Đổi ngôn ngữ: cập nhật lời chào nếu cuộc trò chuyện chưa bắt đầu.
+    final greeting = Message(false, context.l10n.coachGreeting);
+    if (!_greeted) {
+      messages.add(greeting);
+      _greeted = true;
+    } else if (messages.length == 1) {
+      messages[0] = greeting;
+    }
+  }
 
   void _toast(String s) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
@@ -48,6 +58,7 @@ class _CoachScreenState extends State<CoachScreen> {
   Future<void> send() async {
     final text = ctrl.text;
     if (text.trim().isEmpty || sending) return;
+    final l = context.l10n;
     ctrl.clear();
     setState(() {
       messages.add(Message(true, text));
@@ -57,7 +68,7 @@ class _CoachScreenState extends State<CoachScreen> {
       final (reply, a2ui) = await ApiService.sendChat(text);
       messages.add(Message(false, reply, buildSurface(a2ui)));
     } catch (e) {
-      messages.add(Message(false, 'Xin lỗi, đã xảy ra lỗi kết nối: $e'));
+      messages.add(Message(false, l.coachConnError('$e')));
     }
     if (!mounted) return;
     setState(() => sending = false);
@@ -68,11 +79,12 @@ class _CoachScreenState extends State<CoachScreen> {
 
   Future<void> _onEvent(String name, Map<String, dynamic> ctx) async {
     if (name != 'complete_exercise') return;
+    final l = context.l10n;
     try {
       await ApiService.postWorkout('${ctx['exerciseId'] ?? ''}');
-      _toast('AI Coach ghi nhận hoàn thành bài tập!');
+      _toast(l.coachRecorded);
     } catch (e) {
-      _toast('Không thể lưu buổi tập: $e');
+      _toast(l.coachSaveFailed('$e'));
     }
   }
 
@@ -123,7 +135,7 @@ class _CoachScreenState extends State<CoachScreen> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Trợ lý AI Coach')),
+      appBar: AppBar(title: Text(context.l10n.coachTitle)),
       body: Column(
         children: [
           Expanded(
@@ -149,7 +161,7 @@ class _CoachScreenState extends State<CoachScreen> {
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (_) => send(),
                       decoration: InputDecoration(
-                        hintText: 'Nhập tin nhắn...',
+                        hintText: context.l10n.messageHint,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide: BorderSide.none,
@@ -171,7 +183,7 @@ class _CoachScreenState extends State<CoachScreen> {
                               color: cs.onPrimary,
                             ),
                           )
-                        : const Text('Gửi'),
+                        : Text(context.l10n.send),
                   ),
                 ],
               ),

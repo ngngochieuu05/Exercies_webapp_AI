@@ -1,9 +1,11 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/core/theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:exercies_app_vlm/data/exercise.dart';
 import 'package:exercies_app_vlm/features/schedule/add_schedule_screen.dart';
 import 'package:exercies_app_vlm/features/schedule/schedule_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'test_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final _ex = Exercise.fromJson({'id': '1', 'name': 'push-up', 'name_vi': 'Hít đất', 'muscle_group': 'pecs'});
@@ -11,9 +13,13 @@ final _ex = Exercise.fromJson({'id': '1', 'name': 'push-up', 'name_vi': 'Hít đ
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('Exercise ưu tiên tiếng Việt, rơi về tiếng Anh', () {
+  test('Exercise theo locale: vi ưu tiên _vi rồi rơi về en; en dùng bản en', () {
+    localeMode.value = const Locale('vi');
     expect(_ex.displayName, 'Hít đất');
     expect(_ex.displayMuscleGroup, 'pecs');
+    localeMode.value = const Locale('en');
+    expect(_ex.displayName, 'push-up');
+    localeMode.value = null;
   });
 
   test('repository: thêm, lọc theo ngày, hoàn thành, xóa', () async {
@@ -36,7 +42,7 @@ void main() {
 
   testWidgets('form: chọn sẵn bài, lưu vào repository', (tester) async {
     final repo = ScheduleRepository();
-    await tester.pumpWidget(MaterialApp(
+    await tester.pumpWidget(testApp(
         theme: darkTheme,
         home: Builder(
             builder: (c) => TextButton(

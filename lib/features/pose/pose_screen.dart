@@ -1,6 +1,7 @@
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/locale_mode.dart';
 import '../../ui/ui.dart';
 import 'pose_detector.dart';
 import 'pose_models.dart';
@@ -107,11 +108,11 @@ class _PoseScreenState extends State<PoseScreen> {
       setState(() => _sets = _doneReps = 0);
       _start = DateTime.now();
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Đã gửi kết quả')));
+          .showSnackBar(SnackBar(content: Text(context.l10n.submitted)));
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Gửi thất bại: $e')));
+            .showSnackBar(SnackBar(content: Text(context.l10n.submitFailed('$e'))));
       }
     }
   }
@@ -127,10 +128,11 @@ class _PoseScreenState extends State<PoseScreen> {
   @override
   Widget build(BuildContext context) {
     final cam = _cam;
+    final l = context.l10n;
     final rule = widget.rule;
     Widget body;
     if (_error != null) {
-      body = Center(child: Text('Lỗi: $_error'));
+      body = Center(child: Text(l.poseError('$_error')));
     } else if (cam == null) {
       body = const Center(child: CircularProgressIndicator());
     } else {
@@ -158,7 +160,7 @@ class _PoseScreenState extends State<PoseScreen> {
             child: Column(
               children: [
                 Text(
-                  'Rep: ${_counter.reps} (sai form: ${_counter.badReps})   Set: $_sets   Góc: ${_counter.angle?.round() ?? "-"}°',
+                  l.poseHud(_counter.reps, _counter.badReps, _sets, '${_counter.angle?.round() ?? "-"}'),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: cs.primary,
                     fontWeight: FontWeight.w700,
@@ -176,13 +178,13 @@ class _PoseScreenState extends State<PoseScreen> {
                   children: [
                     OutlinedButton(
                       onPressed: _endSet,
-                      child: const Text('Hết set'),
+                      child: Text(l.endSet),
                     ),
                     const SizedBox(width: 12),
                     GradientButton(
                       onPressed: _submit,
                       icon: Icons.send,
-                      child: const Text('Gửi kết quả'),
+                      child: Text(l.submitResult),
                     ),
                   ],
                 ),
@@ -193,15 +195,15 @@ class _PoseScreenState extends State<PoseScreen> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: Text(rule.label)),
+      appBar: AppBar(title: Text(rule.displayLabel)),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(8),
             child: Text(
               rule.view == 'front'
-                  ? 'Đặt camera đối diện chính diện bạn'
-                  : 'Đặt camera ở bên hông bạn (góc nghiêng)',
+                  ? l.poseCameraFront
+                  : l.poseCameraSide,
             ),
           ),
           Expanded(child: body),

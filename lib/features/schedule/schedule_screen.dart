@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/locale_mode.dart';
 import '../../core/theme.dart';
 import '../../ui/ui.dart';
 import 'add_schedule_screen.dart';
 import 'schedule_repository.dart';
-
-const _wd = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
 class ScheduleScreen extends StatefulWidget {
   const ScheduleScreen({super.key, this.repository});
@@ -58,6 +57,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     final d = start.add(Duration(days: i));
     final sel = sameDay(d, selected);
     final f = context.fit;
+    final l = context.l10n;
+    final wd = [l.weekdayMon, l.weekdayTue, l.weekdayWed, l.weekdayThu, l.weekdayFri, l.weekdaySat, l.weekdaySun];
     return GestureDetector(
       onTap: () {
         selected = d;
@@ -72,7 +73,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           border: Border.all(color: sel ? electricLime : f.border),
         ),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text(_wd[d.weekday - 1], style: TextStyle(fontSize: 12, color: sel ? f.onGradient : f.muted)),
+          Text(wd[d.weekday - 1], style: TextStyle(fontSize: 12, color: sel ? f.onGradient : f.muted)),
           const SizedBox(height: 4),
           Text('${d.day}',
               style: TextStyle(
@@ -88,6 +89,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
   Widget _item(ScheduleItem it) {
     final f = context.fit;
+    final l = context.l10n;
     final time = '${it.at.hour.toString().padLeft(2, '0')}:${it.at.minute.toString().padLeft(2, '0')}';
     return IntrinsicHeight(
       child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -109,12 +111,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                         style: TextStyle(
                             fontWeight: FontWeight.w700,
                             decoration: it.done ? TextDecoration.lineThrough : null)),
-                    Text('${it.sets} hiệp x ${it.reps} lần',
+                    Text(l.setsReps(it.sets, it.reps),
                         style: TextStyle(color: f.muted, fontSize: 13)),
                   ]),
                 ),
                 IconButton(
-                  tooltip: it.done ? 'Bỏ hoàn thành' : 'Đánh dấu hoàn thành',
+                  tooltip: it.done ? l.unmarkDone : l.markDone,
                   icon: Icon(it.done ? Icons.undo : Icons.check),
                   onPressed: () async {
                     await repo.toggleDone(it.id);
@@ -122,7 +124,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                   },
                 ),
                 IconButton(
-                  tooltip: 'Xóa',
+                  tooltip: l.delete,
                   icon: Icon(Icons.delete_outline, color: f.danger),
                   onPressed: () async {
                     await repo.remove(it.id);
@@ -138,14 +140,16 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Scaffold(
         floatingActionButton: FloatingActionButton(
-            tooltip: 'Thêm lịch tập', onPressed: _add, child: const Icon(Icons.add)),
+            tooltip: l.addScheduleTitle, onPressed: _add, child: const Icon(Icons.add)),
         body: SafeArea(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
-              child: ScreenHeader('Lịch Tập', subtitle: 'Lên lịch và theo dõi buổi tập của bạn'),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: ScreenHeader(l.scheduleTitle, subtitle: l.scheduleSubtitle),
             ),
             SizedBox(
               height: 84,
@@ -160,8 +164,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
             const SizedBox(height: 12),
             Expanded(
               child: items.isEmpty
-                  ? const StateMessage(
-                      text: 'Chưa có buổi tập nào trong ngày này.', icon: Icons.event_available)
+                  ? StateMessage(text: l.scheduleEmpty, icon: Icons.event_available)
                   : ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 80), children: [
                       for (final it in items) _item(it),
                     ]),
@@ -169,4 +172,5 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           ]),
         ),
       );
+  }
 }
