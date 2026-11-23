@@ -8,7 +8,10 @@ class ExercisesRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    // Cả dòng bấm được (bản gốc chỉ có mũi tên bên phải).
+    return InkWell(
+      onTap: onPressed,
+      child: Container(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
@@ -51,6 +54,6 @@ class ExercisesRow extends StatelessWidget {
               ))
         ],
       ),
-    );
+    ));
   }
 }

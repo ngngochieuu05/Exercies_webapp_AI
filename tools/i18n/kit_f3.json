@@ -1,0 +1,20 @@
+{
+ "schedEmptyDay": {"en": "No workouts scheduled for this day", "vi": "Ngày này chưa có lịch tập"},
+ "schedPickExercise": {"en": "Choose an exercise", "vi": "Chọn bài tập"},
+ "schedSearchHint": {"en": "Search exercises", "vi": "Tìm bài tập"},
+ "schedNoResults": {"en": "No exercises found", "vi": "Không tìm thấy bài tập"},
+ "schedNotChosen": {"en": "Not chosen", "vi": "Chưa chọn"},
+ "schedDiffEasy": {"en": "Easy", "vi": "Dễ"},
+ "schedDiffMedium": {"en": "Medium", "vi": "Trung bình"},
+ "schedDiffHard": {"en": "Hard", "vi": "Khó"},
+ "schedSets": {"en": "Sets", "vi": "Số hiệp"},
+ "schedReps": {"en": "Reps", "vi": "Số lần"},
+ "schedSetsReps": {"en": "{sets} sets x {reps} reps", "vi": "{sets} hiệp x {reps} lần", "placeholders": {"sets": "int", "reps": "int"}},
+ "schedPickFirst": {"en": "Please choose an exercise first", "vi": "Hãy chọn bài tập trước"},
+ "schedSaved": {"en": "Schedule saved", "vi": "Đã lưu lịch tập"},
+ "schedMarkUndone": {"en": "Mark Not Done", "vi": "Bỏ đánh dấu xong"},
+ "schedDeleteTitle": {"en": "Delete this workout?", "vi": "Xóa buổi tập này?"},
+ "schedDelete": {"en": "Delete", "vi": "Xóa"},
+ "schedCancel": {"en": "Cancel", "vi": "Hủy"},
+ "schedLoadFailed": {"en": "Could not load exercises", "vi": "Không tải được danh sách bài tập"}
+}

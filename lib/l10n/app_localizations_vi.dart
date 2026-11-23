@@ -1281,4 +1281,162 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kitProfileLangEn => 'English';
+
+  @override
+  String get schedEmptyDay => 'Ngày này chưa có lịch tập';
+
+  @override
+  String get schedPickExercise => 'Chọn bài tập';
+
+  @override
+  String get schedSearchHint => 'Tìm bài tập';
+
+  @override
+  String get schedNoResults => 'Không tìm thấy bài tập';
+
+  @override
+  String get schedNotChosen => 'Chưa chọn';
+
+  @override
+  String get schedDiffEasy => 'Dễ';
+
+  @override
+  String get schedDiffMedium => 'Trung bình';
+
+  @override
+  String get schedDiffHard => 'Khó';
+
+  @override
+  String get schedSets => 'Số hiệp';
+
+  @override
+  String get schedReps => 'Số lần';
+
+  @override
+  String schedSetsReps(int sets, int reps) {
+    return '$sets hiệp x $reps lần';
+  }
+
+  @override
+  String get schedPickFirst => 'Hãy chọn bài tập trước';
+
+  @override
+  String get schedSaved => 'Đã lưu lịch tập';
+
+  @override
+  String get schedMarkUndone => 'Bỏ đánh dấu xong';
+
+  @override
+  String get schedDeleteTitle => 'Xóa buổi tập này?';
+
+  @override
+  String get schedDelete => 'Xóa';
+
+  @override
+  String get schedCancel => 'Hủy';
+
+  @override
+  String get schedLoadFailed => 'Không tải được danh sách bài tập';
+
+  @override
+  String get actAgoNow => 'Vừa xong';
+
+  @override
+  String actAgoMin(int n) {
+    return '$n phút trước';
+  }
+
+  @override
+  String actAgoHour(int n) {
+    return '$n giờ trước';
+  }
+
+  @override
+  String actAgoDay(int n) {
+    return '$n ngày trước';
+  }
+
+  @override
+  String actSetsReps(int sets, int reps) {
+    return '$sets hiệp x $reps lần';
+  }
+
+  @override
+  String get actNoWorkout => 'Chưa có buổi tập';
+
+  @override
+  String get actNoNotif => 'Chưa có thông báo';
+
+  @override
+  String get actExercise => 'Bài tập';
+
+  @override
+  String get actSets => 'Hiệp';
+
+  @override
+  String get actReps => 'Lần mỗi hiệp';
+
+  @override
+  String get actDuration => 'Thời lượng';
+
+  @override
+  String actDurationValue(int m, int s) {
+    return '$m phút $s giây';
+  }
+
+  @override
+  String get actCompletedAt => 'Hoàn thành lúc';
+
+  @override
+  String get actCaloriesEst => 'Calo (ước tính)';
+
+  @override
+  String actTotalReps(int n) {
+    return '$n lần';
+  }
+
+  @override
+  String get progLoadError => 'Không tải được danh sách bài tập';
+
+  @override
+  String get progRetry => 'Thử lại';
+
+  @override
+  String get progEmpty => 'Chưa có bài tập';
+
+  @override
+  String get progSaved => 'Đã lưu buổi tập';
+
+  @override
+  String get progSaveFailed => 'Không lưu được buổi tập. Kiểm tra kết nối.';
+
+  @override
+  String get progCheckCamera => 'Kiểm tra động tác bằng camera';
+
+  @override
+  String get progSetsLabel => 'Số hiệp';
+
+  @override
+  String get progRepsLabel => 'Số lần';
+
+  @override
+  String progKcalEstimate(int n) {
+    return 'Khoảng $n kcal (ước tính)';
+  }
+
+  @override
+  String get progNoVideo => 'Chưa có video minh họa';
+
+  @override
+  String get progNoSteps => 'Bài này chưa có hướng dẫn từng bước';
+
+  @override
+  String progMuscleEquip(String target, String equipment) {
+    return '$target | $equipment';
+  }
+
+  @override
+  String progDetailInfo(int count, int mins) {
+    return '$count bài | $mins phút';
+  }
 }

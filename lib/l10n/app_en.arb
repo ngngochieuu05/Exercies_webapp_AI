@@ -650,5 +650,136 @@
   "kitProfileLanguage": "Language",
   "kitProfileLangSystem": "System",
   "kitProfileLangVi": "Tiếng Việt",
-  "kitProfileLangEn": "English"
+  "kitProfileLangEn": "English",
+  "schedEmptyDay": "No workouts scheduled for this day",
+  "schedPickExercise": "Choose an exercise",
+  "schedSearchHint": "Search exercises",
+  "schedNoResults": "No exercises found",
+  "schedNotChosen": "Not chosen",
+  "schedDiffEasy": "Easy",
+  "schedDiffMedium": "Medium",
+  "schedDiffHard": "Hard",
+  "schedSets": "Sets",
+  "schedReps": "Reps",
+  "schedSetsReps": "{sets} sets x {reps} reps",
+  "@schedSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "schedPickFirst": "Please choose an exercise first",
+  "schedSaved": "Schedule saved",
+  "schedMarkUndone": "Mark Not Done",
+  "schedDeleteTitle": "Delete this workout?",
+  "schedDelete": "Delete",
+  "schedCancel": "Cancel",
+  "schedLoadFailed": "Could not load exercises",
+  "actAgoNow": "Just now",
+  "actAgoMin": "{n, plural, =1{1 minute ago} other{{n} minutes ago}}",
+  "@actAgoMin": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "actAgoHour": "{n, plural, =1{1 hour ago} other{{n} hours ago}}",
+  "@actAgoHour": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "actAgoDay": "{n, plural, =1{1 day ago} other{{n} days ago}}",
+  "@actAgoDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "actSetsReps": "{sets} sets x {reps} reps",
+  "@actSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "actNoWorkout": "No workouts yet",
+  "actNoNotif": "No notifications yet",
+  "actExercise": "Exercise",
+  "actSets": "Sets",
+  "actReps": "Reps per set",
+  "actDuration": "Duration",
+  "actDurationValue": "{m} min {s} s",
+  "@actDurationValue": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "actCompletedAt": "Completed at",
+  "actCaloriesEst": "Calories (estimate)",
+  "actTotalReps": "{n} reps",
+  "@actTotalReps": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "progLoadError": "Could not load exercises",
+  "progRetry": "Retry",
+  "progEmpty": "No exercises available",
+  "progSaved": "Workout saved",
+  "progSaveFailed": "Could not save workout. Check your connection.",
+  "progCheckCamera": "Check form with camera",
+  "progSetsLabel": "Sets",
+  "progRepsLabel": "Reps",
+  "progKcalEstimate": "About {n} kcal (estimate)",
+  "@progKcalEstimate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "progNoVideo": "No demo video yet",
+  "progNoSteps": "No step-by-step guide for this exercise",
+  "progMuscleEquip": "{target} | {equipment}",
+  "@progMuscleEquip": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "progDetailInfo": "{count} exercises | {mins} mins",
+  "@progDetailInfo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "mins": {
+        "type": "int"
+      }
+    }
+  }
 }

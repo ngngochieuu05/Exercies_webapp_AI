@@ -2473,6 +2473,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get kitProfileLangEn;
+
+  /// No description provided for @schedEmptyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts scheduled for this day'**
+  String get schedEmptyDay;
+
+  /// No description provided for @schedPickExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an exercise'**
+  String get schedPickExercise;
+
+  /// No description provided for @schedSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search exercises'**
+  String get schedSearchHint;
+
+  /// No description provided for @schedNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No exercises found'**
+  String get schedNoResults;
+
+  /// No description provided for @schedNotChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen'**
+  String get schedNotChosen;
+
+  /// No description provided for @schedDiffEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get schedDiffEasy;
+
+  /// No description provided for @schedDiffMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get schedDiffMedium;
+
+  /// No description provided for @schedDiffHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get schedDiffHard;
+
+  /// No description provided for @schedSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get schedSets;
+
+  /// No description provided for @schedReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get schedReps;
+
+  /// No description provided for @schedSetsReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{sets} sets x {reps} reps'**
+  String schedSetsReps(int sets, int reps);
+
+  /// No description provided for @schedPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose an exercise first'**
+  String get schedPickFirst;
+
+  /// No description provided for @schedSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule saved'**
+  String get schedSaved;
+
+  /// No description provided for @schedMarkUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Not Done'**
+  String get schedMarkUndone;
+
+  /// No description provided for @schedDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this workout?'**
+  String get schedDeleteTitle;
+
+  /// No description provided for @schedDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get schedDelete;
+
+  /// No description provided for @schedCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get schedCancel;
+
+  /// No description provided for @schedLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load exercises'**
+  String get schedLoadFailed;
+
+  /// No description provided for @actAgoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get actAgoNow;
+
+  /// No description provided for @actAgoMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 minute ago} other{{n} minutes ago}}'**
+  String actAgoMin(int n);
+
+  /// No description provided for @actAgoHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 hour ago} other{{n} hours ago}}'**
+  String actAgoHour(int n);
+
+  /// No description provided for @actAgoDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day ago} other{{n} days ago}}'**
+  String actAgoDay(int n);
+
+  /// No description provided for @actSetsReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{sets} sets x {reps} reps'**
+  String actSetsReps(int sets, int reps);
+
+  /// No description provided for @actNoWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts yet'**
+  String get actNoWorkout;
+
+  /// No description provided for @actNoNotif.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get actNoNotif;
+
+  /// No description provided for @actExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get actExercise;
+
+  /// No description provided for @actSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get actSets;
+
+  /// No description provided for @actReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps per set'**
+  String get actReps;
+
+  /// No description provided for @actDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get actDuration;
+
+  /// No description provided for @actDurationValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} min {s} s'**
+  String actDurationValue(int m, int s);
+
+  /// No description provided for @actCompletedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed at'**
+  String get actCompletedAt;
+
+  /// No description provided for @actCaloriesEst.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories (estimate)'**
+  String get actCaloriesEst;
+
+  /// No description provided for @actTotalReps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} reps'**
+  String actTotalReps(int n);
+
+  /// No description provided for @progLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load exercises'**
+  String get progLoadError;
+
+  /// No description provided for @progRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get progRetry;
+
+  /// No description provided for @progEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No exercises available'**
+  String get progEmpty;
+
+  /// No description provided for @progSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout saved'**
+  String get progSaved;
+
+  /// No description provided for @progSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save workout. Check your connection.'**
+  String get progSaveFailed;
+
+  /// No description provided for @progCheckCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Check form with camera'**
+  String get progCheckCamera;
+
+  /// No description provided for @progSetsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets'**
+  String get progSetsLabel;
+
+  /// No description provided for @progRepsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get progRepsLabel;
+
+  /// No description provided for @progKcalEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {n} kcal (estimate)'**
+  String progKcalEstimate(int n);
+
+  /// No description provided for @progNoVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'No demo video yet'**
+  String get progNoVideo;
+
+  /// No description provided for @progNoSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'No step-by-step guide for this exercise'**
+  String get progNoSteps;
+
+  /// No description provided for @progMuscleEquip.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} | {equipment}'**
+  String progMuscleEquip(String target, String equipment);
+
+  /// No description provided for @progDetailInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} exercises | {mins} mins'**
+  String progDetailInfo(int count, int mins);
 }
 
 class _AppLocalizationsDelegate

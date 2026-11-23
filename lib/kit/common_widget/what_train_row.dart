@@ -6,7 +6,9 @@ import '../common/colo_extension.dart';
 
 class WhatTrainRow extends StatelessWidget {
   final Map wObj;
-  const WhatTrainRow({super.key, required this.wObj});
+  /// Nút "Xem thêm" bên trong thẻ (nếu không truyền thì cú bấm bị nút nuốt mất).
+  final VoidCallback? onPressed;
+  const WhatTrainRow({super.key, required this.wObj, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +62,7 @@ class WhatTrainRow extends StatelessWidget {
                           type: RoundButtonType.textGradient,
                           elevation:0.05,
                           fontWeight: FontWeight.w400,
-                          onPressed: () {}),
+                          onPressed: onPressed ?? () {}),
                     )
                   ],
                 ),

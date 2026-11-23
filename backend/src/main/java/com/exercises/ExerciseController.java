@@ -66,6 +66,11 @@ public class ExerciseController {
     @GetMapping("/equipment")
     public List<String> equipment() { return repo.distinct("equipment"); }
 
+    @GetMapping("/notifications")
+    public List<Map<String, Object>> notifications(@RequestParam(defaultValue = "50") @Min(1) @Max(200) int limit) {
+        return repo.notifications(limit);
+    }
+
     @GetMapping("/a2ui/dashboard")
     public List<String> dashboard(@RequestParam(required = false) String lang) { return chat.dashboard(lang); }
 

@@ -1288,4 +1288,180 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitProfileLangEn => 'English';
+
+  @override
+  String get schedEmptyDay => 'No workouts scheduled for this day';
+
+  @override
+  String get schedPickExercise => 'Choose an exercise';
+
+  @override
+  String get schedSearchHint => 'Search exercises';
+
+  @override
+  String get schedNoResults => 'No exercises found';
+
+  @override
+  String get schedNotChosen => 'Not chosen';
+
+  @override
+  String get schedDiffEasy => 'Easy';
+
+  @override
+  String get schedDiffMedium => 'Medium';
+
+  @override
+  String get schedDiffHard => 'Hard';
+
+  @override
+  String get schedSets => 'Sets';
+
+  @override
+  String get schedReps => 'Reps';
+
+  @override
+  String schedSetsReps(int sets, int reps) {
+    return '$sets sets x $reps reps';
+  }
+
+  @override
+  String get schedPickFirst => 'Please choose an exercise first';
+
+  @override
+  String get schedSaved => 'Schedule saved';
+
+  @override
+  String get schedMarkUndone => 'Mark Not Done';
+
+  @override
+  String get schedDeleteTitle => 'Delete this workout?';
+
+  @override
+  String get schedDelete => 'Delete';
+
+  @override
+  String get schedCancel => 'Cancel';
+
+  @override
+  String get schedLoadFailed => 'Could not load exercises';
+
+  @override
+  String get actAgoNow => 'Just now';
+
+  @override
+  String actAgoMin(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String actAgoHour(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String actAgoDay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String actSetsReps(int sets, int reps) {
+    return '$sets sets x $reps reps';
+  }
+
+  @override
+  String get actNoWorkout => 'No workouts yet';
+
+  @override
+  String get actNoNotif => 'No notifications yet';
+
+  @override
+  String get actExercise => 'Exercise';
+
+  @override
+  String get actSets => 'Sets';
+
+  @override
+  String get actReps => 'Reps per set';
+
+  @override
+  String get actDuration => 'Duration';
+
+  @override
+  String actDurationValue(int m, int s) {
+    return '$m min $s s';
+  }
+
+  @override
+  String get actCompletedAt => 'Completed at';
+
+  @override
+  String get actCaloriesEst => 'Calories (estimate)';
+
+  @override
+  String actTotalReps(int n) {
+    return '$n reps';
+  }
+
+  @override
+  String get progLoadError => 'Could not load exercises';
+
+  @override
+  String get progRetry => 'Retry';
+
+  @override
+  String get progEmpty => 'No exercises available';
+
+  @override
+  String get progSaved => 'Workout saved';
+
+  @override
+  String get progSaveFailed => 'Could not save workout. Check your connection.';
+
+  @override
+  String get progCheckCamera => 'Check form with camera';
+
+  @override
+  String get progSetsLabel => 'Sets';
+
+  @override
+  String get progRepsLabel => 'Reps';
+
+  @override
+  String progKcalEstimate(int n) {
+    return 'About $n kcal (estimate)';
+  }
+
+  @override
+  String get progNoVideo => 'No demo video yet';
+
+  @override
+  String get progNoSteps => 'No step-by-step guide for this exercise';
+
+  @override
+  String progMuscleEquip(String target, String equipment) {
+    return '$target | $equipment';
+  }
+
+  @override
+  String progDetailInfo(int count, int mins) {
+    return '$count exercises | $mins mins';
+  }
 }

@@ -1,6 +1,8 @@
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/view/workout_tracker/workour_detail_view.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
+import 'package:exercies_app_vlm/data/exercise_repository.dart';
+import 'package:exercies_app_vlm/data/workout_program.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,29 +34,58 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
   ];
   }
 
-  List get whatArr {
+  late Future<List<WorkoutProgram>> _programs = ExerciseRepository.instance.programs();
+
+  String _title(ProgramKind k) {
     final l = context.l10n;
-    return [
-    {
-      "image": "assets/kit/img/what_1.png",
-      "title": l.kitWorkFullbody,
-      "exercises": l.kitWorkExercisesCount(11),
-      "time": l.kitWorkMinsShort(32)
-    },
-    {
-      "image": "assets/kit/img/what_2.png",
-      "title": l.kitWorkLowerbodyWorkout,
-      "exercises": l.kitWorkExercisesCount(12),
-      "time": l.kitWorkMinsShort(40)
-    },
-    {
-      "image": "assets/kit/img/what_3.png",
-      "title": l.kitWorkAbWorkout,
-      "exercises": l.kitWorkExercisesCount(14),
-      "time": l.kitWorkMinsShort(20)
-    }
-  ];
+    return switch (k) {
+      ProgramKind.fullbody => l.kitWorkFullbody,
+      ProgramKind.upper => l.kitWorkUpperbodyWorkout,
+      ProgramKind.lower => l.kitWorkLowerbodyWorkout,
+      ProgramKind.abs => l.kitWorkAbWorkout,
+    };
   }
+
+  Widget _programList() => FutureBuilder<List<WorkoutProgram>>(
+        future: _programs,
+        builder: (context, snap) {
+          final l = context.l10n;
+          if (snap.connectionState != ConnectionState.done) {
+            return const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()));
+          }
+          if (snap.hasError) {
+            return Column(children: [
+              Text(l.progLoadError, style: TextStyle(color: TColor.gray)),
+              TextButton(
+                onPressed: () => setState(() => _programs = ExerciseRepository.instance.programs()),
+                child: Text(l.progRetry),
+              ),
+            ]);
+          }
+          final list = snap.data!;
+          if (list.isEmpty) {
+            return Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(l.progEmpty)));
+          }
+          return ListView.builder(
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: list.length,
+            itemBuilder: (context, index) {
+              final p = list[index];
+              final wObj = {
+                "image": "assets/kit/img/what_${index % 3 + 1}.png",
+                "title": _title(p.kind),
+                "exercises": l.kitWorkExercisesCount(p.exercises.length),
+                "time": l.kitWorkMinsShort(p.minutes),
+              };
+              void open() => Navigator.push(
+                  context, MaterialPageRoute(builder: (context) => WorkoutDetailView(program: p)));
+              return InkWell(onTap: open, child: WhatTrainRow(wObj: wObj, onPressed: open));
+            },
+          );
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -341,19 +372,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                       ),
                     ],
                   ),
-                  ListView.builder(
-                      padding: EdgeInsets.zero,
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: whatArr.length,
-                      itemBuilder: (context, index) {
-                        var wObj = whatArr[index] as Map? ?? {};
-                        return InkWell(
-                          onTap: (){
-                            Navigator.push(context, MaterialPageRoute(builder: (context) =>  WorkoutDetailView( dObj: wObj, ) ));
-                          },
-                          child:  WhatTrainRow(wObj: wObj) );
-                      }),
+                  _programList(),
                   SizedBox(
                     height: media.width * 0.1,
                   ),

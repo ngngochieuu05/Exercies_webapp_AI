@@ -1,0 +1,17 @@
+{
+ "actAgoNow": {"en": "Just now", "vi": "Vừa xong"},
+ "actAgoMin": {"en": "{n, plural, =1{1 minute ago} other{{n} minutes ago}}", "vi": "{n} phút trước", "placeholders": {"n": "int"}},
+ "actAgoHour": {"en": "{n, plural, =1{1 hour ago} other{{n} hours ago}}", "vi": "{n} giờ trước", "placeholders": {"n": "int"}},
+ "actAgoDay": {"en": "{n, plural, =1{1 day ago} other{{n} days ago}}", "vi": "{n} ngày trước", "placeholders": {"n": "int"}},
+ "actSetsReps": {"en": "{sets} sets x {reps} reps", "vi": "{sets} hiệp x {reps} lần", "placeholders": {"sets": "int", "reps": "int"}},
+ "actNoWorkout": {"en": "No workouts yet", "vi": "Chưa có buổi tập"},
+ "actNoNotif": {"en": "No notifications yet", "vi": "Chưa có thông báo"},
+ "actExercise": {"en": "Exercise", "vi": "Bài tập"},
+ "actSets": {"en": "Sets", "vi": "Hiệp"},
+ "actReps": {"en": "Reps per set", "vi": "Lần mỗi hiệp"},
+ "actDuration": {"en": "Duration", "vi": "Thời lượng"},
+ "actDurationValue": {"en": "{m} min {s} s", "vi": "{m} phút {s} giây", "placeholders": {"m": "int", "s": "int"}},
+ "actCompletedAt": {"en": "Completed at", "vi": "Hoàn thành lúc"},
+ "actCaloriesEst": {"en": "Calories (estimate)", "vi": "Calo (ước tính)"},
+ "actTotalReps": {"en": "{n} reps", "vi": "{n} lần", "placeholders": {"n": "int"}}
+}

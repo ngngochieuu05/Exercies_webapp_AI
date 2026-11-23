@@ -1,0 +1,15 @@
+{
+ "progLoadError": {"en": "Could not load exercises", "vi": "Không tải được danh sách bài tập"},
+ "progRetry": {"en": "Retry", "vi": "Thử lại"},
+ "progEmpty": {"en": "No exercises available", "vi": "Chưa có bài tập"},
+ "progSaved": {"en": "Workout saved", "vi": "Đã lưu buổi tập"},
+ "progSaveFailed": {"en": "Could not save workout. Check your connection.", "vi": "Không lưu được buổi tập. Kiểm tra kết nối."},
+ "progCheckCamera": {"en": "Check form with camera", "vi": "Kiểm tra động tác bằng camera"},
+ "progSetsLabel": {"en": "Sets", "vi": "Số hiệp"},
+ "progRepsLabel": {"en": "Reps", "vi": "Số lần"},
+ "progKcalEstimate": {"en": "About {n} kcal (estimate)", "vi": "Khoảng {n} kcal (ước tính)", "placeholders": {"n": "int"}},
+ "progNoVideo": {"en": "No demo video yet", "vi": "Chưa có video minh họa"},
+ "progNoSteps": {"en": "No step-by-step guide for this exercise", "vi": "Bài này chưa có hướng dẫn từng bước"},
+ "progMuscleEquip": {"en": "{target} | {equipment}", "vi": "{target} | {equipment}", "placeholders": {"target": "String", "equipment": "String"}},
+ "progDetailInfo": {"en": "{count} exercises | {mins} mins", "vi": "{count} bài | {mins} phút", "placeholders": {"count": "int", "mins": "int"}}
+}

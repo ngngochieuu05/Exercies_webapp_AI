@@ -6,42 +6,42 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:simple_animation_progress_bar/simple_animation_progress_bar.dart';
 import 'package:simple_circular_progress_bar/simple_circular_progress_bar.dart';
+import '../../../data/api_service.dart';
+import '../../../data/workout_log.dart';
 import '../../common/colo_extension.dart';
 import 'activity_tracker_view.dart';
 import 'finished_workout_view.dart';
 import 'notification_view.dart';
 
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  final Future<List<WorkoutLog>> Function()? loadLogs;
+  final Future<Map<String, String>> Function()? loadNames;
+  const HomeView({super.key, this.loadLogs, this.loadNames});
 
   @override
   State<HomeView> createState() => _HomeViewState();
 }
 
 class _HomeViewState extends State<HomeView> {
-  List get lastWorkoutArr => [
-    {
-      "name": context.l10n.kitHomeWorkoutFull,
-      "image": "assets/kit/img/Workout1.png",
-      "kcal": "180",
-      "time": "20",
-      "progress": 0.3
-    },
-    {
-      "name": context.l10n.kitHomeWorkoutLower,
-      "image": "assets/kit/img/Workout2.png",
-      "kcal": "200",
-      "time": "30",
-      "progress": 0.4
-    },
-    {
-      "name": context.l10n.kitHomeWorkoutAb,
-      "image": "assets/kit/img/Workout3.png",
-      "kcal": "300",
-      "time": "40",
-      "progress": 0.7
-    },
-  ];
+  List<WorkoutLog> _logs = [];
+  Map<String, String> _names = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      _names = await (widget.loadNames ?? loadExerciseNames)();
+    } catch (_) {}
+    try {
+      _logs = newestFirst(await (widget.loadLogs ?? ApiService.getWorkouts)());
+    } catch (_) {} // lỗi mạng -> danh sách trống
+    if (mounted) setState(() {});
+  }
+
   List<int> showingTooltipOnSpots = [21];
 
   List<FlSpot> get allSpots => const [
@@ -439,7 +439,8 @@ class _HomeViewState extends State<HomeView> {
                   children: [
                     Expanded(
                       child: Container(
-                        height: media.width * 0.95,
+                        // Cao hơn bản gốc (0.95) để tiêu đề tiếng Việt xuống 2 dòng không tràn.
+                        height: media.width * 1.05,
                         padding: const EdgeInsets.symmetric(
                             vertical: 25, horizontal: 20),
                         decoration: BoxDecoration(
@@ -451,7 +452,7 @@ class _HomeViewState extends State<HomeView> {
                         child: Row(
                           children: [
                             SimpleAnimationProgressBar(
-                              height: media.width * 0.85,
+                              height: media.width * 0.95,
                               width: media.width * 0.07,
                               backgroundColor: Colors.grey.shade100,
                               foregroundColor: Colors.purple,
@@ -923,25 +924,22 @@ class _HomeViewState extends State<HomeView> {
                     )
                   ],
                 ),
-                ListView.builder(
-                    padding: EdgeInsets.zero,
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: lastWorkoutArr.length,
-                    itemBuilder: (context, index) {
-                      var wObj = lastWorkoutArr[index] as Map? ?? {};
-                      return InkWell(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    const FinishedWorkoutView(),
-                              ),
-                            );
-                          },
-                          child: WorkoutRow(wObj: wObj));
-                    }),
+                if (_logs.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Center(child: Text(context.l10n.actNoWorkout, style: TextStyle(color: TColor.gray))),
+                  ),
+                for (final g in _logs.take(3))
+                  InkWell(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => FinishedWorkoutView(log: g, loadNames: widget.loadNames)),
+                    ),
+                    child: _LogRow(
+                      name: _names[g.exerciseId] ?? g.exerciseId,
+                      meta: '${context.l10n.actSetsReps(g.sets, g.reps)} | ${agoText(context.l10n, g.completedAt!, DateTime.now())}',
+                    ),
+                  ),
                 SizedBox(
                   height: media.width * 0.1,
                 ),
@@ -1132,4 +1130,32 @@ class _HomeViewState extends State<HomeView> {
       child: text,
     );
   }
+}
+
+class _LogRow extends StatelessWidget {
+  final String name, meta;
+  const _LogRow({required this.name, required this.meta});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(
+            color: TColor.white,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
+        child: Row(children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(30),
+            child: Image.asset("assets/kit/img/Workout1.png", width: 60, height: 60, fit: BoxFit.cover),
+          ),
+          const SizedBox(width: 15),
+          Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(name, style: TextStyle(color: TColor.black, fontSize: 12)),
+            const SizedBox(height: 4),
+            Text(meta, style: TextStyle(color: TColor.gray, fontSize: 10)),
+          ])),
+        ]),
+      );
 }

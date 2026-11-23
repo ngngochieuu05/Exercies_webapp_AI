@@ -32,7 +32,7 @@ Errors are `{"detail": "..."}` (404, 422, 409, 502, 503), like FastAPI.
 `GET /exercises` (page, limit<=100, category, body_part, equipment, target, muscle_group; ILIKE %x%),
 `/exercises/random`, `/exercises/{id}`, `/categories`, `/body-parts`, `/equipment`,
 `GET /a2ui/dashboard`, `POST /chat` (alias `/a2ui/chat`),
-`POST /devices/register`, `DELETE /devices/{token}`, `POST /workouts`, `GET /workouts?user_id=`, `POST /notifications/send`.
+`POST /devices/register`, `DELETE /devices/{token}`, `POST /workouts`, `GET /workouts?user_id=`, `POST /notifications/send`, `GET /notifications?limit=`.
 
 ```bash
 curl "localhost:8080/exercises?page=1&limit=5&category=strength"
@@ -47,6 +47,7 @@ curl -XPOST localhost:8080/workouts -H 'Content-Type: application/json' \
 curl "localhost:8080/workouts?user_id=u1"
 curl -XPOST localhost:8080/notifications/send -H 'Content-Type: application/json' \
   -d '{"title":"Hi","body":"Time to train","topic":"daily_reminder"}'   # or "token": "<fcm token>"
+curl "localhost:8080/notifications?limit=50"   # newest first; limit 1..200 (default 50), else 422
 ```
 
 ## Differences from the old backend

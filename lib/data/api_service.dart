@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../core/config.dart';
 import '../core/locale_mode.dart';
 import 'exercise.dart';
+import 'notification_item.dart';
 import 'workout_log.dart';
 
 class ApiService {
@@ -27,6 +28,10 @@ class ApiService {
 
   static List<Exercise> parseExercises(List list) =>
       [for (final e in list) Exercise.fromJson(e as Map<String, dynamic>)];
+
+  /// Đọc thẳng assets/data/exercises.json (đủ 1324 bài, có các trường `*_vi`).
+  static Future<List<Exercise>> loadBundledExercises() async =>
+      parseExercises(jsonDecode(await rootBundle.loadString('assets/data/exercises.json')) as List);
 
   /// Gọi API; nếu lỗi thì đọc assets/data/exercises.json. Thiếu cả file offline thì ném lỗi để UI hiện.
   static Future<List<Exercise>> getExercises({int page = 1, int limit = 50}) async {
@@ -60,5 +65,10 @@ class ApiService {
   static Future<List<WorkoutLog>> getWorkouts({String userId = 'local'}) async => [
         for (final e in await _get('/workouts?user_id=${Uri.encodeQueryComponent(userId)}') as List)
           WorkoutLog.fromJson(e as Map<String, dynamic>)
+      ];
+
+  /// Thông báo đã gửi (backend cũ có thể trả 404 -> ném lỗi, UI hiện trạng thái trống).
+  static Future<List<NotificationItem>> getNotifications({int limit = 50}) async => [
+        for (final e in await _get('/notifications?limit=$limit') as List) NotificationItem.fromJson(e as Map<String, dynamic>)
       ];
 }

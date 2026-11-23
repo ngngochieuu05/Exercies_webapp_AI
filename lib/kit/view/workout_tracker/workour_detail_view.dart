@@ -4,95 +4,61 @@ import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/view/workout_tracker/exercises_stpe_details.dart';
 import 'package:exercies_app_vlm/kit/view/workout_tracker/workout_schedule_view.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
+import 'package:exercies_app_vlm/data/exercise.dart';
+import 'package:exercies_app_vlm/data/workout_program.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common_widget/exercises_set_section.dart';
 
 class WorkoutDetailView extends StatefulWidget {
-  final Map dObj;
-  const WorkoutDetailView({super.key, required this.dObj});
+  final WorkoutProgram program;
+  const WorkoutDetailView({super.key, required this.program});
 
   @override
   State<WorkoutDetailView> createState() => _WorkoutDetailViewState();
 }
 
 class _WorkoutDetailViewState extends State<WorkoutDetailView> {
-  List get latestArr {
+  WorkoutProgram get program => widget.program;
+
+  String get _title {
     final l = context.l10n;
-    return [
-    {
-      "image": "assets/kit/img/Workout1.png",
-      "title": l.kitWorkFullbody,
-      "time": l.kitWorkTodayTime
-    },
-    {
-      "image": "assets/kit/img/Workout2.png",
-      "title": l.kitWorkUpperbodyWorkout,
-      "time": l.kitWorkJuneTime
-    },
-  ];
+    return switch (program.kind) {
+      ProgramKind.fullbody => l.kitWorkFullbody,
+      ProgramKind.upper => l.kitWorkUpperbodyWorkout,
+      ProgramKind.lower => l.kitWorkLowerbodyWorkout,
+      ProgramKind.abs => l.kitWorkAbWorkout,
+    };
   }
 
-  List get youArr {
-    final l = context.l10n;
-    return [
-    {"image": "assets/kit/img/barbell.png", "title": l.kitWorkBarbell},
-    {"image": "assets/kit/img/skipping_rope.png", "title": l.kitWorkSkippingRope},
-    {"image": "assets/kit/img/bottle.png", "title": l.kitWorkBottle},
-  ];
-  }
+  // Kit không có ảnh dụng cụ riêng: dùng ảnh gần nghĩa, còn lại là ảnh tạ chung.
+  static String _equipImage(String equipment) => switch (equipment) {
+        'barbell' => 'assets/kit/img/barbell.png',
+        'skip rope' => 'assets/kit/img/skipping_rope.png',
+        'body weight' => 'assets/kit/img/foot.png',
+        _ => 'assets/kit/img/weight.png',
+      };
 
-  List get exercisesArr {
-    final l = context.l10n;
-    return [
-    {
-      "name": l.kitWorkSetN(1),
-      "set": [
-        {"image": "assets/kit/img/img_1.png", "title": l.kitWorkWarmUp, "value": "05:00"},
-        {
-          "image": "assets/kit/img/img_2.png",
-          "title": l.kitWorkJumpingJack,
-          "value": "12x"
-        },
-        {"image": "assets/kit/img/img_1.png", "title": l.kitWorkSkipping, "value": "15x"},
-        {"image": "assets/kit/img/img_2.png", "title": l.kitWorkSquats, "value": "20x"},
-        {
-          "image": "assets/kit/img/img_1.png",
-          "title": l.kitWorkArmRaises,
-          "value": "00:53"
-        },
-        {
-          "image": "assets/kit/img/img_2.png",
-          "title": l.kitWorkRestDrink,
-          "value": "02:00"
-        },
-      ],
-    },
-    {
-      "name": l.kitWorkSetN(2),
-      "set": [
-        {"image": "assets/kit/img/img_1.png", "title": l.kitWorkWarmUp, "value": "05:00"},
-        {
-          "image": "assets/kit/img/img_2.png",
-          "title": l.kitWorkJumpingJack,
-          "value": "12x"
-        },
-        {"image": "assets/kit/img/img_1.png", "title": l.kitWorkSkipping, "value": "15x"},
-        {"image": "assets/kit/img/img_2.png", "title": l.kitWorkSquats, "value": "20x"},
-        {
-          "image": "assets/kit/img/img_1.png",
-          "title": l.kitWorkArmRaises,
-          "value": "00:53"
-        },
-        {
-          "image": "assets/kit/img/img_2.png",
-          "title": l.kitWorkRestDrink,
-          "value": "02:00"
-        },
-      ],
-    }
-  ];
-  }
+  List get youArr => [
+        for (final e in program.equipmentSamples) {"image": _equipImage(e.equipment), "title": e.displayEquipment},
+      ];
+
+  /// Mỗi hiệp lặp lại cùng danh sách bài của chương trình (ảnh bài không có trong dữ liệu -> ảnh kit).
+  List get exercisesArr => [
+        for (var s = 1; s <= program.sets; s++)
+          {
+            "name": context.l10n.kitWorkSetN(s),
+            "set": [
+              for (var i = 0; i < program.exercises.length; i++)
+                {
+                  "image": "assets/kit/img/img_${i % 2 + 1}.png",
+                  "title": program.exercises[i].displayName,
+                  "value": "${program.reps}x",
+                  "exercise": program.exercises[i],
+                },
+            ],
+          },
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -201,14 +167,14 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  widget.dObj["title"].toString(),
+                                  _title,
                                   style: TextStyle(
                                       color: TColor.black,
                                       fontSize: 16,
                                       fontWeight: FontWeight.w700),
                                 ),
                                 Text(
-                                  "${widget.dObj["exercises"].toString()} | ${widget.dObj["time"].toString()} | ${context.l10n.kitWorkCaloriesBurn(320)}",
+                                  context.l10n.progDetailInfo(program.exercises.length, program.minutes),
                                   style: TextStyle(
                                       color: TColor.gray, fontSize: 12),
                                 ),
@@ -244,6 +210,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                       IconTitleNextRow(
                           icon: "assets/kit/img/difficulity.png",
                           title: context.l10n.kitWorkDifficulty,
+                          // Độ khó: nhãn cố định, dữ liệu không có thông tin này.
                           time: context.l10n.kitWorkBeginner,
                           color: TColor.secondaryColor2.withOpacity(0.3),
                           onPressed: () {}),
@@ -329,7 +296,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                           TextButton(
                             onPressed: () {},
                             child: Text(
-                              context.l10n.kitWorkSetsCount(youArr.length),
+                              context.l10n.kitWorkSetsCount(program.sets),
                               style:
                                   TextStyle(color: TColor.gray, fontSize: 12),
                             ),
@@ -350,7 +317,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) => ExercisesStepDetails(
-                                      eObj: obj,
+                                      exercise: obj["exercise"] as Exercise,
                                     ),
                                   ),
                                 );
@@ -368,7 +335,12 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      RoundButton(title: context.l10n.kitWorkStartWorkout, onPressed: () {})
+                      RoundButton(
+                          title: context.l10n.kitWorkStartWorkout,
+                          onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => ExercisesStepDetails(exercise: program.exercises.first))))
                     ],
                   ),
                 )

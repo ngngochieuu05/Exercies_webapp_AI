@@ -1,27 +1,47 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/locale_mode.dart';
+import '../../../data/api_service.dart';
+import '../../../data/notification_item.dart';
+import '../../../data/workout_log.dart' show agoText;
 import '../../common/colo_extension.dart';
 import '../../common_widget/notification_row.dart';
 
 class NotificationView extends StatefulWidget {
-  const NotificationView({super.key});
+  final Future<List<NotificationItem>> Function()? loadItems;
+  const NotificationView({super.key, this.loadItems});
 
   @override
   State<NotificationView> createState() => _NotificationViewState();
 }
 
 class _NotificationViewState extends State<NotificationView> {
+  List<NotificationItem>? _items; // null = đang tải
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    List<NotificationItem> r = [];
+    try {
+      r = await (widget.loadItems ?? ApiService.getNotifications)();
+    } catch (_) {} // 404/mạng lỗi -> trạng thái trống
+    if (mounted) setState(() => _items = r);
+  }
+
   List get notificationArr {
-    final l = context.l10n;
+    final now = DateTime.now();
     return [
-    {"image": "assets/kit/img/Workout1.png", "title": l.kitNotif1, "time": l.kitNotif1Time},
-    {"image": "assets/kit/img/Workout2.png", "title": l.kitNotif2, "time": l.kitNotifHoursAgo},
-    {"image": "assets/kit/img/Workout3.png", "title": l.kitNotif3, "time": l.kitNotifHoursAgo},
-    {"image": "assets/kit/img/Workout1.png", "title": l.kitNotif4, "time": l.kitNotif4Time},
-    {"image": "assets/kit/img/Workout2.png", "title": l.kitNotif1, "time": l.kitNotifApr8},
-    {"image": "assets/kit/img/Workout3.png", "title": l.kitNotif6, "time": l.kitNotifApr8},
-  ];
+      for (final n in _items ?? <NotificationItem>[])
+        {
+          "image": "assets/kit/img/Workout1.png",
+          "title": n.title.isEmpty ? n.body : n.title,
+          "time": n.sentAt == null ? '' : agoText(context.l10n, n.sentAt!, now),
+        }
+    ];
   }
 
   @override
@@ -78,7 +98,11 @@ class _NotificationViewState extends State<NotificationView> {
         ],
       ),
       backgroundColor: TColor.white,
-      body: ListView.separated(
+      body: _items == null
+          ? const Center(child: CircularProgressIndicator())
+          : _items!.isEmpty
+              ? Center(child: Text(context.l10n.actNoNotif, style: TextStyle(color: TColor.gray)))
+              : ListView.separated(
         padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 25),
         itemBuilder: ((context, index) {
           var nObj = notificationArr[index] as Map? ?? {};

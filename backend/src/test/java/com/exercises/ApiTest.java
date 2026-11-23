@@ -78,6 +78,32 @@ class ApiTest {
     }
 
     @Test
+    void notificationsEndpoint() throws Exception {
+        var repo = new ExerciseRepository(null, null) {
+            @Override public java.util.List<java.util.Map<String, Object>> notifications(int limit) {
+                var all = java.util.List.of(
+                        java.util.Map.<String, Object>of("id", "2", "title", "t2", "body", "b", "target", "topic:x", "status", "sent", "sent_at", "2026-01-02T00:00:00Z"),
+                        java.util.Map.<String, Object>of("id", "1", "title", "t1", "body", "b", "target", "topic:x", "status", "failed", "sent_at", "2026-01-01T00:00:00Z"));
+                return all.subList(0, Math.min(limit, all.size()));
+            }
+        };
+        // standalone MockMvc has no AOP, so apply @Validated's method validation by hand like the real app does
+        var pf = new org.springframework.aop.framework.ProxyFactory(new ExerciseController(repo, chat));
+        pf.setProxyTargetClass(true);
+        pf.addAdvice(new org.springframework.validation.beanvalidation.MethodValidationInterceptor());
+        var m = MockMvcBuilders.standaloneSetup(pf.getProxy())
+                .setControllerAdvice(new ApiExceptionHandler()).build();
+        m.perform(get("/notifications")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value("2"))
+                .andExpect(jsonPath("$[0].sent_at").value("2026-01-02T00:00:00Z"))
+                .andExpect(jsonPath("$[0].error").doesNotExist());
+        m.perform(get("/notifications").param("limit", "1")).andExpect(jsonPath("$.length()").value(1));
+        for (String bad : new String[] {"0", "201", "abc"})
+            m.perform(get("/notifications").param("limit", bad)).andExpect(status().isUnprocessableEntity());
+    }
+
+    @Test
     void ruleEndpoints() throws Exception {
         var repo = new ExerciseRepository(null, null) {
             @Override public java.util.Optional<Object> rule(String id) {

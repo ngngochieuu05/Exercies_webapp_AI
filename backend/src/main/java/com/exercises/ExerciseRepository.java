@@ -63,6 +63,17 @@ public class ExerciseRepository {
         return jdbc.query("SELECT " + COLS + " FROM exercises ORDER BY random() LIMIT 1", this::map).stream().findFirst();
     }
 
+    public List<Map<String, Object>> notifications(int limit) {
+        return jdbc.query("SELECT id::text AS id, title, body, target, status, sent_at FROM notification_log "
+                + "ORDER BY sent_at DESC LIMIT ?", (rs, i) -> {
+            Map<String, Object> m = new LinkedHashMap<>();
+            for (String c : List.of("id", "title", "body", "target", "status")) m.put(c, rs.getString(c));
+            var ts = rs.getTimestamp("sent_at");
+            m.put("sent_at", ts == null ? null : ts.toInstant().toString());
+            return m;
+        }, limit);
+    }
+
     public List<String> distinct(String column) { // column is a constant from the controller
         return jdbc.queryForList("SELECT DISTINCT " + column + " FROM exercises WHERE " + column
                 + " IS NOT NULL AND " + column + " <> '' ORDER BY " + column, String.class);

@@ -1,10 +1,11 @@
 import 'package:calendar_agenda/calendar_agenda.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:intl/date_symbol_data_local.dart';
+
 import '../../../core/locale_mode.dart';
+import '../../../features/schedule/schedule_repository.dart';
 import '../../common/colo_extension.dart';
-import '../../common/common.dart';
-import '../../common_widget/round_button.dart';
 import 'add_schedule_view.dart';
 
 class WorkoutScheduleView extends StatefulWidget {
@@ -17,60 +18,76 @@ class WorkoutScheduleView extends StatefulWidget {
 class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
   final CalendarAgendaController _calendarAgendaControllerAppBar =
       CalendarAgendaController();
+  final _repo = ScheduleRepository();
   late DateTime _selectedDateAppBBar;
+  List<ScheduleItem> _all = [];
+  bool _fmtReady = false; // dữ liệu định dạng ngày của locale đã nạp
 
-  List eventArr = [
-    {"name": "ab", "start_time": "25/05/2023 07:30 AM"},
-    {"name": "upper", "start_time": "25/05/2023 09:00 AM"},
-    {"name": "lower", "start_time": "25/05/2023 03:00 PM"},
-    {"name": "ab", "start_time": "26/05/2023 07:30 AM"},
-    {"name": "upper", "start_time": "26/05/2023 09:00 AM"},
-    {"name": "lower", "start_time": "26/05/2023 03:00 PM"},
-    {"name": "ab", "start_time": "27/05/2023 07:30 AM"},
-    {"name": "upper", "start_time": "27/05/2023 09:00 AM"},
-    {"name": "lower", "start_time": "27/05/2023 03:00 PM"},
-  ];
-
-  List selectDayEventArr = [];
-
-  // Dữ liệu mẫu giữ khóa; dịch lúc hiển thị vì initState chưa có context.l10n.
-  String _eventName(String key) {
-    final l = context.l10n;
-    return switch (key) {
-      'ab' => l.kitWorkAbWorkout,
-      'upper' => l.kitWorkUpperbodyWorkout,
-      _ => l.kitWorkLowerbodyWorkout,
-    };
-  }
+  List<ScheduleItem> get _dayItems =>
+      [for (final i in _all) if (sameDay(i.at, _selectedDateAppBBar)) i]..sort((a, b) => a.at.compareTo(b.at));
 
   @override
   void initState() {
     super.initState();
     _selectedDateAppBBar = DateTime.now();
-    setDayEventWorkoutList();
+    initializeDateFormatting(appLang).whenComplete(() {
+      if (mounted) setState(() => _fmtReady = true);
+    });
+    _reload();
   }
 
-  void setDayEventWorkoutList() {
-    var date = dateToStartDate(_selectedDateAppBBar);
-    selectDayEventArr = eventArr
-        .map((wObj) {
-          return {
-            "name": wObj["name"],
-            "start_time": wObj["start_time"],
-            "date": stringToDate(
-              wObj["start_time"].toString(),
-              formatStr: "dd/MM/yyyy hh:mm aa",
-            ),
-          };
-        })
-        .where((wObj) {
-          return dateToStartDate(wObj["date"] as DateTime) == date;
-        })
-        .toList();
+  Future<void> _reload() async {
+    final all = await _repo.all();
+    if (mounted) setState(() => _all = all);
+  }
 
-    if (mounted) {
-      setState(() {});
+  Future<void> _confirmDelete(ScheduleItem it) async {
+    final l = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.schedDeleteTitle),
+        content: Text(it.exerciseName),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.schedCancel)),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.schedDelete)),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await _repo.remove(it.id);
+      await _reload();
     }
+  }
+
+  String _diffLabel(String d) {
+    final l = context.l10n;
+    return switch (d) { 'medium' => l.schedDiffMedium, 'hard' => l.schedDiffHard, _ => l.schedDiffEasy };
+  }
+
+  Widget _item(ScheduleItem it) {
+    final l = context.l10n;
+    final t = '${it.at.hour.toString().padLeft(2, '0')}:${it.at.minute.toString().padLeft(2, '0')}';
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+      child: ListTile(
+        onTap: () async {
+          await _repo.toggleDone(it.id);
+          await _reload();
+        },
+        onLongPress: () => _confirmDelete(it),
+        leading: Icon(it.done ? Icons.check_circle : Icons.radio_button_unchecked,
+            color: it.done ? TColor.primaryColor2 : TColor.gray),
+        title: Text(it.exerciseName,
+            style: TextStyle(decoration: it.done ? TextDecoration.lineThrough : null, fontWeight: FontWeight.w600)),
+        subtitle: Text('$t | ${l.schedSetsReps(it.sets, it.reps)} | ${_diffLabel(it.difficulty)}'),
+        trailing: IconButton(
+          tooltip: l.schedDelete,
+          icon: const Icon(Icons.delete_outline),
+          onPressed: () => _confirmDelete(it),
+        ),
+      ),
+    );
   }
 
   @override
@@ -136,7 +153,11 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (_fmtReady)
           CalendarAgenda(
+            // events chỉ được đọc lúc khởi tạo: đổi khóa để dựng lại khi số lịch/ngôn ngữ đổi
+            key: ValueKey('$appLang-${_all.length}'),
+            events: [for (final i in _all) i.at],
             controller: _calendarAgendaControllerAppBar,
             appbar: false,
             selectedDayPosition: SelectedDayPosition.center,
@@ -167,16 +188,15 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
             fullCalendarDay: WeekDay.short,
             selectedDateColor: Colors.white,
             dateColor: Colors.black,
-            locale: 'en',
+            locale: appLang,
 
-            initialDate: DateTime.now(),
+            initialDate: _selectedDateAppBBar,
             calendarEventColor: TColor.primaryColor2,
             firstDate: DateTime.now().subtract(const Duration(days: 140)),
             lastDate: DateTime.now().add(const Duration(days: 60)),
 
             onDateSelected: (date) {
-              _selectedDateAppBBar = date;
-              setDayEventWorkoutList();
+              setState(() => _selectedDateAppBBar = date);
             },
             selectedDayLogo: Container(
               width: double.maxFinite,
@@ -192,248 +212,21 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
             ),
           ),
           Expanded(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: SizedBox(
-                width: media.width * 1.5,
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    var timelineDataWidth = (media.width * 1.5) - (80 + 40);
-                    var availWidth = (media.width * 1.2) - (80 + 40);
-                    var slotArr = selectDayEventArr.where((wObj) {
-                      return (wObj["date"] as DateTime).hour == index;
-                    }).toList();
-
-                    return Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      height: 40,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: 80,
-                            child: Text(
-                              getTime(index * 60),
-                              style: TextStyle(
-                                color: TColor.black,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                          if (slotArr.isNotEmpty)
-                            Expanded(
-                              child: Stack(
-                                alignment: Alignment.centerLeft,
-                                children: slotArr.map((sObj) {
-                                  var min = (sObj["date"] as DateTime).minute;
-                                  //(0 to 2)
-                                  var pos = (min / 60) * 2 - 1;
-
-                                  return Align(
-                                    alignment: Alignment(pos, 0),
-                                    child: InkWell(
-                                      onTap: () {
-                                        showDialog(
-                                          context: context,
-                                          builder: (context) {
-                                            return AlertDialog(
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              contentPadding: EdgeInsets.zero,
-                                              content: Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      vertical: 15,
-                                                      horizontal: 20,
-                                                    ),
-                                                decoration: BoxDecoration(
-                                                  color: TColor.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(20),
-                                                ),
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        InkWell(
-                                                          onTap: () {
-                                                            Navigator.pop(
-                                                              context,
-                                                            );
-                                                          },
-                                                          child: Container(
-                                                            margin:
-                                                                const EdgeInsets.all(
-                                                                  8,
-                                                                ),
-                                                            height: 40,
-                                                            width: 40,
-                                                            alignment: Alignment
-                                                                .center,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                                  color: TColor
-                                                                      .lightGray,
-                                                                  borderRadius:
-                                                                      BorderRadius.circular(
-                                                                        10,
-                                                                      ),
-                                                                ),
-                                                            child: Image.asset(
-                                                              "assets/kit/img/closed_btn.png",
-                                                              width: 15,
-                                                              height: 15,
-                                                              fit: BoxFit
-                                                                  .contain,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        Text(
-                                                          context.l10n.kitWorkScheduleTitle,
-                                                          style: TextStyle(
-                                                            color: TColor.black,
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                          ),
-                                                        ),
-                                                        InkWell(
-                                                          onTap: () {},
-                                                          child: Container(
-                                                            margin:
-                                                                const EdgeInsets.all(
-                                                                  8,
-                                                                ),
-                                                            height: 40,
-                                                            width: 40,
-                                                            alignment: Alignment
-                                                                .center,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                                  color: TColor
-                                                                      .lightGray,
-                                                                  borderRadius:
-                                                                      BorderRadius.circular(
-                                                                        10,
-                                                                      ),
-                                                                ),
-                                                            child: Image.asset(
-                                                              "assets/kit/img/more_btn.png",
-                                                              width: 15,
-                                                              height: 15,
-                                                              fit: BoxFit
-                                                                  .contain,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    const SizedBox(height: 15),
-                                                    Text(
-                                                      _eventName(sObj["name"].toString()),
-                                                      style: TextStyle(
-                                                        color: TColor.black,
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 4),
-                                                    Row(
-                                                      children: [
-                                                        Image.asset(
-                                                          "assets/kit/img/time_workout.png",
-                                                          height: 20,
-                                                          width: 20,
-                                                        ),
-                                                        const SizedBox(
-                                                          width: 8,
-                                                        ),
-                                                        Text(
-                                                          "${getDayTitle(sObj["start_time"].toString())}|${getStringDateToOtherFormate(sObj["start_time"].toString(), outFormatStr: "h:mm aa")}",
-                                                          style: TextStyle(
-                                                            color: TColor.gray,
-                                                            fontSize: 12,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-
-                                                    const SizedBox(height: 15),
-
-                                                    RoundButton(
-                                                      title: context.l10n.kitWorkMarkDone,
-                                                      onPressed: () {},
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                        );
-                                      },
-                                      child: Container(
-                                        height: 35,
-                                        width: availWidth * 0.5,
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                        ),
-                                        alignment: Alignment.centerLeft,
-                                        decoration: BoxDecoration(
-                                          gradient: LinearGradient(
-                                            colors: TColor.secondaryG,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            17.5,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          "${_eventName(sObj["name"].toString())}, ${getStringDateToOtherFormate(sObj["start_time"].toString(), outFormatStr: "h:mm aa")}",
-                                          maxLines: 1,
-                                          style: TextStyle(
-                                            color: TColor.white,
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                }).toList(),
-                              ),
-                            ),
-                        ],
-                      ),
-                    );
-                  },
-                  separatorBuilder: (context, index) {
-                    return Divider(
-                      color: TColor.gray.withValues(alpha: 0.2),
-                      height: 1,
-                    );
-                  },
-                  itemCount: 24,
-                ),
-              ),
-            ),
+            child: _dayItems.isEmpty
+                ? Center(child: Text(context.l10n.schedEmptyDay, style: TextStyle(color: TColor.gray)))
+                : ListView(children: [for (final it in _dayItems) _item(it)]),
           ),
         ],
       ),
       floatingActionButton: InkWell(
-        onTap: () {
-          Navigator.push(
+        onTap: () async {
+          await Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => AddScheduleView(date: _selectedDateAppBBar),
             ),
           );
+          _reload();
         },
         child: Container(
           width: 55,

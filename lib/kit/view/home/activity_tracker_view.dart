@@ -2,12 +2,16 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/locale_mode.dart';
+import '../../../data/api_service.dart';
+import '../../../data/workout_log.dart';
 import '../../common/colo_extension.dart';
 import '../../common_widget/latest_activity_row.dart';
 import '../../common_widget/today_target_cell.dart';
 
 class ActivityTrackerView extends StatefulWidget {
-  const ActivityTrackerView({super.key});
+  final Future<List<WorkoutLog>> Function()? loadLogs;
+  final Future<Map<String, String>> Function()? loadNames;
+  const ActivityTrackerView({super.key, this.loadLogs, this.loadNames});
 
   @override
   State<ActivityTrackerView> createState() => _ActivityTrackerViewState();
@@ -16,21 +20,40 @@ class ActivityTrackerView extends StatefulWidget {
 class _ActivityTrackerViewState extends State<ActivityTrackerView> {
     int touchedIndex = -1;
 
-  List get latestArr {
-    final l = context.l10n;
-    return [
-    {
-      "image": "assets/kit/img/pic_4.png",
-      "title": l.kitActDrinkWater,
-      "time": l.kitActMinAgo
-    },
-    {
-      "image": "assets/kit/img/pic_5.png",
-      "title": l.kitActSnack,
-      "time": l.kitActHoursAgo
-    },
-  ];
+  List<WorkoutLog> _logs = [];
+  Map<String, String> _names = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
   }
+
+  Future<void> _load() async {
+    try {
+      _names = await (widget.loadNames ?? loadExerciseNames)();
+    } catch (_) {}
+    try {
+      _logs = newestFirst(await (widget.loadLogs ?? ApiService.getWorkouts)());
+    } catch (_) {}
+    if (mounted) setState(() {});
+  }
+
+  List get latestArr {
+    final now = DateTime.now();
+    return [
+      for (final g in _logs.take(5))
+        {
+          "image": "assets/kit/img/Workout1.png",
+          "title": '${_names[g.exerciseId] ?? g.exerciseId} - ${context.l10n.actSetsReps(g.sets, g.reps)}',
+          "time": agoText(context.l10n, g.completedAt!, now),
+        }
+    ];
+  }
+
+  // Cột i = ngày (hôm nay - 6 + i); giá trị = tổng rep.
+  List<int> get _daily => dailyReps(_logs, DateTime.now());
+  double get _maxY => _daily.fold<int>(1, (m, v) => v > m ? v : m).toDouble();
 
   @override
   Widget build(BuildContext context) {
@@ -236,32 +259,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                       tooltipHorizontalAlignment: FLHorizontalAlignment.right,
                       tooltipMargin: 10,
                       getTooltipItem: (group, groupIndex, rod, rodIndex) {
-                        String weekDay;
-                        switch (group.x) {
-                          case 0:
-                            weekDay = context.l10n.kitActLongMon;
-                            break;
-                          case 1:
-                            weekDay = context.l10n.kitActLongTue;
-                            break;
-                          case 2:
-                            weekDay = context.l10n.kitActLongWed;
-                            break;
-                          case 3:
-                            weekDay = context.l10n.kitActLongThu;
-                            break;
-                          case 4:
-                            weekDay = context.l10n.kitActLongFri;
-                            break;
-                          case 5:
-                            weekDay = context.l10n.kitActLongSat;
-                            break;
-                          case 6:
-                            weekDay = context.l10n.kitActLongSun;
-                            break;
-                          default:
-                            throw Error();
-                        }
+                        final weekDay = _longDay(_dayOf(group.x));
                         return BarTooltipItem(
                           '$weekDay\n',
                           const TextStyle(
@@ -271,7 +269,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                           ),
                           children: <TextSpan>[
                             TextSpan(
-                              text: (rod.toY - 1).toString(),
+                              text: '${_daily[group.x]}',
                               style: TextStyle(
                                 color: TColor.white,
                                 fontSize: 16,
@@ -319,6 +317,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                   borderData: FlBorderData(
                     show: false,
                   ),
+                  maxY: _maxY,
                   barGroups: showingGroups(),
                   gridData:  FlGridData(show: false),
                 )
@@ -351,6 +350,11 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                   )
                 ],
               ),
+              if (_logs.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 20),
+                  child: Center(child: Text(context.l10n.actNoWorkout, style: TextStyle(color: TColor.gray))),
+                ),
               ListView.builder(
                   padding: EdgeInsets.zero,
                   physics: const NeverScrollableScrollPhysics(),
@@ -376,59 +380,29 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
       fontWeight: FontWeight.w500,
       fontSize: 12,
     );
-    Widget text;
-    switch (value.toInt()) {
-      case 0:
-        text =  Text(context.l10n.kitActDaySun, style: style);
-        break;
-      case 1:
-        text =  Text(context.l10n.kitActDayMon, style: style);
-        break;
-      case 2:
-        text =  Text(context.l10n.kitActDayTue, style: style);
-        break;
-      case 3:
-        text =  Text(context.l10n.kitActDayWed, style: style);
-        break;
-      case 4:
-        text =  Text(context.l10n.kitActDayThu, style: style);
-        break;
-      case 5:
-        text =  Text(context.l10n.kitActDayFri, style: style);
-        break;
-      case 6:
-        text =  Text(context.l10n.kitActDaySat, style: style);
-        break;
-      default:
-        text =  Text('', style: style);
-        break;
-    }
+    final text = Text(_shortDay(_dayOf(value.toInt())), style: style);
     return SideTitleWidget(
       meta: meta,
       space: 16,
       child: text,
     );
   }
-   List<BarChartGroupData> showingGroups() => List.generate(7, (i) {
-        switch (i) {
-          case 0:
-            return makeGroupData(0, 5, TColor.primaryG , isTouched: i == touchedIndex);
-          case 1:
-            return makeGroupData(1, 10.5, TColor.secondaryG, isTouched: i == touchedIndex);
-          case 2:
-            return makeGroupData(2, 5, TColor.primaryG , isTouched: i == touchedIndex);
-          case 3:
-            return makeGroupData(3, 7.5, TColor.secondaryG, isTouched: i == touchedIndex);
-          case 4:
-            return makeGroupData(4, 15, TColor.primaryG , isTouched: i == touchedIndex);
-          case 5:
-            return makeGroupData(5, 5.5, TColor.secondaryG, isTouched: i == touchedIndex);
-          case 6:
-            return makeGroupData(6, 8.5, TColor.primaryG , isTouched: i == touchedIndex);
-          default:
-            return throw Error();
-        }
-      });
+  int _dayOf(int i) => DateTime.now().subtract(Duration(days: 6 - i)).weekday; // 1=T2..7=CN
+
+  String _shortDay(int w) {
+    final l = context.l10n;
+    return [l.kitActDayMon, l.kitActDayTue, l.kitActDayWed, l.kitActDayThu, l.kitActDayFri, l.kitActDaySat, l.kitActDaySun][w - 1];
+  }
+
+  String _longDay(int w) {
+    final l = context.l10n;
+    return [l.kitActLongMon, l.kitActLongTue, l.kitActLongWed, l.kitActLongThu, l.kitActLongFri, l.kitActLongSat, l.kitActLongSun][w - 1];
+  }
+
+  List<BarChartGroupData> showingGroups() => [
+        for (var i = 0; i < 7; i++)
+          makeGroupData(i, _daily[i].toDouble(), i.isEven ? TColor.primaryG : TColor.secondaryG, isTouched: i == touchedIndex),
+      ];
 
     BarChartGroupData makeGroupData(
     int x,
@@ -445,7 +419,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
       x: x,
       barRods: [
         BarChartRodData(
-          toY: isTouched ? y + 1 : y,
+          toY: y,
           gradient: LinearGradient(colors: barColor, begin: Alignment.topCenter, end: Alignment.bottomCenter ),
           width: width,
           borderSide: isTouched
@@ -453,7 +427,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
               : const BorderSide(color: Colors.white, width: 0),
           backDrawRodData: BackgroundBarChartRodData(
             show: true,
-            toY: 20,
+            toY: _maxY,
             color: TColor.lightGray,
           ),
         ),

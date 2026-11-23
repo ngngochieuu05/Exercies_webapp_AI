@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ScheduleItem {
   final String id, exerciseId, exerciseName;
+  final String difficulty; // 'easy' | 'medium' | 'hard'
   final DateTime at;
   final int sets, reps;
   final bool done;
@@ -15,6 +16,7 @@ class ScheduleItem {
     required this.at,
     this.sets = 3,
     this.reps = 12,
+    this.difficulty = 'easy',
     this.done = false,
   });
 
@@ -25,6 +27,7 @@ class ScheduleItem {
         at: at,
         sets: sets,
         reps: reps,
+        difficulty: difficulty,
         done: done ?? this.done,
       );
 
@@ -35,6 +38,7 @@ class ScheduleItem {
         at: DateTime.parse('${j['at']}'),
         sets: (j['sets'] as num?)?.toInt() ?? 3,
         reps: (j['reps'] as num?)?.toInt() ?? 12,
+        difficulty: '${j['difficulty'] ?? 'easy'}',
         done: j['done'] == true,
       );
 
@@ -45,6 +49,7 @@ class ScheduleItem {
         'at': at.toIso8601String(),
         'sets': sets,
         'reps': reps,
+        'difficulty': difficulty,
         'done': done,
       };
 }
