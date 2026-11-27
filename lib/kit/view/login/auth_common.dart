@@ -41,6 +41,51 @@ class GuestButton extends StatelessWidget {
       );
 }
 
+/// Thanh trên của màn đăng ký/đăng nhập: nút quay lại + chọn ngôn ngữ.
+/// Màn gốc không có gì để pop thì quay lại phần giới thiệu.
+class AuthTopBar extends StatelessWidget {
+  const AuthTopBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Row(
+      children: [
+        IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: Icon(Icons.arrow_back_ios_new, size: 20, color: TColor.black),
+          onPressed: () => Navigator.of(context).canPop() ? Navigator.pop(context) : Session.backToIntro(),
+        ),
+        const Spacer(),
+        ValueListenableBuilder<Locale?>(
+          valueListenable: localeMode,
+          builder: (context, loc, _) => PopupMenuButton<String>(
+            tooltip: l.kitProfileLanguage,
+            initialValue: loc?.languageCode ?? 'system',
+            onSelected: (v) => setLocaleMode(v == 'system' ? null : Locale(v)),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'system', child: Text(l.kitProfileLangSystem)),
+              PopupMenuItem(value: 'vi', child: Text(l.kitProfileLangVi)),
+              PopupMenuItem(value: 'en', child: Text(l.kitProfileLangEn)),
+            ],
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.language, size: 20, color: TColor.gray),
+                const SizedBox(width: 4),
+                Text(
+                  Localizations.localeOf(context).languageCode.toUpperCase(),
+                  style: TextStyle(color: TColor.gray, fontSize: 13, fontWeight: FontWeight.w600),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Ô mật khẩu có nút hiện/ẩn (icon của kit).
 class PasswordEye extends StatelessWidget {
   final VoidCallback onTap;

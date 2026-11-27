@@ -1,0 +1,7 @@
+{
+ "profAvatarGallery": {"en": "Choose from gallery", "vi": "Chọn từ thư viện"},
+ "profAvatarCamera": {"en": "Take a photo", "vi": "Chụp ảnh"},
+ "profAvatarRemove": {"en": "Remove photo", "vi": "Xóa ảnh"},
+ "profAvatarFailed": {"en": "Could not get the photo", "vi": "Không lấy được ảnh"},
+ "profAvatarChange": {"en": "Change profile photo", "vi": "Đổi ảnh đại diện"}
+}

@@ -6,8 +6,11 @@ import 'package:exercies_app_vlm/kit/view/workout_tracker/workout_schedule_view.
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/data/exercise.dart';
 import 'package:exercies_app_vlm/data/workout_program.dart';
+import 'package:exercies_app_vlm/features/schedule/schedule_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../common/common.dart';
+import '../../common_widget/countdown_sheet.dart';
 import '../../common_widget/exercises_set_section.dart';
 
 class WorkoutDetailView extends StatefulWidget {
@@ -20,6 +23,21 @@ class WorkoutDetailView extends StatefulWidget {
 
 class _WorkoutDetailViewState extends State<WorkoutDetailView> {
   WorkoutProgram get program => widget.program;
+  DateTime? _next; // lịch tập sắp tới gần nhất có bài thuộc chương trình
+
+  @override
+  void initState() {
+    super.initState();
+    _loadNext();
+  }
+
+  Future<void> _loadNext() async {
+    final ids = {for (final e in program.exercises) e.id};
+    final now = DateTime.now();
+    final l = [for (final i in await ScheduleRepository().all()) if (!i.done && i.at.isAfter(now) && ids.contains(i.exerciseId)) i.at]
+      ..sort();
+    if (mounted) setState(() => _next = l.isEmpty ? null : l.first);
+  }
 
   String get _title {
     final l = context.l10n;
@@ -93,26 +111,6 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                   ),
                 ),
               ),
-              actions: [
-                InkWell(
-                  onTap: () {},
-                  child: Container(
-                    margin: const EdgeInsets.all(8),
-                    height: 40,
-                    width: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: TColor.lightGray,
-                        borderRadius: BorderRadius.circular(10)),
-                    child: Image.asset(
-                      "assets/kit/img/more_btn.png",
-                      width: 15,
-                      height: 15,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                )
-              ],
             ),
             SliverAppBar(
               backgroundColor: Colors.transparent,
@@ -181,15 +179,6 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                               ],
                             ),
                           ),
-                          TextButton(
-                            onPressed: () {},
-                            child: Image.asset(
-                              "assets/kit/img/fav.png",
-                              width: 15,
-                              height: 15,
-                              fit: BoxFit.contain,
-                            ),
-                          )
                         ],
                       ),
                       SizedBox(
@@ -198,22 +187,21 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                       IconTitleNextRow(
                           icon: "assets/kit/img/time.png",
                           title: context.l10n.kitWorkScheduleWorkout,
-                          time: "5/27, 09:00 AM",
+                          time: _next == null ? context.l10n.kitActNotScheduled : dateToString(_next!, formatStr: "dd/MM, HH:mm"),
                           color: TColor.primaryColor2.withOpacity(0.3),
-                          onPressed: () {
-
-                              Navigator.push(context, MaterialPageRoute(builder: (context) => const WorkoutScheduleView() )  );
+                          onPressed: () async {
+                            await Navigator.push(context, MaterialPageRoute(builder: (context) => const WorkoutScheduleView()));
+                            _loadNext();
                           }),
                       SizedBox(
                         height: media.width * 0.02,
                       ),
                       IconTitleNextRow(
-                          icon: "assets/kit/img/difficulity.png",
-                          title: context.l10n.kitWorkDifficulty,
-                          // Độ khó: nhãn cố định, dữ liệu không có thông tin này.
-                          time: context.l10n.kitWorkBeginner,
+                          icon: "assets/kit/img/time.png",
+                          title: context.l10n.kitActTimerTitle,
+                          time: context.l10n.kitActTimerHint,
                           color: TColor.secondaryColor2.withOpacity(0.3),
-                          onPressed: () {}),
+                          onPressed: () => showCountdownSheet(context)),
                       SizedBox(
                         height: media.width * 0.05,
                       ),
@@ -227,13 +215,9 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700),
                           ),
-                          TextButton(
-                            onPressed: () {},
-                            child: Text(
-                              context.l10n.kitWorkItemsCount(youArr.length),
-                              style:
-                                  TextStyle(color: TColor.gray, fontSize: 12),
-                            ),
+                          Text(
+                            context.l10n.kitWorkItemsCount(youArr.length),
+                            style: TextStyle(color: TColor.gray, fontSize: 12),
                           )
                         ],
                       ),
@@ -293,13 +277,9 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700),
                           ),
-                          TextButton(
-                            onPressed: () {},
-                            child: Text(
-                              context.l10n.kitWorkSetsCount(program.sets),
-                              style:
-                                  TextStyle(color: TColor.gray, fontSize: 12),
-                            ),
+                          Text(
+                            context.l10n.kitWorkSetsCount(program.sets),
+                            style: TextStyle(color: TColor.gray, fontSize: 12),
                           )
                         ],
                       ),

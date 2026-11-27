@@ -15,7 +15,7 @@ class WhatTrainRow extends StatelessWidget {
     return Container(
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: TColor.card,
           borderRadius: BorderRadius.circular(15),
         ),
         child: Container(

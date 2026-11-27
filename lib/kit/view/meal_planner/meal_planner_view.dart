@@ -1,8 +1,10 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
+import 'package:exercies_app_vlm/data/activity_store.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
+import '../../common/common.dart';
 import '../../common_widget/find_eat_cell.dart';
 import '../../common_widget/round_button.dart';
 import '../../common_widget/today_meal_row.dart';
@@ -17,31 +19,33 @@ class MealPlannerView extends StatefulWidget {
 }
 
 class _MealPlannerViewState extends State<MealPlannerView> {
-  List get todayMealArr => [
-    {
-      "name": context.l10n.kitFoodSalmonNigiri,
-      "image": "assets/kit/img/m_1.png",
-      "time": "28/05/2023 07:00 AM"
-    },
-    {
-      "name": context.l10n.kitFoodLowfatMilk,
-      "image": "assets/kit/img/m_2.png",
-      "time": "28/05/2023 08:00 AM"
-    },
-  ];
-
-  List get findEatArr => [
-    {
-      "name": context.l10n.kitMealBreakfast,
-      "image": "assets/kit/img/m_3.png",
-      "number": context.l10n.kitMealFoodsCount(120)
-    },
-    {"name": context.l10n.kitMealLunch, "image": "assets/kit/img/m_4.png", "number": context.l10n.kitMealFoodsCount(130)},
-  ];
+  int _days = 7; // biểu đồ: 7 (tuần) hoặc 30 (tháng) ngày gần nhất
+  String? _slot; // lọc bữa hôm nay; null = tất cả
+  final _today = dayOf(DateTime.now());
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
+    MealStore.load();
+  }
+
+  List get findEatArr => [
+        for (final (i, s) in mealSlots.indexed)
+          {
+            "name": slotLabel(context.l10n, s),
+            "slot": s,
+            "image": "assets/kit/img/m_${i % 2 + 3}.png",
+            "number": context.l10n.kitMealFoodsCount(foodCatalog(context).length),
+          },
+      ];
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<List<MealEntry>>(
+      valueListenable: MealStore.meals, builder: (context, _, _) => _build(context));
+
+  Widget _build(BuildContext context) {
     var media = MediaQuery.of(context).size;
+    final todayMeals = MealStore.forDay(MealStore.meals.value, _today, slot: _slot);
 
     return Scaffold(
       appBar: AppBar(
@@ -73,26 +77,6 @@ class _MealPlannerViewState extends State<MealPlannerView> {
           style: TextStyle(
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
-        actions: [
-          InkWell(
-            onTap: () {},
-            child: Container(
-              margin: const EdgeInsets.all(8),
-              height: 40,
-              width: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                  color: TColor.lightGray,
-                  borderRadius: BorderRadius.circular(10)),
-              child: Image.asset(
-                "assets/kit/img/more_btn.png",
-                width: 15,
-                height: 15,
-                fit: BoxFit.contain,
-              ),
-            ),
-          )
-        ],
       ),
       backgroundColor: TColor.white,
       body: SingleChildScrollView(
@@ -122,25 +106,25 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                             borderRadius: BorderRadius.circular(15),
                           ),
                           child: DropdownButtonHideUnderline(
-                            child: DropdownButton(
-                              items: [context.l10n.kitMealWeekly, context.l10n.kitMealMonthly]
-                                  .map((name) => DropdownMenuItem(
-                                        value: name,
+                            child: DropdownButton<int>(
+                              items: [(7, context.l10n.kitMealWeekly), (30, context.l10n.kitMealMonthly)]
+                                  .map((p) => DropdownMenuItem(
+                                        value: p.$1,
                                         child: Text(
-                                          name,
+                                          p.$2,
                                           style: TextStyle(
                                               color: TColor.gray, fontSize: 14),
                                         ),
                                       ))
                                   .toList(),
-                              onChanged: (value) {},
+                              onChanged: (v) => setState(() => _days = v ?? 7),
                               icon:
-                                  Icon(Icons.expand_more, color: TColor.white),
+                                  Icon(Icons.expand_more, color: Colors.white),
                               hint: Text(
-                                context.l10n.kitMealWeekly,
+                                _days == 7 ? context.l10n.kitMealWeekly : context.l10n.kitMealMonthly,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                    color: TColor.white, fontSize: 12),
+                                    color: Colors.white, fontSize: 12),
                               ),
                             ),
                           )),
@@ -218,7 +202,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                                   (List<LineBarSpot> lineBarsSpot) {
                                 return lineBarsSpot.map((lineBarSpot) {
                                   return LineTooltipItem(
-                                    context.l10n.kitMealMinsAgo(lineBarSpot.x.toInt()),
+                                    '${lineBarSpot.y.round()}%',
                                     const TextStyle(
                                       color: Colors.white,
                                       fontSize: 10,
@@ -230,6 +214,8 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                             ),
                           ),
                           lineBarsData: lineBarsData1,
+                          minX: 1,
+                          maxX: _days.toDouble(),
                           minY: -0.5,
                           maxY: 110,
                           titlesData: FlTitlesData(
@@ -325,31 +311,25 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                             borderRadius: BorderRadius.circular(15),
                           ),
                           child: DropdownButtonHideUnderline(
-                            child: DropdownButton(
-                              items: [
-                                context.l10n.kitMealBreakfast,
-                                context.l10n.kitMealLunch,
-                                context.l10n.kitMealDinner,
-                                context.l10n.kitMealSnack,
-                                context.l10n.kitMealDessert
-                              ]
-                                  .map((name) => DropdownMenuItem(
-                                        value: name,
+                            child: DropdownButton<String>(
+                              items: [null, ...mealSlots]
+                                  .map((s) => DropdownMenuItem(
+                                        value: s ?? '',
                                         child: Text(
-                                          name,
+                                          s == null ? context.l10n.kitActAll : slotLabel(context.l10n, s),
                                           style: TextStyle(
                                               color: TColor.gray, fontSize: 14),
                                         ),
                                       ))
                                   .toList(),
-                              onChanged: (value) {},
+                              onChanged: (v) => setState(() => _slot = (v == null || v.isEmpty) ? null : v),
                               icon:
-                                  Icon(Icons.expand_more, color: TColor.white),
+                                  Icon(Icons.expand_more, color: Colors.white),
                               hint: Text(
-                                context.l10n.kitMealBreakfast,
+                                _slot == null ? context.l10n.kitActAll : slotLabel(context.l10n, _slot!),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                    color: TColor.white, fontSize: 12),
+                                    color: Colors.white, fontSize: 12),
                               ),
                             ),
                           )),
@@ -358,17 +338,24 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                   SizedBox(
                     height: media.width * 0.05,
                   ),
-                  ListView.builder(
-                      padding: EdgeInsets.zero,
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: todayMealArr.length,
-                      itemBuilder: (context, index) {
-                        var mObj = todayMealArr[index] as Map? ?? {};
-                        return TodayMealRow(
-                          mObj: mObj,
-                        );
-                      }),
+                  if (todayMeals.isEmpty)
+                    Text(context.l10n.kitActNoMeals, style: TextStyle(color: TColor.gray, fontSize: 12)),
+                  for (final e in todayMeals)
+                    Dismissible(
+                      key: ValueKey(e.id),
+                      direction: DismissDirection.endToStart,
+                      onDismissed: (_) => deleteMeal(e),
+                      background: Container(
+                        alignment: Alignment.centerRight,
+                        padding: const EdgeInsets.only(right: 20),
+                        child: Icon(Icons.delete_outline, color: TColor.gray),
+                      ),
+                      child: TodayMealRow(
+                        mObj: {"name": "${e.name} | ${e.kcal} kCal", "image": e.image, "time": dateToString(e.at)},
+                        remind: e.remind,
+                        onBell: () => toggleMealReminder(context, e),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -390,13 +377,13 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                   itemCount: findEatArr.length,
                   itemBuilder: (context, index) {
                     var fObj = findEatArr[index] as Map? ?? {};
+                    void open() => openAddFood(context, '${fObj["slot"]}', _today);
                     return InkWell(
-                      onTap: (){
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => MealFoodDetailsView(eObj: fObj) ) );
-                      },
+                      onTap: open,
                       child: FindEatCell(
                         fObj: fObj,
                         index: index,
+                        onPressed: open,
                       ),
                     );
                   }),
@@ -432,14 +419,10 @@ class _MealPlannerViewState extends State<MealPlannerView> {
           ),
         ),
         belowBarData: BarAreaData(show: false),
-        spots: const [
-          FlSpot(1, 35),
-          FlSpot(2, 70),
-          FlSpot(3, 40),
-          FlSpot(4, 80),
-          FlSpot(5, 25),
-          FlSpot(6, 70),
-          FlSpot(7, 35),
+        // % mục tiêu kcal/ngày, chặn ở 110 cho vừa trục.
+        spots: [
+          for (final (i, k) in MealStore.kcalLastDays(MealStore.meals.value, _today, _days).indexed)
+            FlSpot(i + 1.0, (k * 100 / MealStore.target.kcal).clamp(0, 110).toDouble()),
         ],
       );
 
@@ -495,33 +478,17 @@ class _MealPlannerViewState extends State<MealPlannerView> {
       color: TColor.gray,
       fontSize: 12,
     );
-    Widget text;
-    switch (value.toInt()) {
-      case 1:
-        text = Text(context.l10n.kitMealSun, style: style);
-        break;
-      case 2:
-        text = Text(context.l10n.kitMealMon, style: style);
-        break;
-      case 3:
-        text = Text(context.l10n.kitMealTue, style: style);
-        break;
-      case 4:
-        text = Text(context.l10n.kitMealWed, style: style);
-        break;
-      case 5:
-        text = Text(context.l10n.kitMealThu, style: style);
-        break;
-      case 6:
-        text = Text(context.l10n.kitMealFri, style: style);
-        break;
-      case 7:
-        text = Text(context.l10n.kitMealSat, style: style);
-        break;
-      default:
-        text = const Text('');
-        break;
-    }
+    // x = 1.._days, x cuối là hôm nay. Tuần: tên thứ; tháng: ngày trong tháng, cách 5 điểm.
+    final i = value.toInt();
+    final d = _today.subtract(Duration(days: _days - i));
+    final l = context.l10n;
+    final Widget text = i < 1 || i > _days || (_days > 7 && (_days - i) % 5 != 0)
+        ? const Text('')
+        : Text(
+            _days == 7
+                ? [l.kitMealMon, l.kitMealTue, l.kitMealWed, l.kitMealThu, l.kitMealFri, l.kitMealSat, l.kitMealSun][d.weekday - 1]
+                : '${d.day}',
+            style: style);
 
     return SideTitleWidget(
       meta: meta,

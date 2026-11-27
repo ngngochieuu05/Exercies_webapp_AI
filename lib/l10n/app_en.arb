@@ -870,5 +870,59 @@
   "setSignOutDesc": "You will need to sign in again to see your data.",
   "setLeaveGuest": "Leave guest mode",
   "setLeaveGuestDesc": "Go back to sign up or sign in. Guest data stays on this device for next time; it is not moved to an account.",
-  "authWelcome": "Welcome!"
+  "authWelcome": "Welcome!",
+  "profAvatarGallery": "Choose from gallery",
+  "profAvatarCamera": "Take a photo",
+  "profAvatarRemove": "Remove photo",
+  "profAvatarFailed": "Could not get the photo",
+  "profAvatarChange": "Change profile photo",
+  "kitAuthConfirmPassword": "Confirm password",
+  "authPasswordMismatch": "Passwords do not match",
+  "kitActTimerTitle": "Rest timer",
+  "kitActTimerHint": "Countdown",
+  "kitActTimerStart": "Start",
+  "kitActTimerPause": "Pause",
+  "kitActTimerReset": "Reset",
+  "kitActTimerDone": "Time is up",
+  "kitActWorkoutReminder": "Time to work out",
+  "kitActRemind": "Reminder",
+  "kitActOn": "On",
+  "kitActOff": "Off",
+  "kitActOk": "OK",
+  "kitActClose": "Close",
+  "kitActAll": "All",
+  "kitActEdit": "Edit",
+  "kitActEditSchedule": "Edit Schedule",
+  "kitActNotScheduled": "Not scheduled",
+  "kitActNoUpcoming": "No upcoming workouts. Add one in the schedule.",
+  "kitActNoData": "No data",
+  "kitActEditAlarm": "Edit Alarm",
+  "kitActDeleteAlarm": "Delete this sleep schedule?",
+  "kitActNoAlarm": "No sleep schedule yet. Tap + to add one.",
+  "kitActOnce": "Once",
+  "kitActEveryDay": "Every day",
+  "kitActWakeUp": "Wake-up time",
+  "kitActLogSleep": "Log last night",
+  "kitActNoSleepData": "No sleep logged in the last 7 days",
+  "kitActBedtimeBody": "Time to sleep. Alarm at {time}",
+  "@kitActBedtimeBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kitActWakeBody": "Good morning, time to wake up",
+  "kitActSleepTips": "Adults need 7-9 hours of sleep. Go to bed at the same time every day, avoid screens and caffeine before bed, and keep your room dark and cool.",
+  "kitActNoMeals": "No meals today. Pick a meal below to add food.",
+  "kitActMealReminder": "Meal time",
+  "kitActReminderSet": "Reminder set for {time}",
+  "@kitActReminderSet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kitActReminderOff": "Reminder turned off"
 }

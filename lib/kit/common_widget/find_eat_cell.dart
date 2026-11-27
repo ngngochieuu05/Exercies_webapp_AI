@@ -7,7 +7,8 @@ import '../common/colo_extension.dart';
 class FindEatCell extends StatelessWidget {
   final Map fObj;
   final int index;
-  const FindEatCell({super.key, required this.index, required this.fObj});
+  final VoidCallback onPressed;
+  const FindEatCell({super.key, required this.index, required this.fObj, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +79,7 @@ class FindEatCell extends StatelessWidget {
                       ? RoundButtonType.bgGradient
                       : RoundButtonType.bgSGradient,
                   title: context.l10n.kitCommonSelect,
-                  onPressed: () {}),
+                  onPressed: onPressed),
             ),
           ),
         ],

@@ -2,26 +2,35 @@ import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../common/common.dart';
+import '../../core/locale_mode.dart';
 
+/// Một dòng lịch ngủ: [sObj] gồm name, image, time (đã định dạng), duration. Công tắc = bật/tắt lịch.
 class TodaySleepScheduleRow extends StatefulWidget {
   final Map sObj;
-  const TodaySleepScheduleRow({super.key, required this.sObj});
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final VoidCallback onEdit, onDelete;
+  const TodaySleepScheduleRow({
+    super.key,
+    required this.sObj,
+    required this.value,
+    required this.onChanged,
+    required this.onEdit,
+    required this.onDelete,
+  });
 
   @override
   State<TodaySleepScheduleRow> createState() => _TodaySleepScheduleRowState();
 }
 
 class _TodaySleepScheduleRowState extends State<TodaySleepScheduleRow> {
-  bool positive = false;
-
   @override
   Widget build(BuildContext context) {
     return Container(
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-            color: TColor.white,
+            color: TColor.card,
             borderRadius: BorderRadius.circular(15),
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
         child: Row(
@@ -55,7 +64,7 @@ class _TodaySleepScheduleRowState extends State<TodaySleepScheduleRow> {
                             fontWeight: FontWeight.w700),
                       ),
                       Text(
-                        ", ${getStringDateToOtherFormate(widget.sObj["time"].toString())}",
+                        ", ${widget.sObj["time"]}",
                         style: TextStyle(
                           color: TColor.black,
                           fontSize: 12,
@@ -81,8 +90,13 @@ class _TodaySleepScheduleRowState extends State<TodaySleepScheduleRow> {
               children: [
                 SizedBox(
                   height: 30,
-                  child: IconButton(
-                    onPressed: () {},
+                  child: PopupMenuButton<int>(
+                    padding: EdgeInsets.zero,
+                    onSelected: (v) => v == 0 ? widget.onEdit() : widget.onDelete(),
+                    itemBuilder: (_) => [
+                      PopupMenuItem(value: 0, child: Text(context.l10n.kitActEdit)),
+                      PopupMenuItem(value: 1, child: Text(context.l10n.schedDelete)),
+                    ],
                     icon: Image.asset(
                       "assets/kit/img/More_V.png",
                       width: 20,
@@ -95,18 +109,18 @@ class _TodaySleepScheduleRowState extends State<TodaySleepScheduleRow> {
                   child: Transform.scale(
                     scale: 0.7,
                     child: CustomAnimatedToggleSwitch<bool>(
-                      current: positive,
+                      current: widget.value,
                       values: [false, true],
                       dif: 0.0,
                       indicatorSize: const Size.square(30.0),
                       animationDuration: const Duration(milliseconds: 200),
                       animationCurve: Curves.linear,
-                      onChanged: (b) => setState(() => positive = b),
+                      onChanged: widget.onChanged,
                       iconBuilder: (context, local, global) {
                         return const SizedBox();
                       },
                       defaultCursor: SystemMouseCursors.click,
-                      onTap: () => setState(() => positive = !positive),
+                      onTap: () => widget.onChanged(!widget.value),
                       iconsTappable: false,
                       wrapperBuilder: (context, global, child) {
                         return Stack(

@@ -1,14 +1,21 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/locale_mode.dart';
+import '../../../core/theme_mode.dart';
 import '../../../data/api_service.dart';
 import '../../../data/session.dart';
 import '../../../data/user_profile.dart';
 import '../../../data/workout_log.dart';
 import '../../common/colo_extension.dart';
+import '../../common_widget/profile_avatar.dart';
 import '../../common_widget/round_button.dart';
+import '../../common_widget/round_textfield.dart';
 
 /// Khung trang con của Profile: nút quay lại kiểu kit + tiêu đề.
 class ProfileSubPage extends StatelessWidget {
@@ -50,9 +57,10 @@ class _EditProfileViewState extends State<EditProfileView> {
   late final _height = TextEditingController(text: _fmt(ProfileStore.profile.value.heightCm));
   late final _weight = TextEditingController(text: _fmt(ProfileStore.profile.value.weightKg));
   late final _year = TextEditingController(text: '${ProfileStore.profile.value.birthYear ?? ''}');
-  late String _gender = ProfileStore.profile.value.gender;
+  late String? _gender = ProfileStore.profile.value.gender.isEmpty ? null : ProfileStore.profile.value.gender;
   late String _goal = ProfileStore.profile.value.goal;
-  String? _error;
+  late String? _avatar = ProfileStore.profile.value.avatarPath;
+  final _picked = <String>[]; // ảnh đã chép trong lần sửa này; ảnh không được lưu sẽ bị xóa khi đóng
 
   static String _fmt(double? v) => v == null ? '' : (v == v.roundToDouble() ? '${v.round()}' : '$v');
 
@@ -61,75 +69,233 @@ class _EditProfileViewState extends State<EditProfileView> {
     for (final c in [_name, _height, _weight, _year]) {
       c.dispose();
     }
+    for (final f in _picked) {
+      if (f != ProfileStore.profile.value.avatarPath) File(f).delete().ignore();
+    }
     super.dispose();
   }
 
+  Future<void> _pickDob() async {
+    final now = DateTime.now();
+    final y = int.tryParse(_year.text);
+    final d = await showDatePicker(
+      context: context,
+      initialDate: DateTime(y ?? now.year - 20),
+      firstDate: DateTime(1900),
+      lastDate: now,
+    );
+    if (d == null) return;
+    String two(int n) => n.toString().padLeft(2, '0');
+    setState(() => _year.text = '${two(d.day)}/${two(d.month)}/${d.year}');
+  }
+
+  Future<void> _changeAvatar() async {
+    final l = context.l10n;
+    Widget item(IconData icon, String text, Object value) => ListTile(
+          leading: Icon(icon, color: TColor.gray),
+          title: Text(text, style: TextStyle(color: TColor.black, fontSize: 14)),
+          onTap: () => Navigator.pop(context, value),
+        );
+    final choice = await showModalBottomSheet<Object>(
+      context: context,
+      backgroundColor: TColor.white,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (_) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          item(Icons.photo_library_outlined, l.profAvatarGallery, ImageSource.gallery),
+          item(Icons.photo_camera_outlined, l.profAvatarCamera, ImageSource.camera),
+          if (_avatar != null) item(Icons.delete_outline, l.profAvatarRemove, false),
+        ]),
+      ),
+    );
+    if (choice == false) return setState(() => _avatar = null);
+    if (choice is! ImageSource) return;
+    try {
+      final x = await ImagePicker().pickImage(source: choice, maxWidth: 512, maxHeight: 512, imageQuality: 85);
+      if (x == null) return;
+      final dir = await getApplicationDocumentsDirectory();
+      final ext = x.path.contains('.') ? x.path.substring(x.path.lastIndexOf('.')) : '.jpg';
+      // Tên theo user id + thời điểm: tên mới mỗi lần để Image.file không dùng ảnh cũ trong cache.
+      final dest = '${dir.path}/avatar_${Session.userId ?? 'local'}_${DateTime.now().millisecondsSinceEpoch}$ext';
+      await File(x.path).copy(dest);
+      _picked.add(dest);
+      if (mounted) setState(() => _avatar = dest);
+    } catch (e) {
+      debugPrint('Chọn ảnh đại diện thất bại: $e');
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.profAvatarFailed)));
+    }
+  }
+
+  void _snack(String msg) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+
   Future<void> _save() async {
     final l = context.l10n;
-    final h = double.tryParse(_height.text.replaceAll(',', '.'));
-    final w = double.tryParse(_weight.text.replaceAll(',', '.'));
-    final y = int.tryParse(_year.text);
-    if (_height.text.isNotEmpty && (h == null || h < 50 || h > 250)) return setState(() => _error = l.profErrHeight);
-    if (_weight.text.isNotEmpty && (w == null || w < 20 || w > 400)) return setState(() => _error = l.profErrWeight);
-    if (_year.text.isNotEmpty && (y == null || y < 1900 || y > DateTime.now().year)) {
-      return setState(() => _error = l.profErrYear);
-    }
+    final h = double.tryParse(_height.text.trim().replaceAll(',', '.'));
+    final w = double.tryParse(_weight.text.trim().replaceAll(',', '.'));
+    final y = int.tryParse(_year.text.split('/').last); // "dd/mm/yyyy" hoặc chỉ năm
+    if (_height.text.isNotEmpty && (h == null || h < 50 || h > 250)) return _snack(l.profErrHeight);
+    if (_weight.text.isNotEmpty && (w == null || w < 20 || w > 400)) return _snack(l.profErrWeight);
+    if (_year.text.isNotEmpty && (y == null || y < 1900 || y > DateTime.now().year)) return _snack(l.profErrYear);
+    final old = ProfileStore.profile.value.avatarPath;
     await ProfileStore.save(UserProfile(
       name: _name.text.trim(),
-      gender: _gender,
+      gender: _gender ?? '',
       goal: _goal,
       birthYear: y,
       heightCm: h,
       weightKg: w,
       notifications: ProfileStore.profile.value.notifications,
+      avatarPath: _avatar,
     ));
+    if (old != null && old != _avatar) File(old).delete().ignore();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.profSaved)));
+    _snack(l.profSaved);
     Navigator.pop(context);
   }
 
-  Widget _field(String label, TextEditingController c, {TextInputType? type, List<TextInputFormatter>? fmt}) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: TextField(
-          controller: c,
-          keyboardType: type,
-          inputFormatters: fmt,
-          decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
-        ),
+  Widget _label(String text) => Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 8, top: 15),
+        child: Text(text, style: TextStyle(color: TColor.black, fontSize: 12, fontWeight: FontWeight.w600)),
       );
 
-  Widget _choice(String label, String value, Map<String, String> opts, ValueChanged<String> on) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: InputDecorator(
-          decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
-          child: Wrap(spacing: 8, children: [
-            for (final e in opts.entries)
-              ChoiceChip(label: Text(e.value), selected: value == e.key, onSelected: (_) => setState(() => on(e.key))),
-          ]),
+  /// Ô nhập số kèm ô đơn vị gradient, giống màn hoàn thiện hồ sơ.
+  Widget _numField(TextEditingController c, String hint, String icon, String unit) => Row(children: [
+        Expanded(
+          child: RoundTextField(
+            controller: c,
+            hitText: hint,
+            icon: icon,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          ),
         ),
-      );
+        const SizedBox(width: 8),
+        Container(
+          width: 50,
+          height: 50,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(gradient: LinearGradient(colors: TColor.secondaryG), borderRadius: BorderRadius.circular(15)),
+          child: Text(unit, style: TextStyle(color: Colors.white, fontSize: 12)),
+        ),
+      ]);
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final num = [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))];
+    final goals = {'build_muscle': l.profGoalMuscle, 'stay_fit': l.profGoalFit, 'lose_fat': l.profGoalLose};
     return ProfileSubPage(
       title: l.kitProfilePersonal,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(25),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          _field(l.profName, _name),
-          _choice(l.profGender, _gender, {'male': l.profMale, 'female': l.profFemale, 'other': l.profOther},
-              (v) => _gender = v),
-          _field(l.profBirthYear, _year, type: TextInputType.number, fmt: [FilteringTextInputFormatter.digitsOnly]),
-          _field('${l.kitProfileHeight} (cm)', _height, type: TextInputType.number, fmt: num),
-          _field('${l.kitProfileWeight} (kg)', _weight, type: TextInputType.number, fmt: num),
-          _choice(l.profGoal, _goal, {'lose_fat': l.profGoalLose, 'build_muscle': l.profGoalMuscle, 'stay_fit': l.profGoalFit},
-              (v) => _goal = v),
-          if (_error != null)
-            Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(_error!, style: const TextStyle(color: Colors.red))),
-          RoundButton(title: l.kitWorkSave, onPressed: _save),
-        ]),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 25),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Center(
+              child: Semantics(
+                button: true,
+                label: l.profAvatarChange,
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: _changeAvatar,
+                  child: Stack(children: [
+                    ProfileAvatar(path: _avatar, size: 90),
+                    Positioned(
+                      right: 0,
+                      bottom: 0,
+                      child: Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(colors: TColor.primaryG),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: TColor.white, width: 2),
+                        ),
+                        child: Icon(Icons.photo_camera, size: 14, color: Colors.white),
+                      ),
+                    ),
+                  ]),
+                ),
+              ),
+            ),
+            _label(l.profName),
+            RoundTextField(controller: _name, hitText: l.profNoName, icon: "assets/kit/img/user_text.png"),
+            _label(l.profGender),
+            Container(
+              decoration: BoxDecoration(color: TColor.lightGray, borderRadius: BorderRadius.circular(15)),
+              child: Row(children: [
+                Container(
+                  alignment: Alignment.center,
+                  width: 50,
+                  height: 50,
+                  child: Image.asset("assets/kit/img/gender.png", width: 20, height: 20, fit: BoxFit.contain, color: TColor.gray),
+                ),
+                Expanded(
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<String>(
+                      value: _gender,
+                      isExpanded: true,
+                      hint: Text(l.kitAuthChooseGender, style: TextStyle(color: TColor.gray, fontSize: 12)),
+                      items: {'male': l.profMale, 'female': l.profFemale, 'other': l.profOther}
+                          .entries
+                          .map((e) => DropdownMenuItem(
+                                value: e.key,
+                                child: Text(e.value, style: TextStyle(color: TColor.black, fontSize: 14)),
+                              ))
+                          .toList(),
+                      onChanged: (v) => setState(() => _gender = v),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+              ]),
+            ),
+            _label(l.kitAuthDob),
+            RoundTextField(
+              controller: _year,
+              hitText: l.kitAuthDob,
+              icon: "assets/kit/img/date.png",
+              readOnly: true,
+              onTap: _pickDob,
+            ),
+            _label(l.kitProfileHeight),
+            _numField(_height, l.kitAuthHeight, "assets/kit/img/hight.png", l.kitAuthCm),
+            _label(l.kitProfileWeight),
+            _numField(_weight, l.kitAuthWeight, "assets/kit/img/weight.png", l.kitAuthKg),
+            _label(l.profGoal),
+            Row(children: [
+              for (final e in goals.entries) ...[
+                if (e.key != goals.keys.first) const SizedBox(width: 8),
+                Expanded(
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(15),
+                    onTap: () => setState(() => _goal = e.key),
+                    child: Container(
+                      height: 50,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      decoration: BoxDecoration(
+                        color: _goal == e.key ? null : TColor.lightGray,
+                        gradient: _goal == e.key ? LinearGradient(colors: TColor.primaryG) : null,
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Text(
+                        e.value,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: _goal == e.key ? Colors.white : TColor.gray,
+                          fontSize: 12,
+                          fontWeight: _goal == e.key ? FontWeight.w600 : FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ]),
+            const SizedBox(height: 30),
+            RoundButton(title: l.kitWorkSave, onPressed: _save),
+          ]),
+        ),
       ),
     );
   }
@@ -258,7 +424,7 @@ class AchievementsView extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: TColor.white,
+                  color: TColor.card,
                   borderRadius: BorderRadius.circular(15),
                   boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)],
                 ),
@@ -268,10 +434,16 @@ class AchievementsView extends StatelessWidget {
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(title, style: TextStyle(color: TColor.black, fontWeight: FontWeight.w600)),
+                      Text(title, style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w600)),
                       Text(desc, style: TextStyle(color: TColor.gray, fontSize: 12)),
                       const SizedBox(height: 6),
-                      LinearProgressIndicator(value: (cur / goal).clamp(0, 1).toDouble(), minHeight: 4),
+                      LinearProgressIndicator(
+                        value: (cur / goal).clamp(0, 1).toDouble(),
+                        minHeight: 4,
+                        color: TColor.primaryColor1,
+                        backgroundColor: TColor.lightGray,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
                     ]),
                   ),
                   const SizedBox(width: 10),
@@ -353,6 +525,9 @@ class PrivacyView extends StatelessWidget {
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
 
+  static TextStyle get _title => TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500);
+  static TextStyle get _sub => TextStyle(color: TColor.gray, fontSize: 12);
+
   Future<void> _confirm(BuildContext context, String title, String body, Future<void> Function() action, String done) async {
     final l = context.l10n;
     final ok = await showDialog<bool>(
@@ -386,12 +561,12 @@ class SettingsView extends StatelessWidget {
       body: ListView(padding: const EdgeInsets.all(25), children: [
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(l.setAccount),
-          subtitle: Text(Session.isGuest ? l.setGuestAccount : (Session.email ?? '-')),
+          title: Text(l.setAccount, style: _title),
+          subtitle: Text(Session.isGuest ? l.setGuestAccount : (Session.email ?? '-'), style: _sub),
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(Session.isGuest ? l.setLeaveGuest : l.setSignOut, style: const TextStyle(color: Colors.red)),
+          title: Text(Session.isGuest ? l.setLeaveGuest : l.setSignOut, style: const TextStyle(color: Colors.red, fontSize: 14)),
           onTap: () async {
             final ok = await showDialog<bool>(
               context: context,
@@ -414,7 +589,7 @@ class SettingsView extends StatelessWidget {
           valueListenable: localeMode,
           builder: (context, loc, _) => ListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(l.kitProfileLanguage),
+            title: Text(l.kitProfileLanguage, style: _title),
             trailing: DropdownButton<String>(
               value: loc?.languageCode ?? 'system',
               onChanged: (v) => setLocaleMode(v == null || v == 'system' ? null : Locale(v)),
@@ -426,22 +601,38 @@ class SettingsView extends StatelessWidget {
             ),
           ),
         ),
+        ValueListenableBuilder<ThemeMode>(
+          valueListenable: themeMode,
+          builder: (context, mode, _) => ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.themeTooltip, style: _title),
+            trailing: DropdownButton<ThemeMode>(
+              value: mode,
+              onChanged: (v) => setThemeMode(v ?? ThemeMode.system),
+              items: [
+                DropdownMenuItem(value: ThemeMode.system, child: Text(l.themeSystem)),
+                DropdownMenuItem(value: ThemeMode.light, child: Text(l.themeLight)),
+                DropdownMenuItem(value: ThemeMode.dark, child: Text(l.themeDark)),
+              ],
+            ),
+          ),
+        ),
         const Divider(),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(l.setClearSchedule),
-          subtitle: Text(l.setClearScheduleDesc, style: const TextStyle(fontSize: 12)),
+          title: Text(l.setClearSchedule, style: _title),
+          subtitle: Text(l.setClearScheduleDesc, style: _sub),
           onTap: () => _confirm(context, l.setClearSchedule, l.setClearScheduleDesc,
               () => clearKeys(['schedule_items']), l.setDone),
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(l.setClearProfile),
-          subtitle: Text(l.setClearProfileDesc, style: const TextStyle(fontSize: 12)),
+          title: Text(l.setClearProfile, style: _title),
+          subtitle: Text(l.setClearProfileDesc, style: _sub),
           onTap: () => _confirm(context, l.setClearProfile, l.setClearProfileDesc, ProfileStore.clear, l.setDone),
         ),
         const Divider(),
-        ListTile(contentPadding: EdgeInsets.zero, title: Text(l.setAbout), subtitle: Text(l.appTitle)),
+        ListTile(contentPadding: EdgeInsets.zero, title: Text(l.setAbout, style: _title), subtitle: Text(l.appTitle, style: _sub)),
       ]),
     );
   }

@@ -13,7 +13,7 @@ class TitleSubtitleCell extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
       decoration: BoxDecoration(
-          color: TColor.white,
+          color: TColor.card,
           borderRadius: BorderRadius.circular(15),
           boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
       child: Column(
@@ -31,7 +31,7 @@ class TitleSubtitleCell extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                  color: TColor.white.withOpacity(0.7),
+                  color: Colors.white.withOpacity(0.7),
                   fontWeight: FontWeight.w500,
                   fontSize: 14),
             ),

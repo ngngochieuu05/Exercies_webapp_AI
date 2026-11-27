@@ -4,24 +4,22 @@ import 'package:material_ui/material_ui.dart';
 
 class UpcomingWorkoutRow extends StatefulWidget {
   final Map wObj;
-  const UpcomingWorkoutRow({super.key, required this.wObj});
+  final bool value; // bật nhắc
+  final ValueChanged<bool> onChanged;
+  const UpcomingWorkoutRow({super.key, required this.wObj, required this.value, required this.onChanged});
 
   @override
   State<UpcomingWorkoutRow> createState() => _UpcomingWorkoutRowState();
 }
 
 class _UpcomingWorkoutRowState extends State<UpcomingWorkoutRow> {
-  bool positive = false;
-
-
-
   @override
   Widget build(BuildContext context) {
     return Container(
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         padding: const EdgeInsets.all( 10),
         decoration: BoxDecoration(
-            color: TColor.white,
+            color: TColor.card,
             borderRadius: BorderRadius.circular(15),
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
         child: Row(
@@ -60,18 +58,18 @@ class _UpcomingWorkoutRowState extends State<UpcomingWorkoutRow> {
             )),
 
              CustomAnimatedToggleSwitch<bool>(
-              current: positive,
+              current: widget.value,
               values: [false, true],
               dif: 0.0,
               indicatorSize: const Size.square(30.0),
               animationDuration: const Duration(milliseconds: 200),
               animationCurve: Curves.linear,
-              onChanged: (b) => setState(() => positive = b),
+              onChanged: widget.onChanged,
               iconBuilder: (context, local, global) {
                 return const SizedBox();
               },
               defaultCursor: SystemMouseCursors.click,
-              onTap: () => setState(() => positive = !positive),
+              onTap: () => widget.onChanged(!widget.value),
               iconsTappable: false,
               wrapperBuilder: (context, global, child) {
                 return Stack(

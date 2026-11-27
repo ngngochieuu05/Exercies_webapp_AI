@@ -5,7 +5,9 @@ import '../common/common.dart';
 
 class TodayMealRow extends StatelessWidget {
   final Map mObj;
-  const TodayMealRow({super.key, required this.mObj});
+  final bool remind; // đang bật nhắc
+  final VoidCallback onBell;
+  const TodayMealRow({super.key, required this.mObj, required this.remind, required this.onBell});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,7 @@ class TodayMealRow extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-            color: TColor.white,
+            color: TColor.card,
             borderRadius: BorderRadius.circular(15),
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
         child: Row(
@@ -52,11 +54,14 @@ class TodayMealRow extends StatelessWidget {
               ),
             ),
             IconButton(
-              onPressed: () {},
-              icon: Image.asset(
-                "assets/kit/img/bell.png",
-                width: 25,
-                height: 25,
+              onPressed: onBell,
+              icon: Opacity(
+                opacity: remind ? 1 : 0.35,
+                child: Image.asset(
+                  "assets/kit/img/bell.png",
+                  width: 25,
+                  height: 25,
+                ),
               ),
             )
           ],

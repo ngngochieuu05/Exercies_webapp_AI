@@ -10,13 +10,17 @@ import '../../common/colo_extension.dart';
 import '../../common/common.dart';
 import '../../common_widget/icon_title_next_row.dart';
 import '../../common_widget/round_button.dart';
+import 'workout_schedule_view.dart' show syncWorkoutReminder;
 
 class AddScheduleView extends StatefulWidget {
   final DateTime date;
 
   /// Tải danh sách bài tập; mặc định ApiService.getExercises (test có thể thay).
   final Future<List<Exercise>> Function()? exercisesLoader;
-  const AddScheduleView({super.key, required this.date, this.exercisesLoader});
+
+  /// Có giá trị: sửa lịch này thay vì thêm mới.
+  final ScheduleItem? item;
+  const AddScheduleView({super.key, required this.date, this.exercisesLoader, this.item});
 
   @override
   State<AddScheduleView> createState() => _AddScheduleViewState();
@@ -24,9 +28,10 @@ class AddScheduleView extends StatefulWidget {
 
 class _AddScheduleViewState extends State<AddScheduleView> {
   Exercise? _exercise;
-  String _difficulty = 'easy';
-  int _sets = 3, _reps = 12;
-  DateTime _time = DateTime.now();
+  late String _difficulty = widget.item?.difficulty ?? 'easy';
+  late int _sets = widget.item?.sets ?? 3, _reps = widget.item?.reps ?? 12;
+  late DateTime _time = widget.item?.at ?? DateTime.now();
+  late bool _remind = widget.item?.remind ?? true;
   List<Exercise>? _all;
 
   String _diffLabel(String d) {
@@ -134,24 +139,27 @@ class _AddScheduleViewState extends State<AddScheduleView> {
       );
 
   Future<void> _save() async {
-    final e = _exercise;
-    if (e == null) {
+    final e = _exercise, old = widget.item;
+    if (e == null && old == null) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.l10n.schedPickFirst)));
       return;
     }
     final d = widget.date;
-    await ScheduleRepository().add(
-      ScheduleItem(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
-        exerciseId: e.id,
-        exerciseName: e.displayName,
-        at: DateTime(d.year, d.month, d.day, _time.hour, _time.minute),
-        sets: _sets,
-        reps: _reps,
-        difficulty: _difficulty,
-      ),
+    final item = ScheduleItem(
+      id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
+      exerciseId: e?.id ?? old!.exerciseId,
+      exerciseName: e?.displayName ?? old!.exerciseName,
+      at: DateTime(d.year, d.month, d.day, _time.hour, _time.minute),
+      sets: _sets,
+      reps: _reps,
+      difficulty: _difficulty,
+      done: old?.done ?? false,
+      remind: _remind,
     );
+    old == null ? await ScheduleRepository().add(item) : await ScheduleRepository().update(item);
+    if (!mounted) return;
+    await syncWorkoutReminder(context, item);
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(context.l10n.schedSaved)));
@@ -189,34 +197,13 @@ class _AddScheduleViewState extends State<AddScheduleView> {
           ),
         ),
         title: Text(
-          context.l10n.kitWorkAddSchedule,
+          widget.item == null ? context.l10n.kitWorkAddSchedule : context.l10n.kitActEditSchedule,
           style: TextStyle(
             color: TColor.black,
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
         ),
-        actions: [
-          InkWell(
-            onTap: () {},
-            child: Container(
-              margin: const EdgeInsets.all(8),
-              height: 40,
-              width: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: TColor.lightGray,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Image.asset(
-                "assets/kit/img/more_btn.png",
-                width: 15,
-                height: 15,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-        ],
       ),
       backgroundColor: TColor.white,
       body: Container(
@@ -283,7 +270,7 @@ class _AddScheduleViewState extends State<AddScheduleView> {
             IconTitleNextRow(
               icon: "assets/kit/img/choose_workout.png",
               title: context.l10n.kitWorkChooseWorkout,
-              time: _exercise?.displayName ?? context.l10n.schedNotChosen,
+              time: _exercise?.displayName ?? widget.item?.exerciseName ?? context.l10n.schedNotChosen,
               color: TColor.lightGray,
               onPressed: _chooseExercise,
             ),
@@ -327,6 +314,14 @@ class _AddScheduleViewState extends State<AddScheduleView> {
                 ], (i) => '$i');
                 if (v != null) setState(() => _sets = v);
               },
+            ),
+            const SizedBox(height: 10),
+            IconTitleNextRow(
+              icon: "assets/kit/img/bell.png",
+              title: context.l10n.kitActRemind,
+              time: _remind ? context.l10n.kitActOn : context.l10n.kitActOff,
+              color: TColor.lightGray,
+              onPressed: () => setState(() => _remind = !_remind),
             ),
             Spacer(),
             RoundButton(title: context.l10n.kitWorkSave, onPressed: _save),

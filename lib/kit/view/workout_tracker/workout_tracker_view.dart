@@ -3,12 +3,16 @@ import 'package:exercies_app_vlm/kit/view/workout_tracker/workour_detail_view.da
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/data/exercise_repository.dart';
 import 'package:exercies_app_vlm/data/workout_program.dart';
+import 'package:exercies_app_vlm/features/schedule/schedule_repository.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../common/common.dart';
+import '../../common_widget/countdown_sheet.dart';
 import '../../common_widget/round_button.dart';
 import '../../common_widget/upcoming_workout_row.dart';
 import '../../common_widget/what_train_row.dart';
+import 'workout_schedule_view.dart';
 
 class WorkoutTrackerView extends StatefulWidget {
   const WorkoutTrackerView({super.key});
@@ -18,20 +22,52 @@ class WorkoutTrackerView extends StatefulWidget {
 }
 
 class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
-  List get latestArr {
-    final l = context.l10n;
+  final _repo = ScheduleRepository();
+  List<ScheduleItem> _sched = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSched();
+  }
+
+  Future<void> _loadSched() async {
+    final l = await _repo.all();
+    if (mounted) setState(() => _sched = l);
+  }
+
+  Future<void> _openSchedule() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => const WorkoutScheduleView()));
+    _loadSched();
+  }
+
+  /// 3 lịch chưa xong gần nhất từ giờ trở đi.
+  List<ScheduleItem> get _upcoming {
+    final now = DateTime.now();
+    return ([for (final i in _sched) if (!i.done && i.at.isAfter(now)) i]..sort((a, b) => a.at.compareTo(b.at)))
+        .take(3)
+        .toList();
+  }
+
+  /// % lịch đã xong theo từng ngày tuần này (CN..T7 -> x = 1..7); ngày không có lịch = 0.
+  List<FlSpot> get _weekSpots {
+    final now = DateTime.now();
+    final sun = DateTime(now.year, now.month, now.day - now.weekday % 7);
     return [
-    {
-      "image": "assets/kit/img/Workout1.png",
-      "title": l.kitWorkFullbody,
-      "time": l.kitWorkTodayTime
-    },
-    {
-      "image": "assets/kit/img/Workout2.png",
-      "title": l.kitWorkUpperbodyWorkout,
-      "time": l.kitWorkJuneTime
-    },
-  ];
+      for (var i = 0; i < 7; i++)
+        () {
+          final day = [for (final s in _sched) if (sameDay(s.at, sun.add(Duration(days: i)))) s];
+          final done = day.where((s) => s.done).length;
+          return FlSpot(i + 1.0, day.isEmpty ? 0 : done * 100 / day.length);
+        }(),
+    ];
+  }
+
+  Future<void> _toggleRemind(ScheduleItem it, bool on) async {
+    final n = it.copyWith(remind: on);
+    await _repo.update(n);
+    if (mounted) await syncWorkoutReminder(context, n);
+    _loadSched();
   }
 
   late Future<List<WorkoutProgram>> _programs = ExerciseRepository.instance.programs();
@@ -129,8 +165,12 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                     fontWeight: FontWeight.w700),
               ),
               actions: [
-                InkWell(
-                  onTap: () {},
+                PopupMenuButton<int>(
+                  onSelected: (v) => v == 0 ? _openSchedule() : showCountdownSheet(context),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(value: 0, child: Text(context.l10n.kitWorkScheduleTitle)),
+                    PopupMenuItem(value: 1, child: Text(context.l10n.kitActTimerTitle)),
+                  ],
                   child: Container(
                     margin: const EdgeInsets.all(8),
                     height: 40,
@@ -212,7 +252,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                         getTooltipItems: (List<LineBarSpot> lineBarsSpot) {
                           return lineBarsSpot.map((lineBarSpot) {
                             return LineTooltipItem(
-                              context.l10n.kitWorkMinsAgo(lineBarSpot.x.toInt()),
+                              '${lineBarSpot.y.round()}%',
                               const TextStyle(
                                 color: Colors.white,
                                 fontSize: 10,
@@ -243,7 +283,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                       drawVerticalLine: false,
                       getDrawingHorizontalLine: (value) {
                         return FlLine(
-                          color: TColor.white.withOpacity(0.15),
+                          color: Colors.white.withOpacity(0.15),
                           strokeWidth: 2,
                         );
                       },
@@ -309,15 +349,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                             type: RoundButtonType.bgGradient,
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
-                            onPressed: () {
-                              // Navigator.push(
-                              //   context,
-                              //   MaterialPageRoute(
-                              //     builder: (context) =>
-                              //         const ActivityTrackerView(),
-                              //   ),
-                              // );
-                            },
+                            onPressed: _openSchedule,
                           ),
                         )
                       ],
@@ -337,7 +369,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                             fontWeight: FontWeight.w700),
                       ),
                       TextButton(
-                        onPressed: () {},
+                        onPressed: _openSchedule,
                         child: Text(
                           context.l10n.kitWorkSeeMore,
                           style: TextStyle(
@@ -348,15 +380,24 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                       )
                     ],
                   ),
-                  ListView.builder(
-                      padding: EdgeInsets.zero,
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: latestArr.length,
-                      itemBuilder: (context, index) {
-                        var wObj = latestArr[index] as Map? ?? {};
-                        return UpcomingWorkoutRow(wObj: wObj);
-                      }),
+                  if (_upcoming.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Text(context.l10n.kitActNoUpcoming, style: TextStyle(color: TColor.gray, fontSize: 12)),
+                    ),
+                  for (final (i, it) in _upcoming.indexed)
+                    InkWell(
+                      onTap: _openSchedule,
+                      child: UpcomingWorkoutRow(
+                        wObj: {
+                          "image": "assets/kit/img/Workout${i % 3 + 1}.png",
+                          "title": it.exerciseName,
+                          "time": "${getDayTitle(dateToString(it.at))}, ${dateToString(it.at, formatStr: "HH:mm")}",
+                        },
+                        value: it.remind,
+                        onChanged: (on) => _toggleRemind(it, on),
+                      ),
+                    ),
                   SizedBox(
                     height: media.width * 0.05,
                   ),
@@ -394,7 +435,6 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
 
   List<LineChartBarData> get lineBarsData1 => [
         lineChartBarData1_1,
-        lineChartBarData1_2,
       ];
 
   LineChartBarData get lineChartBarData1_1 => LineChartBarData(
@@ -404,35 +444,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
         isStrokeCapRound: true,
         dotData: FlDotData(show: false),
         belowBarData: BarAreaData(show: false),
-        spots: const [
-          FlSpot(1, 35),
-          FlSpot(2, 70),
-          FlSpot(3, 40),
-          FlSpot(4, 80),
-          FlSpot(5, 25),
-          FlSpot(6, 70),
-          FlSpot(7, 35),
-        ],
-      );
-
-  LineChartBarData get lineChartBarData1_2 => LineChartBarData(
-        isCurved: true,
-        color: TColor.white.withOpacity(0.5),
-        barWidth: 2,
-        isStrokeCapRound: true,
-        dotData: FlDotData(show: false),
-        belowBarData: BarAreaData(
-          show: false,
-        ),
-        spots: const [
-          FlSpot(1, 80),
-          FlSpot(2, 50),
-          FlSpot(3, 90),
-          FlSpot(4, 40),
-          FlSpot(5, 80),
-          FlSpot(6, 35),
-          FlSpot(7, 60),
-        ],
+        spots: _weekSpots,
       );
 
   SideTitles get rightTitles => SideTitles(

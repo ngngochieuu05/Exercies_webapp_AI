@@ -1,0 +1,10 @@
+{
+ "kitAuthConfirmPassword": {
+  "en": "Confirm password",
+  "vi": "Xác nhận mật khẩu"
+ },
+ "authPasswordMismatch": {
+  "en": "Passwords do not match",
+  "vi": "Mật khẩu xác nhận không khớp"
+ }
+}

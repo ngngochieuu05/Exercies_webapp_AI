@@ -7,7 +7,45 @@ import '../../common_widget/meal_category_cell.dart';
 import '../../common_widget/popular_meal_row.dart';
 import 'food_info_details_view.dart';
 
+/// Danh sách món của kit kèm dinh dưỡng ước tính cho 1 phần (kcal, g đạm/béo/tinh bột).
+/// "recipe": món có công thức mẫu (bánh pancake) trong màn chi tiết.
+List<Map<String, dynamic>> foodCatalog(BuildContext context) {
+  final l = context.l10n;
+  Map<String, dynamic> f(String name, String image, String size, int mins, int kcal, int p, int fat, int c,
+          {String? big, bool popular = true, bool recipe = false}) =>
+      {
+        "name": name,
+        "image": image,
+        "b_image": big ?? image,
+        "size": size,
+        "time": l.kitFoodMins(mins),
+        "kcal": "${kcal}kCal",
+        "kcal_n": kcal,
+        "protein": p,
+        "fat": fat,
+        "carbs": c,
+        "popular": popular,
+        "recipe": recipe,
+      };
+  return [
+    f(l.kitFoodBlueberryPancake, "assets/kit/img/f_1.png", l.kitFoodMedium, 30, 230, 6, 9, 32,
+        big: "assets/kit/img/pancake_1.png", recipe: true),
+    f(l.kitFoodSalmonNigiri, "assets/kit/img/f_2.png", l.kitFoodMedium, 20, 120, 8, 3, 15, big: "assets/kit/img/nigiri.png"),
+    f(l.kitFoodHoneyPancake, "assets/kit/img/rd_1.png", l.kitFoodEasy, 30, 180, 5, 6, 27, popular: false, recipe: true),
+    f(l.kitFoodCanaiBread, "assets/kit/img/m_4.png", l.kitFoodEasy, 20, 230, 5, 10, 30, popular: false),
+    f(l.kitFoodChickenSteak, "assets/kit/img/chicken.png", l.kitFoodMedium, 25, 280, 30, 14, 2),
+    f(l.kitFoodSalad, "assets/kit/img/salad.png", l.kitFoodEasy, 10, 150, 3, 10, 12),
+    f(l.kitFoodOatmeal, "assets/kit/img/oatmeal.png", l.kitFoodEasy, 10, 150, 5, 3, 27),
+    f(l.kitFoodApplePie, "assets/kit/img/apple_pie.png", l.kitFoodMedium, 45, 300, 3, 14, 43),
+    f(l.kitFoodMilk, "assets/kit/img/glass-of-milk 1.png", l.kitFoodEasy, 1, 100, 8, 2, 12),
+    f(l.kitFoodLowfatMilk, "assets/kit/img/m_2.png", l.kitFoodEasy, 1, 80, 8, 1, 12),
+    f(l.kitFoodCoffee, "assets/kit/img/coffee.png", l.kitFoodEasy, 5, 5, 0, 0, 1),
+    f(l.kitFoodOrange, "assets/kit/img/orange.png", l.kitFoodEasy, 1, 60, 1, 0, 15),
+  ];
+}
+
 class MealFoodDetailsView extends StatefulWidget {
+  /// name: nhãn bữa, slot: breakfast|lunch|snack|dinner, date: ngày thêm món.
   final Map eObj;
   const MealFoodDetailsView({super.key, required this.eObj});
 
@@ -29,41 +67,26 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
     {"name": context.l10n.kitFoodSmoothies, "image": "assets/kit/img/c_4.png"},
   ];
 
-  List get popularArr => [
-    {
-      "name": context.l10n.kitFoodBlueberryPancake,
-      "image": "assets/kit/img/f_1.png",
-      "b_image": "assets/kit/img/pancake_1.png",
-      "size": context.l10n.kitFoodMedium,
-      "time": context.l10n.kitFoodMins(30),
-      "kcal": "230kCal",
-    },
-    {
-      "name": context.l10n.kitFoodSalmonNigiri,
-      "image": "assets/kit/img/f_2.png",
-      "b_image": "assets/kit/img/nigiri.png",
-      "size": context.l10n.kitFoodMedium,
-      "time": context.l10n.kitFoodMins(20),
-      "kcal": "120kCal",
-    },
-  ];
+  /// Lọc theo ô tìm kiếm (không phân biệt hoa thường).
+  List<Map<String, dynamic>> get _matches {
+    final q = txtSearch.text.trim().toLowerCase();
+    return [for (final f in foodCatalog(context)) if (q.isEmpty || '${f["name"]}'.toLowerCase().contains(q)) f];
+  }
 
-  List get recommendArr => [
-    {
-      "name": context.l10n.kitFoodHoneyPancake,
-      "image": "assets/kit/img/rd_1.png",
-      "size": context.l10n.kitFoodEasy,
-      "time": context.l10n.kitFoodMins(30),
-      "kcal": "180kCal",
-    },
-    {
-      "name": context.l10n.kitFoodCanaiBread,
-      "image": "assets/kit/img/m_4.png",
-      "size": context.l10n.kitFoodEasy,
-      "time": context.l10n.kitFoodMins(20),
-      "kcal": "230kCal",
-    },
-  ];
+  List get popularArr => [for (final f in _matches) if (f["popular"] == true) f];
+
+  List get recommendArr => [for (final f in _matches) if (f["popular"] != true) f];
+
+  void _open(Map fObj) => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => FoodInfoDetailsView(dObj: fObj, mObj: widget.eObj)),
+      );
+
+  @override
+  void dispose() {
+    txtSearch.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,27 +126,6 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        actions: [
-          InkWell(
-            onTap: () {},
-            child: Container(
-              margin: const EdgeInsets.all(8),
-              height: 40,
-              width: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: TColor.lightGray,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Image.asset(
-                "assets/kit/img/more_btn.png",
-                width: 15,
-                height: 15,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-        ],
       ),
       backgroundColor: TColor.white,
       body: SingleChildScrollView(
@@ -134,7 +136,7 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
               margin: const EdgeInsets.symmetric(horizontal: 20),
               padding: const EdgeInsets.symmetric(horizontal: 8),
               decoration: BoxDecoration(
-                color: TColor.white,
+                color: TColor.card,
                 borderRadius: BorderRadius.circular(15),
                 boxShadow: const [
                   BoxShadow(
@@ -149,6 +151,7 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
                   Expanded(
                     child: TextField(
                       controller: txtSearch,
+                      onChanged: (_) => setState(() {}),
                       decoration: InputDecoration(
                         focusedBorder: InputBorder.none,
                         enabledBorder: InputBorder.none,
@@ -159,20 +162,6 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
                         ),
                         hintText: context.l10n.kitMealSearchPancake,
                       ),
-                    ),
-                  ),
-                  Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 8),
-                    width: 1,
-                    height: 25,
-                    color: TColor.gray.withOpacity(0.3),
-                  ),
-                  InkWell(
-                    onTap: () {},
-                    child: Image.asset(
-                      "assets/kit/img/Filter.png",
-                      width: 25,
-                      height: 25,
                     ),
                   ),
                 ],
@@ -227,7 +216,7 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
                 itemCount: recommendArr.length,
                 itemBuilder: (context, index) {
                   var fObj = recommendArr[index] as Map? ?? {};
-                  return MealRecommendCell(fObj: fObj, index: index);
+                  return MealRecommendCell(fObj: fObj, index: index, onPressed: () => _open(fObj));
                 },
               ),
             ),
@@ -251,16 +240,8 @@ class _MealFoodDetailsViewState extends State<MealFoodDetailsView> {
               itemBuilder: (context, index) {
                 var fObj = popularArr[index] as Map? ?? {};
                 return InkWell(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            FoodInfoDetailsView(dObj: fObj, mObj: widget.eObj),
-                      ),
-                    );
-                  },
-                  child: PopularMealRow(mObj: fObj),
+                  onTap: () => _open(fObj),
+                  child: PopularMealRow(mObj: fObj, onPressed: () => _open(fObj)),
                 );
               },
             ),

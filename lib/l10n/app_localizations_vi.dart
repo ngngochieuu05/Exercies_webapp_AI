@@ -1677,4 +1677,131 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authWelcome => 'Chào mừng bạn!';
+
+  @override
+  String get profAvatarGallery => 'Chọn từ thư viện';
+
+  @override
+  String get profAvatarCamera => 'Chụp ảnh';
+
+  @override
+  String get profAvatarRemove => 'Xóa ảnh';
+
+  @override
+  String get profAvatarFailed => 'Không lấy được ảnh';
+
+  @override
+  String get profAvatarChange => 'Đổi ảnh đại diện';
+
+  @override
+  String get kitAuthConfirmPassword => 'Xác nhận mật khẩu';
+
+  @override
+  String get authPasswordMismatch => 'Mật khẩu xác nhận không khớp';
+
+  @override
+  String get kitActTimerTitle => 'Hẹn giờ nghỉ';
+
+  @override
+  String get kitActTimerHint => 'Đếm ngược';
+
+  @override
+  String get kitActTimerStart => 'Bắt đầu';
+
+  @override
+  String get kitActTimerPause => 'Tạm dừng';
+
+  @override
+  String get kitActTimerReset => 'Đặt lại';
+
+  @override
+  String get kitActTimerDone => 'Hết giờ';
+
+  @override
+  String get kitActWorkoutReminder => 'Đến giờ tập';
+
+  @override
+  String get kitActRemind => 'Nhắc nhở';
+
+  @override
+  String get kitActOn => 'Bật';
+
+  @override
+  String get kitActOff => 'Tắt';
+
+  @override
+  String get kitActOk => 'OK';
+
+  @override
+  String get kitActClose => 'Đóng';
+
+  @override
+  String get kitActAll => 'Tất cả';
+
+  @override
+  String get kitActEdit => 'Sửa';
+
+  @override
+  String get kitActEditSchedule => 'Sửa lịch';
+
+  @override
+  String get kitActNotScheduled => 'Chưa có lịch';
+
+  @override
+  String get kitActNoUpcoming =>
+      'Chưa có buổi tập sắp tới. Hãy thêm trong lịch tập.';
+
+  @override
+  String get kitActNoData => 'Chưa có dữ liệu';
+
+  @override
+  String get kitActEditAlarm => 'Sửa báo thức';
+
+  @override
+  String get kitActDeleteAlarm => 'Xóa lịch ngủ này?';
+
+  @override
+  String get kitActNoAlarm => 'Chưa có lịch ngủ. Bấm + để thêm.';
+
+  @override
+  String get kitActOnce => 'Một lần';
+
+  @override
+  String get kitActEveryDay => 'Hằng ngày';
+
+  @override
+  String get kitActWakeUp => 'Giờ thức dậy';
+
+  @override
+  String get kitActLogSleep => 'Ghi giấc ngủ đêm qua';
+
+  @override
+  String get kitActNoSleepData => 'Chưa ghi giấc ngủ nào trong 7 ngày qua';
+
+  @override
+  String kitActBedtimeBody(String time) {
+    return 'Đến giờ đi ngủ. Báo thức lúc $time';
+  }
+
+  @override
+  String get kitActWakeBody => 'Chào buổi sáng, đến giờ dậy rồi';
+
+  @override
+  String get kitActSleepTips =>
+      'Người trưởng thành cần ngủ 7-9 giờ. Đi ngủ cùng một giờ mỗi ngày, tránh màn hình và cà phê trước khi ngủ, giữ phòng tối và mát.';
+
+  @override
+  String get kitActNoMeals =>
+      'Hôm nay chưa có món nào. Chọn một bữa bên dưới để thêm món.';
+
+  @override
+  String get kitActMealReminder => 'Đến giờ ăn';
+
+  @override
+  String kitActReminderSet(String time) {
+    return 'Đã đặt nhắc lúc $time';
+  }
+
+  @override
+  String get kitActReminderOff => 'Đã tắt nhắc';
 }

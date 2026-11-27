@@ -96,7 +96,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                   width: 60,
                   height: 60,
                   decoration: BoxDecoration(color: TColor.primaryColor1, borderRadius: BorderRadius.circular(35)),
-                  child: IconButton(icon: Icon( Icons.navigate_next, color: TColor.white, ), onPressed: (){
+                  child: IconButton(icon: Icon( Icons.navigate_next, color: Colors.white, ), onPressed: (){
           
                       if(selectPage < 3) {
           

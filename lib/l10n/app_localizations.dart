@@ -3199,6 +3199,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome!'**
   String get authWelcome;
+
+  /// No description provided for @profAvatarGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get profAvatarGallery;
+
+  /// No description provided for @profAvatarCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get profAvatarCamera;
+
+  /// No description provided for @profAvatarRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profAvatarRemove;
+
+  /// No description provided for @profAvatarFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not get the photo'**
+  String get profAvatarFailed;
+
+  /// No description provided for @profAvatarChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change profile photo'**
+  String get profAvatarChange;
+
+  /// No description provided for @kitAuthConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get kitAuthConfirmPassword;
+
+  /// No description provided for @authPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get authPasswordMismatch;
+
+  /// No description provided for @kitActTimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest timer'**
+  String get kitActTimerTitle;
+
+  /// No description provided for @kitActTimerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get kitActTimerHint;
+
+  /// No description provided for @kitActTimerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get kitActTimerStart;
+
+  /// No description provided for @kitActTimerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get kitActTimerPause;
+
+  /// No description provided for @kitActTimerReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get kitActTimerReset;
+
+  /// No description provided for @kitActTimerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up'**
+  String get kitActTimerDone;
+
+  /// No description provided for @kitActWorkoutReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to work out'**
+  String get kitActWorkoutReminder;
+
+  /// No description provided for @kitActRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get kitActRemind;
+
+  /// No description provided for @kitActOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get kitActOn;
+
+  /// No description provided for @kitActOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get kitActOff;
+
+  /// No description provided for @kitActOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get kitActOk;
+
+  /// No description provided for @kitActClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get kitActClose;
+
+  /// No description provided for @kitActAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get kitActAll;
+
+  /// No description provided for @kitActEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get kitActEdit;
+
+  /// No description provided for @kitActEditSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Schedule'**
+  String get kitActEditSchedule;
+
+  /// No description provided for @kitActNotScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled'**
+  String get kitActNotScheduled;
+
+  /// No description provided for @kitActNoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming workouts. Add one in the schedule.'**
+  String get kitActNoUpcoming;
+
+  /// No description provided for @kitActNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get kitActNoData;
+
+  /// No description provided for @kitActEditAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Alarm'**
+  String get kitActEditAlarm;
+
+  /// No description provided for @kitActDeleteAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this sleep schedule?'**
+  String get kitActDeleteAlarm;
+
+  /// No description provided for @kitActNoAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep schedule yet. Tap + to add one.'**
+  String get kitActNoAlarm;
+
+  /// No description provided for @kitActOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once'**
+  String get kitActOnce;
+
+  /// No description provided for @kitActEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get kitActEveryDay;
+
+  /// No description provided for @kitActWakeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up time'**
+  String get kitActWakeUp;
+
+  /// No description provided for @kitActLogSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Log last night'**
+  String get kitActLogSleep;
+
+  /// No description provided for @kitActNoSleepData.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep logged in the last 7 days'**
+  String get kitActNoSleepData;
+
+  /// No description provided for @kitActBedtimeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to sleep. Alarm at {time}'**
+  String kitActBedtimeBody(String time);
+
+  /// No description provided for @kitActWakeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, time to wake up'**
+  String get kitActWakeBody;
+
+  /// No description provided for @kitActSleepTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Adults need 7-9 hours of sleep. Go to bed at the same time every day, avoid screens and caffeine before bed, and keep your room dark and cool.'**
+  String get kitActSleepTips;
+
+  /// No description provided for @kitActNoMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'No meals today. Pick a meal below to add food.'**
+  String get kitActNoMeals;
+
+  /// No description provided for @kitActMealReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal time'**
+  String get kitActMealReminder;
+
+  /// No description provided for @kitActReminderSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set for {time}'**
+  String kitActReminderSet(String time);
+
+  /// No description provided for @kitActReminderOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder turned off'**
+  String get kitActReminderOff;
 }
 
 class _AppLocalizationsDelegate

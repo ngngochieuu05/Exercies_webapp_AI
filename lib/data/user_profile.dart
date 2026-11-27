@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,6 +13,7 @@ class UserProfile {
   final int? birthYear;
   final double? heightCm, weightKg;
   final bool notifications;
+  final String? avatarPath; // ảnh đại diện trong thư mục documents của máy; chỉ lưu cục bộ
 
   const UserProfile({
     this.name = '',
@@ -20,6 +23,7 @@ class UserProfile {
     this.heightCm,
     this.weightKg,
     this.notifications = true,
+    this.avatarPath,
   });
 
   UserProfile copyWith({
@@ -30,6 +34,7 @@ class UserProfile {
     double? heightCm,
     double? weightKg,
     bool? notifications,
+    String? avatarPath,
   }) =>
       UserProfile(
         name: name ?? this.name,
@@ -39,6 +44,7 @@ class UserProfile {
         heightCm: heightCm ?? this.heightCm,
         weightKg: weightKg ?? this.weightKg,
         notifications: notifications ?? this.notifications,
+        avatarPath: avatarPath ?? this.avatarPath,
       );
 
   /// Đủ thông tin để vào app: số đo để tính BMI, năm sinh và mục tiêu.
@@ -59,6 +65,9 @@ class UserProfile {
         'notifications_enabled': notifications,
       };
 
+  /// Bản lưu trên máy: thêm avatar_path (không gửi lên backend).
+  Map<String, dynamic> toLocalJson() => {...toJson(), 'avatar_path': avatarPath};
+
   factory UserProfile.fromJson(Map<String, dynamic> j) => UserProfile(
         name: '${j['display_name'] ?? ''}',
         gender: '${j['gender'] ?? ''}',
@@ -67,6 +76,7 @@ class UserProfile {
         heightCm: (j['height_cm'] as num?)?.toDouble(),
         weightKg: (j['weight_kg'] as num?)?.toDouble(),
         notifications: j['notifications_enabled'] as bool? ?? true,
+        avatarPath: j['avatar_path'] as String?,
       );
 }
 
@@ -102,7 +112,7 @@ class ProfileStore {
 
   static Future<void> _writeLocal(String uid, UserProfile p) async {
     try {
-      await (await SharedPreferences.getInstance()).setString('$_prefix$uid', jsonEncode(p.toJson()));
+      await (await SharedPreferences.getInstance()).setString('$_prefix$uid', jsonEncode(p.toLocalJson()));
     } catch (_) {}
   }
 
@@ -119,6 +129,8 @@ class ProfileStore {
 
   /// Xóa hồ sơ của user hiện tại trên máy (không xóa trên server).
   static Future<void> clear() async {
+    final avatar = profile.value.avatarPath;
+    if (avatar != null) File(avatar).delete().ignore();
     profile.value = const UserProfile();
     final uid = _uid;
     if (uid == null) return;

@@ -187,7 +187,7 @@ class _ResultViewState extends State<ResultView> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: selectButton == 0
-                                        ? TColor.white
+                                        ? Colors.white
                                         : TColor.gray,
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500),
@@ -210,7 +210,7 @@ class _ResultViewState extends State<ResultView> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: selectButton == 1
-                                        ? TColor.white
+                                        ? Colors.white
                                         : TColor.gray,
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500),
@@ -276,7 +276,7 @@ class _ResultViewState extends State<ResultView> {
                         Text(
                           "62%",
                           style: TextStyle(
-                            color: TColor.white,
+                            color: Colors.white,
                             fontSize: 12,
                           ),
                         ),

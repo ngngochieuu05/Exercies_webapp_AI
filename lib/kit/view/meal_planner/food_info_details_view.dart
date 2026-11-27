@@ -1,6 +1,7 @@
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
+import 'package:exercies_app_vlm/data/activity_store.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:readmore/readmore.dart';
 
@@ -20,12 +21,41 @@ class FoodInfoDetailsView extends StatefulWidget {
 }
 
 class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
+  Map get d => widget.dObj;
+  bool get _recipe => d["recipe"] == true;
+
   List get nutritionArr => [
-    {"image": "assets/kit/img/burn.png", "title": "180kCal"},
-    {"image": "assets/kit/img/egg.png", "title": context.l10n.kitFoodFats(30)},
-    {"image": "assets/kit/img/proteins.png", "title": context.l10n.kitFoodProteins(20)},
-    {"image": "assets/kit/img/carbo.png", "title": context.l10n.kitFoodCarbo(50)},
+    {"image": "assets/kit/img/burn.png", "title": "${d["kcal"]}"},
+    {"image": "assets/kit/img/egg.png", "title": context.l10n.kitFoodFats(d["fat"] as int? ?? 0)},
+    {"image": "assets/kit/img/proteins.png", "title": context.l10n.kitFoodProteins(d["protein"] as int? ?? 0)},
+    {"image": "assets/kit/img/carbo.png", "title": context.l10n.kitFoodCarbo(d["carbs"] as int? ?? 0)},
   ];
+
+  static const _slotTime = {'breakfast': 7, 'lunch': 12, 'snack': 16, 'dinner': 19};
+
+  /// Chọn giờ ăn rồi lưu món vào bữa/ngày đã chọn, quay về màn trước danh sách món.
+  Future<void> _add() async {
+    final slot = '${widget.mObj["slot"] ?? 'breakfast'}';
+    final day = widget.mObj["date"] as DateTime? ?? DateTime.now();
+    final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: _slotTime[slot] ?? 7, minute: 0));
+    if (t == null || !mounted) return;
+    await MealStore.save(MealEntry(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      name: '${d["name"]}',
+      image: '${d["image"]}',
+      slot: slot,
+      at: DateTime(day.year, day.month, day.day, t.hour, t.minute),
+      kcal: d["kcal_n"] as int? ?? 0,
+      protein: d["protein"] as int? ?? 0,
+      fat: d["fat"] as int? ?? 0,
+      carbs: d["carbs"] as int? ?? 0,
+    ));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.schedSaved)));
+    Navigator.of(context)
+      ..pop()
+      ..pop();
+  }
 
   List get ingredientsArr => [
     {
@@ -92,27 +122,6 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
                   ),
                 ),
               ),
-              actions: [
-                InkWell(
-                  onTap: () {},
-                  child: Container(
-                    margin: const EdgeInsets.all(8),
-                    height: 40,
-                    width: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: TColor.lightGray,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Image.asset(
-                      "assets/kit/img/more_btn.png",
-                      width: 15,
-                      height: 15,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                ),
-              ],
             ),
             SliverAppBar(
               backgroundColor: Colors.transparent,
@@ -205,22 +214,13 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
                                     ),
                                   ),
                                   Text(
-                                    context.l10n.kitFoodBy("James Ruth"),
+                                    "${d["size"]} | ${d["time"]}",
                                     style: TextStyle(
                                       color: TColor.gray,
                                       fontSize: 12,
                                     ),
                                   ),
                                 ],
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () {},
-                              child: Image.asset(
-                                "assets/kit/img/fav.png",
-                                width: 15,
-                                height: 15,
-                                fit: BoxFit.contain,
                               ),
                             ),
                           ],
@@ -290,6 +290,7 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
                           },
                         ),
                       ),
+                      if (_recipe) ...[
                       SizedBox(height: media.width * 0.05),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -333,14 +334,11 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
-                            TextButton(
-                              onPressed: () {},
-                              child: Text(
-                                context.l10n.kitFoodItemsHeader(stepArr.length),
-                                style: TextStyle(
-                                  color: TColor.gray,
-                                  fontSize: 12,
-                                ),
+                            Text(
+                              context.l10n.kitFoodItemsHeader(ingredientsArr.length),
+                              style: TextStyle(
+                                color: TColor.gray,
+                                fontSize: 12,
                               ),
                             ),
                           ],
@@ -411,14 +409,11 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
-                            TextButton(
-                              onPressed: () {},
-                              child: Text(
-                                context.l10n.kitFoodStepsHeader(stepArr.length),
-                                style: TextStyle(
-                                  color: TColor.gray,
-                                  fontSize: 12,
-                                ),
+                            Text(
+                              context.l10n.kitFoodStepsHeader(stepArr.length),
+                              style: TextStyle(
+                                color: TColor.gray,
+                                fontSize: 12,
                               ),
                             ),
                           ],
@@ -438,6 +433,7 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
                           );
                         }),
                       ),
+                      ],
                       SizedBox(height: media.width * 0.25),
                     ],
                   ),
@@ -451,7 +447,7 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
                         padding: const EdgeInsets.symmetric(horizontal: 15),
                         child: RoundButton(
                           title: context.l10n.kitFoodAddToMeal(widget.mObj["name"].toString()),
-                          onPressed: () {},
+                          onPressed: _add,
                         ),
                       ),
                     ],

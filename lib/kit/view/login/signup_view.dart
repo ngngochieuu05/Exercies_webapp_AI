@@ -18,11 +18,12 @@ class SignUpView extends StatefulWidget {
 class _SignUpViewState extends State<SignUpView> {
   final _first = TextEditingController(), _last = TextEditingController();
   final _email = TextEditingController(), _pass = TextEditingController();
-  bool isCheck = false, _hide = true, _busy = false;
+  final _confirm = TextEditingController();
+  bool isCheck = false, _hide = true, _hideConfirm = true, _busy = false;
 
   @override
   void dispose() {
-    for (final c in [_first, _last, _email, _pass]) {
+    for (final c in [_first, _last, _email, _pass, _confirm]) {
       c.dispose();
     }
     super.dispose();
@@ -34,6 +35,7 @@ class _SignUpViewState extends State<SignUpView> {
     if (name.isEmpty || _email.text.trim().isEmpty || _pass.text.isEmpty) return showSnack(context, l.authFillAll);
     if (!isValidEmail(_email.text)) return showSnack(context, l.authInvalidEmail);
     if (_pass.text.length < 6) return showSnack(context, l.authPasswordShort);
+    if (_pass.text != _confirm.text) return showSnack(context, l.authPasswordMismatch);
     if (!isCheck) return showSnack(context, l.authAcceptTerms);
     setState(() => _busy = true);
     try {
@@ -62,6 +64,7 @@ class _SignUpViewState extends State<SignUpView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                const AuthTopBar(),
                 Text(
                   context.l10n.kitAuthHey,
                   style: TextStyle(color: TColor.gray, fontSize: 16),
@@ -96,6 +99,14 @@ class _SignUpViewState extends State<SignUpView> {
                   icon: "assets/kit/img/lock.png",
                   obscureText: _hide,
                   rigtIcon: PasswordEye(onTap: () => setState(() => _hide = !_hide)),
+                ),
+                SizedBox(height: media.width * 0.04),
+                RoundTextField(
+                  controller: _confirm,
+                  hitText: context.l10n.kitAuthConfirmPassword,
+                  icon: "assets/kit/img/lock.png",
+                  obscureText: _hideConfirm,
+                  rigtIcon: PasswordEye(onTap: () => setState(() => _hideConfirm = !_hideConfirm)),
                 ),
                 Row(
                   children: [

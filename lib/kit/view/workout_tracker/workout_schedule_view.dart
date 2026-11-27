@@ -4,9 +4,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import '../../../core/locale_mode.dart';
+import '../../../features/notifications/reminders.dart';
 import '../../../features/schedule/schedule_repository.dart';
 import '../../common/colo_extension.dart';
 import 'add_schedule_view.dart';
+
+/// Đặt/hủy thông báo nhắc của một lịch tập theo remind/done hiện tại.
+Future<void> syncWorkoutReminder(BuildContext context, ScheduleItem it) {
+  final id = Reminders.idFor(it.id, 0);
+  if (!it.remind || it.done) return Reminders.cancel([id]);
+  final l = context.l10n;
+  return Reminders.once(id, l.kitActWorkoutReminder, '${it.exerciseName} | ${l.schedSetsReps(it.sets, it.reps)}', it.at);
+}
 
 class WorkoutScheduleView extends StatefulWidget {
   const WorkoutScheduleView({super.key});
@@ -56,8 +65,31 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
     );
     if (ok == true) {
       await _repo.remove(it.id);
+      await Reminders.cancel([Reminders.idFor(it.id, 0)]);
       await _reload();
     }
+  }
+
+  Future<void> _update(ScheduleItem it) async {
+    await _repo.update(it);
+    if (mounted) await syncWorkoutReminder(context, it);
+    await _reload();
+  }
+
+  Future<void> _edit(ScheduleItem it) async {
+    await Navigator.push(
+        context, MaterialPageRoute(builder: (_) => AddScheduleView(date: it.at, item: it)));
+    await _reload();
+  }
+
+  /// Mũi tên lịch: lùi/tiến một tuần, giữ trong khoảng ngày lịch hiển thị.
+  void _shiftWeek(int dir) {
+    final now = DateTime.now();
+    var d = _selectedDateAppBBar.add(Duration(days: 7 * dir));
+    final first = now.subtract(const Duration(days: 140)), last = now.add(const Duration(days: 60));
+    if (d.isBefore(first)) d = first;
+    if (d.isAfter(last)) d = last;
+    _calendarAgendaControllerAppBar.goToDay(d);
   }
 
   String _diffLabel(String d) {
@@ -71,28 +103,37 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
       child: ListTile(
-        onTap: () async {
-          await _repo.toggleDone(it.id);
-          await _reload();
-        },
+        onTap: () => _update(it.copyWith(done: !it.done)),
         onLongPress: () => _confirmDelete(it),
         leading: Icon(it.done ? Icons.check_circle : Icons.radio_button_unchecked,
             color: it.done ? TColor.primaryColor2 : TColor.gray),
         title: Text(it.exerciseName,
             style: TextStyle(decoration: it.done ? TextDecoration.lineThrough : null, fontWeight: FontWeight.w600)),
         subtitle: Text('$t | ${l.schedSetsReps(it.sets, it.reps)} | ${_diffLabel(it.difficulty)}'),
-        trailing: IconButton(
-          tooltip: l.schedDelete,
-          icon: const Icon(Icons.delete_outline),
-          onPressed: () => _confirmDelete(it),
-        ),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          IconButton(
+            tooltip: l.kitActRemind,
+            icon: Icon(it.remind ? Icons.notifications_active : Icons.notifications_none,
+                color: it.remind ? TColor.primaryColor1 : TColor.gray),
+            onPressed: () => _update(it.copyWith(remind: !it.remind)),
+          ),
+          IconButton(
+            tooltip: l.kitActEdit,
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () => _edit(it),
+          ),
+          IconButton(
+            tooltip: l.schedDelete,
+            icon: const Icon(Icons.delete_outline),
+            onPressed: () => _confirmDelete(it),
+          ),
+        ]),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    var media = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: TColor.white,
@@ -127,27 +168,6 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        actions: [
-          InkWell(
-            onTap: () {},
-            child: Container(
-              margin: const EdgeInsets.all(8),
-              height: 40,
-              width: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: TColor.lightGray,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Image.asset(
-                "assets/kit/img/more_btn.png",
-                width: 15,
-                height: 15,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-        ],
       ),
       backgroundColor: TColor.white,
       body: Column(
@@ -162,7 +182,7 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
             appbar: false,
             selectedDayPosition: SelectedDayPosition.center,
             leading: IconButton(
-              onPressed: () {},
+              onPressed: () => _shiftWeek(-1),
               icon: Image.asset(
                 "assets/kit/img/ArrowLeft.png",
                 width: 15,
@@ -170,7 +190,7 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
               ),
             ),
             training: IconButton(
-              onPressed: () {},
+              onPressed: () => _shiftWeek(1),
               icon: Image.asset(
                 "assets/kit/img/ArrowRight.png",
                 width: 15,
@@ -187,7 +207,7 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
             fullCalendarScroll: FullCalendarScroll.horizontal,
             fullCalendarDay: WeekDay.short,
             selectedDateColor: Colors.white,
-            dateColor: Colors.black,
+            dateColor: TColor.black,
             locale: appLang,
 
             initialDate: _selectedDateAppBBar,
@@ -243,7 +263,7 @@ class _WorkoutScheduleViewState extends State<WorkoutScheduleView> {
             ],
           ),
           alignment: Alignment.center,
-          child: Icon(Icons.add, size: 20, color: TColor.white),
+          child: Icon(Icons.add, size: 20, color: Colors.white),
         ),
       ),
     );

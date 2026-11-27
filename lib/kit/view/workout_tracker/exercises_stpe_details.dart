@@ -8,6 +8,7 @@ import '../../../data/exercise.dart';
 import '../../../features/pose/pose_rule.dart';
 import '../../../features/pose/pose_screen.dart';
 import '../../common/colo_extension.dart';
+import '../../common_widget/countdown_sheet.dart';
 import '../../common_widget/round_button.dart';
 import '../../common_widget/step_detail_row.dart';
 
@@ -131,9 +132,9 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(Icons.fitness_center, size: 48, color: TColor.white),
+                  Icon(Icons.fitness_center, size: 48, color: Colors.white),
                   const SizedBox(height: 8),
-                  Text(l.progNoVideo, style: TextStyle(color: TColor.white, fontSize: 12)),
+                  Text(l.progNoVideo, style: TextStyle(color: Colors.white, fontSize: 12)),
                 ]),
               ),
               const SizedBox(height: 15),
@@ -204,6 +205,13 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                 ),
                 const SizedBox(height: 10),
               ],
+              RoundButton(
+                title: l.kitActTimerTitle,
+                type: RoundButtonType.bgSGradient,
+                elevation: 0,
+                onPressed: () => showCountdownSheet(context),
+              ),
+              const SizedBox(height: 10),
               RoundButton(title: l.kitWorkSave, elevation: 0, onPressed: _save),
               const SizedBox(height: 15),
             ],

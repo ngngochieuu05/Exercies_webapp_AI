@@ -335,7 +335,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
           child: Icon(
             Icons.photo_camera,
             size: 20,
-            color: TColor.white,
+            color: Colors.white,
           ),
         ),
       ),

@@ -1,5 +1,6 @@
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:dotted_dashed_line/dotted_dashed_line.dart';
+import 'package:exercies_app_vlm/kit/common_widget/profile_avatar.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/common_widget/workout_row.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -136,7 +137,9 @@ class _HomeViewState extends State<HomeView> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
+                    ProfileAvatar(path: ProfileStore.profile.value.avatarPath, size: 45),
+                    const SizedBox(width: 12),
+                    Expanded(child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -145,13 +148,15 @@ class _HomeViewState extends State<HomeView> {
                         ),
                         Text(
                           ProfileStore.profile.value.name.isEmpty ? context.l10n.profNoName : ProfileStore.profile.value.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               color: TColor.black,
                               fontSize: 20,
                               fontWeight: FontWeight.w700),
                         ),
                       ],
-                    ),
+                    )),
                     IconButton(
                         onPressed: () {
                           Navigator.push(
@@ -197,14 +202,14 @@ class _HomeViewState extends State<HomeView> {
                               Text(
                                 context.l10n.kitHomeBmi,
                                 style: TextStyle(
-                                    color: TColor.white,
+                                    color: Colors.white,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700),
                               ),
                               Text(
                                 _bmiText(context),
                                 style: TextStyle(
-                                    color: TColor.white.withOpacity(0.7),
+                                    color: Colors.white.withOpacity(0.7),
                                     fontSize: 12),
                               ),
                               SizedBox(
@@ -339,7 +344,7 @@ class _HomeViewState extends State<HomeView> {
                                 child: Text(
                                   "78 BPM",
                                   style: TextStyle(
-                                      color: TColor.white.withOpacity(0.7),
+                                      color: Colors.white.withOpacity(0.7),
                                       fontWeight: FontWeight.w700,
                                       fontSize: 18),
                                 ),
@@ -456,7 +461,7 @@ class _HomeViewState extends State<HomeView> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 25, horizontal: 20),
                         decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: TColor.card,
                             borderRadius: BorderRadius.circular(25),
                             boxShadow: const [
                               BoxShadow(color: Colors.black12, blurRadius: 2)
@@ -505,7 +510,7 @@ class _HomeViewState extends State<HomeView> {
                                   child: Text(
                                     context.l10n.kitHomeWaterTotal,
                                     style: TextStyle(
-                                        color: TColor.white.withOpacity(0.7),
+                                        color: Colors.white.withOpacity(0.7),
                                         fontWeight: FontWeight.w700,
                                         fontSize: 14),
                                   ),
@@ -592,7 +597,7 @@ class _HomeViewState extends State<HomeView> {
                                               child: Text(
                                                 wObj["subtitle"].toString(),
                                                 style: TextStyle(
-                                                    color: TColor.white
+                                                    color: Colors.white
                                                         .withOpacity(0.7),
                                                     fontSize: 12),
                                               ),
@@ -623,7 +628,7 @@ class _HomeViewState extends State<HomeView> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 25, horizontal: 20),
                           decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: TColor.card,
                               borderRadius: BorderRadius.circular(25),
                               boxShadow: const [
                                 BoxShadow(color: Colors.black12, blurRadius: 2)
@@ -651,7 +656,7 @@ class _HomeViewState extends State<HomeView> {
                                   child: Text(
                                     context.l10n.kitHomeSleepValue,
                                     style: TextStyle(
-                                        color: TColor.white.withOpacity(0.7),
+                                        color: Colors.white.withOpacity(0.7),
                                         fontWeight: FontWeight.w700,
                                         fontSize: 14),
                                   ),
@@ -671,7 +676,7 @@ class _HomeViewState extends State<HomeView> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 25, horizontal: 20),
                           decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: TColor.card,
                               borderRadius: BorderRadius.circular(25),
                               boxShadow: const [
                                 BoxShadow(color: Colors.black12, blurRadius: 2)
@@ -699,7 +704,7 @@ class _HomeViewState extends State<HomeView> {
                                   child: Text(
                                     "760 kCal",
                                     style: TextStyle(
-                                        color: TColor.white.withOpacity(0.7),
+                                        color: Colors.white.withOpacity(0.7),
                                         fontWeight: FontWeight.w700,
                                         fontSize: 14),
                                   ),
@@ -728,7 +733,7 @@ class _HomeViewState extends State<HomeView> {
                                               context.l10n.kitHomeCalLeft,
                                               textAlign: TextAlign.center,
                                               style: TextStyle(
-                                                  color: TColor.white,
+                                                  color: Colors.white,
                                                   fontSize: 11),
                                             ),
                                           ),
@@ -784,12 +789,12 @@ class _HomeViewState extends State<HomeView> {
                                     ))
                                 .toList(),
                             onChanged: (value) {},
-                            icon: Icon(Icons.expand_more, color: TColor.white),
+                            icon: Icon(Icons.expand_more, color: Colors.white),
                             hint: Text(
                               context.l10n.kitHomeWeekly,
                               textAlign: TextAlign.center,
                               style:
-                                  TextStyle(color: TColor.white, fontSize: 12),
+                                  TextStyle(color: Colors.white, fontSize: 12),
                             ),
                           ),
                         )),
@@ -1162,7 +1167,7 @@ class _LogRow extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
-            color: TColor.white,
+            color: TColor.card,
             borderRadius: BorderRadius.circular(20),
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
         child: Row(children: [

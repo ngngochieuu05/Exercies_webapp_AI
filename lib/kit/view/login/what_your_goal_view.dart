@@ -79,14 +79,14 @@ class _WhatYourGoalViewState extends State<WhatYourGoalView> {
                             Text(
                               gObj["title"].toString(),
                               style: TextStyle(
-                                  color: TColor.white,
+                                  color: Colors.white,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700),
                             ),
                             Container(
                               width: media.width * 0.1,
                               height: 1,
-                              color: TColor.white,
+                              color: Colors.white,
                             ),
                             SizedBox(
                               height: media.width * 0.02,
@@ -95,7 +95,7 @@ class _WhatYourGoalViewState extends State<WhatYourGoalView> {
                               gObj["subtitle"].toString(),
                               textAlign: TextAlign.center,
                               style:
-                                  TextStyle(color: TColor.white, fontSize: 12),
+                                  TextStyle(color: Colors.white, fontSize: 12),
                             ),
                           ],
                         ),

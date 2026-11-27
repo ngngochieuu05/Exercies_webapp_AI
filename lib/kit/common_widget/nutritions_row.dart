@@ -47,7 +47,7 @@ class NutritionRow extends StatelessWidget {
           width: media.width - 30,
           backgroundColor: Colors.grey.shade100,
           foregroundColor: Colors.purple,
-          ratio: val / maxVal,
+          ratio: (val / maxVal).clamp(0.0, 1.0),
           direction: Axis.horizontal,
           curve: Curves.fastLinearToSlowEaseIn,
           duration: const Duration(seconds: 3),

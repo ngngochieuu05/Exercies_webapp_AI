@@ -226,11 +226,11 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                                   ))
                               .toList(),
                           onChanged: (value) {},
-                          icon: Icon(Icons.expand_more, color: TColor.white),
+                          icon: Icon(Icons.expand_more, color: Colors.white),
                           hint: Text(
                             context.l10n.kitActWeekly,
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: TColor.white, fontSize: 12),
+                            style: TextStyle(color: Colors.white, fontSize: 12),
                           ),
                         ),
                       )),
@@ -245,7 +245,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                 height: media.width * 0.5,
                 padding: const EdgeInsets.symmetric(vertical: 15 , horizontal: 0),
                 decoration: BoxDecoration(
-                    color: TColor.white,
+                    color: TColor.card,
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: const [
                       BoxShadow(color: Colors.black12, blurRadius: 3)
@@ -271,7 +271,7 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                             TextSpan(
                               text: '${_daily[group.x]}',
                               style: TextStyle(
-                                color: TColor.white,
+                                color: Colors.white,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
                               ),

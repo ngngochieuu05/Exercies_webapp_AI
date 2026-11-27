@@ -1,10 +1,13 @@
+import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MealFoodScheduleRow extends StatelessWidget {
   final Map mObj;
   final int index;
-  const MealFoodScheduleRow({super.key, required this.mObj, required this.index});
+  final VoidCallback onRemind, onDelete;
+  const MealFoodScheduleRow(
+      {super.key, required this.mObj, required this.index, required this.onRemind, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +56,12 @@ class MealFoodScheduleRow extends StatelessWidget {
                 ],
               ),
             ),
-            IconButton(
-              onPressed: () {},
+            PopupMenuButton<int>(
+              onSelected: (v) => v == 0 ? onRemind() : onDelete(),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 0, child: Text(context.l10n.kitActRemind)),
+                PopupMenuItem(value: 1, child: Text(context.l10n.schedDelete)),
+              ],
               icon: Image.asset(
                 "assets/kit/img/next_go.png",
                 width: 25,

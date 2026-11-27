@@ -51,7 +51,7 @@ class RoundButton extends StatelessWidget {
         child: type == RoundButtonType.bgGradient ||  type == RoundButtonType.bgSGradient 
             ? Text(title,
                 style: TextStyle(
-                    color: TColor.white,
+                    color: Colors.white,
                     fontSize: fontSize,
                     fontWeight: fontWeight))
             : ShaderMask(

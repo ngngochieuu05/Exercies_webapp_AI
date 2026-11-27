@@ -90,6 +90,15 @@ class Session {
     _recompute();
   }
 
+  /// Nút quay lại ở màn Đăng ký gốc: xem lại phần giới thiệu.
+  static Future<void> backToIntro() async {
+    _introSeen = false;
+    try {
+      await (await SharedPreferences.getInstance()).setBool(_kIntro, false);
+    } catch (_) {}
+    _recompute();
+  }
+
   static Future<void> continueAsGuest() async {
     final r = Random.secure();
     _guestId ??= 'guest-${List.generate(16, (_) => r.nextInt(16).toRadixString(16)).join()}';

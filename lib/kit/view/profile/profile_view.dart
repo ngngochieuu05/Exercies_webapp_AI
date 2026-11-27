@@ -2,6 +2,7 @@ import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
+import '../../common_widget/profile_avatar.dart';
 import '../../common_widget/round_button.dart';
 import '../../common_widget/setting_row.dart';
 import '../../common_widget/title_subtitle_cell.dart';
@@ -117,15 +118,7 @@ class _ProfileViewState extends State<ProfileView> {
             children: [
               Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(30),
-                    child: Image.asset(
-                      "assets/kit/img/u2.png",
-                      width: 50,
-                      height: 50,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                  ProfileAvatar(path: p.avatarPath),
                   const SizedBox(
                     width: 15,
                   ),
@@ -135,6 +128,8 @@ class _ProfileViewState extends State<ProfileView> {
                       children: [
                         Text(
                           p.name.isEmpty ? context.l10n.profNoName : p.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: TColor.black,
                             fontSize: 14,
@@ -143,6 +138,8 @@ class _ProfileViewState extends State<ProfileView> {
                         ),
                         Text(
                           _goalLabel(p.goal) + (p.bmi == null ? '' : '  -  ${context.l10n.profBmi(p.bmi!.toStringAsFixed(1))}'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: TColor.gray,
                             fontSize: 12,
@@ -151,6 +148,7 @@ class _ProfileViewState extends State<ProfileView> {
                       ],
                     ),
                   ),
+                  const SizedBox(width: 10),
                   SizedBox(
                     width: 70,
                     height: 25,
@@ -160,7 +158,7 @@ class _ProfileViewState extends State<ProfileView> {
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                       onPressed: () => _go(const EditProfileView()),
-                                        ),
+                    ),
                   )
                 ],
               ),
@@ -202,7 +200,7 @@ class _ProfileViewState extends State<ProfileView> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
                 decoration: BoxDecoration(
-                    color: TColor.white,
+                    color: TColor.card,
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: const [
                       BoxShadow(color: Colors.black12, blurRadius: 2)
@@ -223,6 +221,7 @@ class _ProfileViewState extends State<ProfileView> {
                     ),
                     ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
+                      padding: EdgeInsets.zero,
                       shrinkWrap: true,
                       itemCount: accountArr.length,
                       itemBuilder: (context, index) {
@@ -244,7 +243,7 @@ class _ProfileViewState extends State<ProfileView> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
                 decoration: BoxDecoration(
-                    color: TColor.white,
+                    color: TColor.card,
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: const [
                       BoxShadow(color: Colors.black12, blurRadius: 2)
@@ -351,7 +350,7 @@ class _ProfileViewState extends State<ProfileView> {
                 padding:
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
                 decoration: BoxDecoration(
-                    color: TColor.white,
+                    color: TColor.card,
                     borderRadius: BorderRadius.circular(15),
                     boxShadow: const [
                       BoxShadow(color: Colors.black12, blurRadius: 2)

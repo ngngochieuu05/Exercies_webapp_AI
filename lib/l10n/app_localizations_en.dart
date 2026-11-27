@@ -1703,4 +1703,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authWelcome => 'Welcome!';
+
+  @override
+  String get profAvatarGallery => 'Choose from gallery';
+
+  @override
+  String get profAvatarCamera => 'Take a photo';
+
+  @override
+  String get profAvatarRemove => 'Remove photo';
+
+  @override
+  String get profAvatarFailed => 'Could not get the photo';
+
+  @override
+  String get profAvatarChange => 'Change profile photo';
+
+  @override
+  String get kitAuthConfirmPassword => 'Confirm password';
+
+  @override
+  String get authPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get kitActTimerTitle => 'Rest timer';
+
+  @override
+  String get kitActTimerHint => 'Countdown';
+
+  @override
+  String get kitActTimerStart => 'Start';
+
+  @override
+  String get kitActTimerPause => 'Pause';
+
+  @override
+  String get kitActTimerReset => 'Reset';
+
+  @override
+  String get kitActTimerDone => 'Time is up';
+
+  @override
+  String get kitActWorkoutReminder => 'Time to work out';
+
+  @override
+  String get kitActRemind => 'Reminder';
+
+  @override
+  String get kitActOn => 'On';
+
+  @override
+  String get kitActOff => 'Off';
+
+  @override
+  String get kitActOk => 'OK';
+
+  @override
+  String get kitActClose => 'Close';
+
+  @override
+  String get kitActAll => 'All';
+
+  @override
+  String get kitActEdit => 'Edit';
+
+  @override
+  String get kitActEditSchedule => 'Edit Schedule';
+
+  @override
+  String get kitActNotScheduled => 'Not scheduled';
+
+  @override
+  String get kitActNoUpcoming =>
+      'No upcoming workouts. Add one in the schedule.';
+
+  @override
+  String get kitActNoData => 'No data';
+
+  @override
+  String get kitActEditAlarm => 'Edit Alarm';
+
+  @override
+  String get kitActDeleteAlarm => 'Delete this sleep schedule?';
+
+  @override
+  String get kitActNoAlarm => 'No sleep schedule yet. Tap + to add one.';
+
+  @override
+  String get kitActOnce => 'Once';
+
+  @override
+  String get kitActEveryDay => 'Every day';
+
+  @override
+  String get kitActWakeUp => 'Wake-up time';
+
+  @override
+  String get kitActLogSleep => 'Log last night';
+
+  @override
+  String get kitActNoSleepData => 'No sleep logged in the last 7 days';
+
+  @override
+  String kitActBedtimeBody(String time) {
+    return 'Time to sleep. Alarm at $time';
+  }
+
+  @override
+  String get kitActWakeBody => 'Good morning, time to wake up';
+
+  @override
+  String get kitActSleepTips =>
+      'Adults need 7-9 hours of sleep. Go to bed at the same time every day, avoid screens and caffeine before bed, and keep your room dark and cool.';
+
+  @override
+  String get kitActNoMeals => 'No meals today. Pick a meal below to add food.';
+
+  @override
+  String get kitActMealReminder => 'Meal time';
+
+  @override
+  String kitActReminderSet(String time) {
+    return 'Reminder set for $time';
+  }
+
+  @override
+  String get kitActReminderOff => 'Reminder turned off';
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/locale_mode.dart';
+import '../core/theme_mode.dart';
 import '../l10n/app_localizations.dart';
 import 'common/colo_extension.dart';
 import '../data/session.dart';
@@ -11,11 +12,78 @@ import 'view/on_boarding/started_view.dart';
 
 /// Chạy kit trong MaterialApp riêng với theme gốc của repo mẫu (theme app chính làm hỏng ô nhập, màu nền...).
 /// Ngôn ngữ lấy từ MaterialApp ngoài (đổi trong Profile > Language), nên context.l10n dùng được trong toàn bộ kit.
-class KitApp extends StatelessWidget {
+/// Giao diện sáng/tối theo [themeMode]: màu TColor đọc cờ TColor.dark nên mỗi lần đổi phải dựng lại toàn bộ cây widget.
+class KitApp extends StatefulWidget {
   const KitApp({super.key});
 
   @override
+  State<KitApp> createState() => _KitAppState();
+}
+
+class _KitAppState extends State<KitApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    themeMode.addListener(_rebuildAll);
+  }
+
+  @override
+  void dispose() {
+    themeMode.removeListener(_rebuildAll);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangePlatformBrightness() => _rebuildAll();
+
+  // Màn hình dựng sẵn không phụ thuộc Theme nên không tự build lại; đánh dấu bẩn cả cây (cờ dark đặt lại trong build bên dưới).
+  void _rebuildAll() {
+    void mark(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(mark);
+    }
+
+    if (mounted) (context as Element).visitChildren(mark);
+    if (mounted) setState(() {});
+  }
+
+  static ThemeData _theme(bool dark) {
+    final base = ThemeData(brightness: dark ? Brightness.dark : Brightness.light, primaryColor: TColor.primaryColor1, fontFamily: "Poppins");
+    if (!dark) return base;
+    final surface = const Color(0xff141218);
+    final fill = const Color(0xff211F26);
+    return base.copyWith(
+      colorScheme: ColorScheme.dark(
+        primary: TColor.primaryColor1,
+        secondary: TColor.secondaryColor1,
+        surface: surface,
+        surfaceContainerHighest: fill,
+        surfaceContainerHigh: fill,
+        surfaceContainer: fill,
+        onSurface: const Color(0xffF2F2F4),
+      ),
+      scaffoldBackgroundColor: surface,
+      canvasColor: surface,
+      cardColor: fill,
+      dividerColor: Colors.white24,
+      appBarTheme: AppBarTheme(backgroundColor: surface, foregroundColor: const Color(0xffF2F2F4), surfaceTintColor: Colors.transparent),
+      dialogTheme: DialogThemeData(backgroundColor: fill, surfaceTintColor: Colors.transparent),
+      bottomSheetTheme: BottomSheetThemeData(backgroundColor: fill, surfaceTintColor: Colors.transparent),
+      popupMenuTheme: PopupMenuThemeData(color: fill, surfaceTintColor: Colors.transparent),
+      dropdownMenuTheme: DropdownMenuThemeData(menuStyle: MenuStyle(backgroundColor: WidgetStatePropertyAll(fill))),
+      timePickerTheme: TimePickerThemeData(backgroundColor: fill),
+      datePickerTheme: DatePickerThemeData(backgroundColor: fill, surfaceTintColor: Colors.transparent),
+      snackBarTheme: SnackBarThemeData(backgroundColor: fill, contentTextStyle: const TextStyle(color: Color(0xffF2F2F4))),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final mode = themeMode.value;
+    TColor.dark = mode == ThemeMode.dark ||
+        (mode == ThemeMode.system && WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark);
     return MaterialApp(
       onGenerateTitle: (c) => c.l10n.appTitle,
       debugShowCheckedModeBanner: false,
@@ -23,7 +91,10 @@ class KitApp extends StatelessWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       // Delegates của material_ui đã gồm Cupertino (CupertinoDatePicker trong AddScheduleView cần).
       localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-      theme: ThemeData(primaryColor: TColor.primaryColor1, fontFamily: "Poppins"),
+      theme: _theme(false),
+      darkTheme: _theme(true),
+      // themeMode đã được TColor.dark phản ánh; truyền thẳng để widget hệ thống (picker, dialog) đồng bộ.
+      themeMode: mode,
       home: const AuthGate(),
     );
   }

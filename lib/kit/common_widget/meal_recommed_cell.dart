@@ -7,7 +7,8 @@ import '../common/colo_extension.dart';
 class MealRecommendCell extends StatelessWidget {
   final Map fObj;
   final int index;
-  const MealRecommendCell({super.key, required this.index, required this.fObj});
+  final VoidCallback onPressed;
+  const MealRecommendCell({super.key, required this.index, required this.fObj, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +71,7 @@ class MealRecommendCell extends StatelessWidget {
                       ? RoundButtonType.bgGradient
                       : RoundButtonType.bgSGradient,
                   title: context.l10n.kitCommonView,
-                  onPressed: () {}),
+                  onPressed: onPressed),
             ),
           ),
         ],

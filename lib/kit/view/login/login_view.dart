@@ -53,6 +53,7 @@ class _LoginViewState extends State<LoginView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                const AuthTopBar(),
                 Text(
                   context.l10n.kitAuthHey,
                   style: TextStyle(color: TColor.gray, fontSize: 16),

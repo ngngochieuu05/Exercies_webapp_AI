@@ -1,11 +1,11 @@
 import 'package:exercies_app_vlm/kit/view/sleep_tracker/sleep_schedule_view.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
+import 'package:exercies_app_vlm/data/activity_store.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
 import '../../common_widget/round_button.dart';
-import '../../common_widget/today_sleep_schedule_row.dart';
 
 class SleepTrackerView extends StatefulWidget {
   const SleepTrackerView({super.key});
@@ -15,36 +15,40 @@ class SleepTrackerView extends StatefulWidget {
 }
 
 class _SleepTrackerViewState extends State<SleepTrackerView> {
-  List get todaySleepArr => [
-    {
-      "name": context.l10n.kitSleepBedtime,
-      "image": "assets/kit/img/bed.png",
-      "time": "01/06/2023 09:00 PM",
-      "duration": context.l10n.kitSleepInDuration(6, 22)
-    },
-    {
-      "name": context.l10n.kitSleepAlarm,
-      "image": "assets/kit/img/alaarm.png",
-      "time": "02/06/2023 05:10 AM",
-      "duration": context.l10n.kitSleepInDuration(14, 30)
-    },
-  ];
-
-  List findEatArr = [
-    {
-      "name": "Breakfast",
-      "image": "assets/kit/img/m_3.png",
-      "number": "120+ Foods"
-    },
-    {"name": "Lunch", "image": "assets/kit/img/m_4.png", "number": "130+ Foods"},
-  ];
-
-  List<int> showingTooltipOnSpots = [4];
+  List<int> showingTooltipOnSpots = [];
+  final _today = dayOf(DateTime.now());
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
+    SleepStore.load();
+  }
+
+  /// Ghi giấc ngủ đêm qua: chọn giờ đi ngủ rồi giờ thức dậy (sáng nay).
+  Future<void> _logSleep() async {
+    final l = context.l10n;
+    final bed = await showTimePicker(
+        context: context, helpText: l.kitSleepBedtime, initialTime: const TimeOfDay(hour: 22, minute: 0));
+    if (bed == null || !mounted) return;
+    final wake = await showTimePicker(
+        context: context, helpText: l.kitActWakeUp, initialTime: const TimeOfDay(hour: 6, minute: 0));
+    if (wake == null) return;
+    final min = ((wake.hour * 60 + wake.minute) - (bed.hour * 60 + bed.minute)) % 1440;
+    await SleepStore.logSleep(SleepEntry(_today, min));
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+      listenable: Listenable.merge([SleepStore.alarms, SleepStore.entries]),
+      builder: (context, _) => _build(context));
+
+  Widget _build(BuildContext context) {
     var media = MediaQuery.of(context).size;
+    final week = SleepStore.lastWeek(SleepStore.entries.value, _today);
+    final hasData = week.any((m) => m != null);
+    final lastNight = week.last;
     final tooltipsOnBar = lineBarsData1[0];
+    showingTooltipOnSpots.removeWhere((i) => i >= tooltipsOnBar.spots.length);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: TColor.white,
@@ -76,8 +80,14 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
               color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700),
         ),
         actions: [
-          InkWell(
-            onTap: () {},
+          PopupMenuButton<int>(
+            onSelected: (v) => v == 0
+                ? _logSleep()
+                : Navigator.push(context, MaterialPageRoute(builder: (_) => const SleepScheduleView())),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 0, child: Text(context.l10n.kitActLogSleep)),
+              PopupMenuItem(value: 1, child: Text(context.l10n.kitSleepScheduleTitle)),
+            ],
             child: Container(
               margin: const EdgeInsets.all(8),
               height: 40,
@@ -106,6 +116,22 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (!hasData)
+                    Container(
+                      height: media.width * 0.5,
+                      width: double.maxFinite,
+                      alignment: Alignment.center,
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Text(context.l10n.kitActNoSleepData, style: TextStyle(color: TColor.gray, fontSize: 12)),
+                        const SizedBox(height: 10),
+                        SizedBox(
+                          width: 150,
+                          height: 35,
+                          child: RoundButton(title: context.l10n.kitActLogSleep, fontSize: 12, onPressed: _logSleep),
+                        ),
+                      ]),
+                    )
+                  else
                   Container(
                       padding: const EdgeInsets.only(left: 15),
                       height: media.width * 0.5,
@@ -188,8 +214,10 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                             ),
                           ),
                           lineBarsData: lineBarsData1,
+                          minX: 1,
+                          maxX: 7,
                           minY: -0.01,
-                          maxY: 10.01,
+                          maxY: 12.01,
                           titlesData: FlTitlesData(
                               show: true,
                               leftTitles: AxisTitles(),
@@ -240,7 +268,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                             child: Text(
                               context.l10n.kitSleepLastNight,
                               style: TextStyle(
-                                color: TColor.white,
+                                color: Colors.white,
                                 fontSize: 14,
                               ),
                             ),
@@ -248,9 +276,11 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 15),
                             child: Text(
-                              context.l10n.kitSleepLastNightValue,
+                              lastNight == null
+                                  ? context.l10n.kitActNoData
+                                  : context.l10n.kitSleepHm(lastNight ~/ 60, lastNight % 60),
                               style: TextStyle(
-                                  color: TColor.white,
+                                  color: Colors.white,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w500),
                             ),
@@ -317,17 +347,12 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
                   SizedBox(
                     height: media.width * 0.03,
                   ),
-                  ListView.builder(
-                      padding: EdgeInsets.zero,
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      itemCount: todaySleepArr.length,
-                      itemBuilder: (context, index) {
-                        var sObj = todaySleepArr[index] as Map? ?? {};
-                        return TodaySleepScheduleRow(
-                          sObj: sObj,
-                        );
-                      }),
+                  ...() {
+                    final rows = sleepRows(context, SleepStore.alarms.value, DateTime.now());
+                    return rows.isEmpty
+                        ? [Text(context.l10n.kitActNoAlarm, style: TextStyle(color: TColor.gray, fontSize: 12))]
+                        : rows;
+                  }(),
                 ],
               ),
             ),
@@ -360,14 +385,10 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
             TColor.white,
           ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
         ),
-        spots: const [
-          FlSpot(1, 3),
-          FlSpot(2, 5),
-          FlSpot(3, 4),
-          FlSpot(4, 7),
-          FlSpot(5, 4),
-          FlSpot(6, 8),
-          FlSpot(7, 5),
+        // Ngày chưa ghi thì bỏ trống (không vẽ điểm 0 giả).
+        spots: [
+          for (final (i, m) in SleepStore.lastWeek(SleepStore.entries.value, _today).indexed)
+            if (m != null) FlSpot(i + 1.0, m / 60),
         ],
       );
 
@@ -379,29 +400,9 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
       );
 
   Widget rightTitleWidgets(double value, TitleMeta meta) {
-    String text;
-    switch (value.toInt()) {
-      case 0:
-        text = '0h';
-        break;
-      case 2:
-        text = '2h';
-        break;
-      case 4:
-        text = '4h';
-        break;
-      case 6:
-        text = '6h';
-        break;
-      case 8:
-        text = '8h';
-        break;
-      case 10:
-        text = '10h';
-        break;
-      default:
-        return Container();
-    }
+    final v = value.round();
+    if (v % 2 != 0 || v < 0 || v > 12) return Container();
+    final text = '${v}h';
 
     return Text(text,
         style: TextStyle(
@@ -423,33 +424,11 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
       color: TColor.gray,
       fontSize: 12,
     );
-    Widget text;
-    switch (value.toInt()) {
-      case 1:
-        text = Text(context.l10n.kitSleepSun, style: style);
-        break;
-      case 2:
-        text = Text(context.l10n.kitSleepMon, style: style);
-        break;
-      case 3:
-        text = Text(context.l10n.kitSleepTue, style: style);
-        break;
-      case 4:
-        text = Text(context.l10n.kitSleepWed, style: style);
-        break;
-      case 5:
-        text = Text(context.l10n.kitSleepThu, style: style);
-        break;
-      case 6:
-        text = Text(context.l10n.kitSleepFri, style: style);
-        break;
-      case 7:
-        text = Text(context.l10n.kitSleepSat, style: style);
-        break;
-      default:
-        text = const Text('');
-        break;
-    }
+    // x = 1..7 là 7 ngày gần nhất, x = 7 là hôm nay.
+    final i = value.toInt();
+    final text = i < 1 || i > 7
+        ? const Text('')
+        : Text(weekdayShort(context.l10n, _today.subtract(Duration(days: 7 - i)).weekday), style: style);
 
     return SideTitleWidget(
       meta: meta,

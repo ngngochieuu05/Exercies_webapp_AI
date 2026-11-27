@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 class PopularMealRow extends StatelessWidget {
   final Map mObj;
-  const PopularMealRow({super.key, required this.mObj});
+  final VoidCallback onPressed;
+  const PopularMealRow({super.key, required this.mObj, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +13,7 @@ class PopularMealRow extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-            color: TColor.white,
+            color: TColor.card,
             borderRadius: BorderRadius.circular(15),
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
         child: Row(
@@ -45,7 +46,7 @@ class PopularMealRow extends StatelessWidget {
               ),
             ),
             IconButton(
-              onPressed: () {},
+              onPressed: onPressed,
               icon: Image.asset(
                 "assets/kit/img/next_icon.png",
                 width: 25,

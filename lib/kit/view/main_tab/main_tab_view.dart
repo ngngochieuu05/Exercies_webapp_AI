@@ -33,7 +33,7 @@ class _MainTabViewState extends State<MainTabView> {
             height: 64,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
-                color: TColor.white,
+                color: TColor.card,
                 borderRadius: BorderRadius.circular(32),
                 boxShadow: const [
                   BoxShadow(
@@ -71,7 +71,7 @@ class _MainTabViewState extends State<MainTabView> {
                     decoration: BoxDecoration(
                         gradient: LinearGradient(colors: TColor.secondaryG),
                         borderRadius: BorderRadius.circular(24)),
-                    child: Icon(Icons.search, color: TColor.white, size: 26),
+                    child: Icon(Icons.search, color: Colors.white, size: 26),
                   ),
                 ),
                 TabButton(

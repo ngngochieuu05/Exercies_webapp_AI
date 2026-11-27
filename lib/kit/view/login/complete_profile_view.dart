@@ -197,7 +197,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                             child: Text(
                               context.l10n.kitAuthKg,
                               style:
-                                  TextStyle(color: TColor.white, fontSize: 12),
+                                  TextStyle(color: Colors.white, fontSize: 12),
                             ),
                           )
                         ],
@@ -231,7 +231,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                             child: Text(
                               context.l10n.kitAuthCm,
                               style:
-                                  TextStyle(color: TColor.white, fontSize: 12),
+                                  TextStyle(color: Colors.white, fontSize: 12),
                             ),
                           )
                         ],

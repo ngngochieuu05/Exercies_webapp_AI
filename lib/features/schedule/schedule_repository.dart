@@ -7,7 +7,7 @@ class ScheduleItem {
   final String difficulty; // 'easy' | 'medium' | 'hard'
   final DateTime at;
   final int sets, reps;
-  final bool done;
+  final bool done, remind; // remind: có thông báo nhắc lúc [at]
 
   const ScheduleItem({
     required this.id,
@@ -18,9 +18,10 @@ class ScheduleItem {
     this.reps = 12,
     this.difficulty = 'easy',
     this.done = false,
+    this.remind = false,
   });
 
-  ScheduleItem copyWith({bool? done}) => ScheduleItem(
+  ScheduleItem copyWith({bool? done, bool? remind}) => ScheduleItem(
         id: id,
         exerciseId: exerciseId,
         exerciseName: exerciseName,
@@ -29,6 +30,7 @@ class ScheduleItem {
         reps: reps,
         difficulty: difficulty,
         done: done ?? this.done,
+        remind: remind ?? this.remind,
       );
 
   factory ScheduleItem.fromJson(Map<String, dynamic> j) => ScheduleItem(
@@ -40,6 +42,7 @@ class ScheduleItem {
         reps: (j['reps'] as num?)?.toInt() ?? 12,
         difficulty: '${j['difficulty'] ?? 'easy'}',
         done: j['done'] == true,
+        remind: j['remind'] == true,
       );
 
   Map<String, dynamic> toJson() => {
@@ -51,6 +54,7 @@ class ScheduleItem {
         'reps': reps,
         'difficulty': difficulty,
         'done': done,
+        'remind': remind,
       };
 }
 
@@ -77,6 +81,10 @@ class ScheduleRepository {
       .setString(_key, jsonEncode([for (final i in l) i.toJson()]));
 
   Future<void> add(ScheduleItem item) async => _save([...await all(), item]);
+
+  /// Thay mục cùng id (sửa lịch).
+  Future<void> update(ScheduleItem item) async =>
+      _save([for (final i in await all()) i.id == item.id ? item : i]);
 
   Future<void> toggleDone(String id) async =>
       _save([for (final i in await all()) i.id == id ? i.copyWith(done: !i.done) : i]);

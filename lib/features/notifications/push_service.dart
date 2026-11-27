@@ -24,8 +24,36 @@ class PushService {
     importance: Importance.high,
   );
 
+  static Future<FlutterLocalNotificationsPlugin>? _localReady;
+
+  /// Khởi tạo thông báo cục bộ một lần (dùng chung cho push và nhắc lịch); không cần Firebase.
+  static Future<FlutterLocalNotificationsPlugin> local() => _localReady ??= _initLocal().catchError((Object e) {
+        _localReady = null; // lỗi thì lần sau thử lại
+        throw e;
+      });
+
+  static Future<FlutterLocalNotificationsPlugin> _initLocal() async {
+    await _local.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      ),
+      onDidReceiveNotificationResponse: (_) => tapped.value++,
+    );
+    await _local
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(_channel);
+    return _local;
+  }
+
   /// Chịu lỗi: nếu chưa có google-services.json thì Firebase.initializeApp ném lỗi và app vẫn chạy.
   static Future<void> init() async {
+    try {
+      await local();
+    } catch (e) {
+      debugPrint('Không khởi tạo được thông báo cục bộ: $e');
+    }
     try {
       await Firebase.initializeApp();
     } catch (e) {
@@ -34,17 +62,6 @@ class PushService {
     }
     try {
       FirebaseMessaging.onBackgroundMessage(firebaseBackgroundHandler);
-      await _local.initialize(
-        settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        ),
-        onDidReceiveNotificationResponse: (_) => tapped.value++,
-      );
-      await _local
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.createNotificationChannel(_channel);
 
       final fm = FirebaseMessaging.instance;
       await fm.requestPermission(); // Android 13+: POST_NOTIFICATIONS

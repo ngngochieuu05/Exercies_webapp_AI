@@ -31,7 +31,7 @@ class TabButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(24)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Image.asset(icon,
-              width: 24, height: 24, fit: BoxFit.contain, color: isActive ? TColor.white : TColor.gray),
+              width: 24, height: 24, fit: BoxFit.contain, color: isActive ? Colors.white : TColor.gray),
           AnimatedSize(
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeOut,
@@ -40,7 +40,7 @@ class TabButton extends StatelessWidget {
                     padding: const EdgeInsets.only(left: 6),
                     child: Text(label,
                         style: TextStyle(
-                            color: TColor.white,
+                            color: Colors.white,
                             fontSize: 12,
                             fontWeight: FontWeight.w600)),
                   )
