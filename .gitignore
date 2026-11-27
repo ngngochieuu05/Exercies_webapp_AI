@@ -71,3 +71,6 @@ GoogleService-Info.plist
 *.err
 backend_run.*
 run_app.*
+
+# Khoa Supabase cho Flutter (--dart-define-from-file)
+app_config.json

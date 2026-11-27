@@ -18,6 +18,8 @@ Sao chep `.env.example` thanh `.env` va dien gia tri:
 | SUPABASE_DB_URL | JDBC URL Session pooler |
 | SUPABASE_DB_USER | `postgres.<project-ref>` |
 | SUPABASE_DB_PASSWORD | mat khau database |
+| SUPABASE_URL | `https://<project-ref>.supabase.co` - backend xac thuc access token Supabase Auth qua JWKS (`/auth/v1/.well-known/jwks.json`) |
+| SUPABASE_JWT_SECRET | (tuy chon) JWT secret cu (HS256) cho project Supabase dung legacy key |
 | FIREBASE_CREDENTIALS_PATH | duong dan service account JSON |
 | PORT | 8080 |
 

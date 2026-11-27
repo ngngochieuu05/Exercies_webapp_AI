@@ -1439,4 +1439,242 @@ class AppLocalizationsVi extends AppLocalizations {
   String progDetailInfo(int count, int mins) {
     return '$count bài | $mins phút';
   }
+
+  @override
+  String get profName => 'Tên hiển thị';
+
+  @override
+  String get profGender => 'Giới tính';
+
+  @override
+  String get profMale => 'Nam';
+
+  @override
+  String get profFemale => 'Nữ';
+
+  @override
+  String get profOther => 'Khác';
+
+  @override
+  String get profBirthYear => 'Năm sinh';
+
+  @override
+  String get profGoal => 'Mục tiêu';
+
+  @override
+  String get profGoalLose => 'Giảm mỡ';
+
+  @override
+  String get profGoalMuscle => 'Tăng cơ';
+
+  @override
+  String get profGoalFit => 'Giữ dáng';
+
+  @override
+  String get profErrHeight => 'Chiều cao phải từ 50 đến 250 cm';
+
+  @override
+  String get profErrWeight => 'Cân nặng phải từ 20 đến 400 kg';
+
+  @override
+  String get profErrYear => 'Năm sinh không hợp lệ';
+
+  @override
+  String get profSaved => 'Đã lưu hồ sơ';
+
+  @override
+  String get profLoadFailed =>
+      'Không tải được dữ liệu. Backend có đang chạy không?';
+
+  @override
+  String get profRetry => 'Thử lại';
+
+  @override
+  String get profNoHistory => 'Chưa có buổi tập nào';
+
+  @override
+  String get profCopy => 'Sao chép';
+
+  @override
+  String get profCopied => 'Đã sao chép';
+
+  @override
+  String get profCancel => 'Hủy';
+
+  @override
+  String get profConfirm => 'Xác nhận';
+
+  @override
+  String get profContactIntro => 'Có thắc mắc hoặc góp ý? Liên hệ:';
+
+  @override
+  String get profNotSet => 'Chưa đặt';
+
+  @override
+  String get profNoName => 'Tên của bạn';
+
+  @override
+  String profBmi(String value) {
+    return 'BMI $value';
+  }
+
+  @override
+  String get achFirst => 'Buổi tập đầu tiên';
+
+  @override
+  String get achFirstDesc => 'Ghi lại buổi tập đầu tiên';
+
+  @override
+  String get achTen => '10 buổi tập';
+
+  @override
+  String get achTenDesc => 'Ghi lại 10 buổi tập';
+
+  @override
+  String get achReps100 => '100 lần tập';
+
+  @override
+  String get achReps100Desc => 'Đạt tổng 100 lần tập';
+
+  @override
+  String get achReps1000 => '1000 lần tập';
+
+  @override
+  String get achReps1000Desc => 'Đạt tổng 1000 lần tập';
+
+  @override
+  String get achStreak3 => 'Chuỗi 3 ngày';
+
+  @override
+  String get achStreak3Desc => 'Tập 3 ngày liên tiếp';
+
+  @override
+  String get achStreak7 => 'Chuỗi 7 ngày';
+
+  @override
+  String get achStreak7Desc => 'Tập 7 ngày liên tiếp';
+
+  @override
+  String get privDataTitle => 'Dữ liệu của bạn';
+
+  @override
+  String get privDataBody =>
+      'Hồ sơ và lịch tập được lưu trên máy. Nhật ký tập và bản sao lưu hồ sơ được gửi lên máy chủ riêng của ứng dụng.';
+
+  @override
+  String get privCameraTitle => 'Camera';
+
+  @override
+  String get privCameraBody =>
+      'Kiểm tra động tác chạy ngay trên máy. Hình từ camera không được tải lên hay lưu lại.';
+
+  @override
+  String get privNotifTitle => 'Thông báo';
+
+  @override
+  String get privNotifBody =>
+      'Nhắc tập được gửi qua Firebase Cloud Messaging. Bạn có thể tắt bất cứ lúc nào trong Hồ sơ.';
+
+  @override
+  String get privDeleteTitle => 'Xóa dữ liệu';
+
+  @override
+  String get privDeleteBody =>
+      'Dùng mục Cài đặt để xóa hồ sơ và lịch tập lưu trên máy.';
+
+  @override
+  String get setClearSchedule => 'Xóa lịch tập';
+
+  @override
+  String get setClearScheduleDesc => 'Xóa toàn bộ lịch tập trên máy này.';
+
+  @override
+  String get setClearProfile => 'Xóa hồ sơ';
+
+  @override
+  String get setClearProfileDesc => 'Xóa hồ sơ lưu trên máy này.';
+
+  @override
+  String get setDone => 'Đã xong';
+
+  @override
+  String get setAbout => 'Giới thiệu';
+
+  @override
+  String get homeBmiUnder => 'Bạn đang thiếu cân';
+
+  @override
+  String get homeBmiOver => 'Bạn đang thừa cân';
+
+  @override
+  String get homeBmiObese => 'Bạn đang béo phì';
+
+  @override
+  String get homeBmiNone => 'Nhập chiều cao và cân nặng';
+
+  @override
+  String get poseSwitchCamera => 'Đổi camera';
+
+  @override
+  String get authGuest => 'Dùng thử không cần tài khoản';
+
+  @override
+  String get authNotConfigured =>
+      'Bản này chưa cấu hình đăng nhập (thiếu khóa Supabase). Bạn có thể dùng thử dạng khách.';
+
+  @override
+  String get authInvalidCredentials => 'Sai email hoặc mật khẩu';
+
+  @override
+  String get authEmailTaken => 'Email này đã được đăng ký';
+
+  @override
+  String get authConfirmEmail =>
+      'Hãy mở email để xác nhận tài khoản, sau đó đăng nhập';
+
+  @override
+  String get authNetwork => 'Không kết nối được máy chủ. Kiểm tra mạng.';
+
+  @override
+  String get authFailed => 'Có lỗi xảy ra. Vui lòng thử lại.';
+
+  @override
+  String get authFillAll => 'Vui lòng nhập đủ thông tin';
+
+  @override
+  String get authInvalidEmail => 'Email không hợp lệ';
+
+  @override
+  String get authPasswordShort => 'Mật khẩu cần ít nhất 6 ký tự';
+
+  @override
+  String get authAcceptTerms => 'Vui lòng đồng ý điều khoản để tiếp tục';
+
+  @override
+  String authWelcomeName(String name) {
+    return 'Chào mừng, $name';
+  }
+
+  @override
+  String get setAccount => 'Tài khoản';
+
+  @override
+  String get setGuestAccount => 'Khách (dữ liệu chỉ lưu trên máy)';
+
+  @override
+  String get setSignOut => 'Đăng xuất';
+
+  @override
+  String get setSignOutDesc =>
+      'Bạn sẽ cần đăng nhập lại để xem dữ liệu của mình.';
+
+  @override
+  String get setLeaveGuest => 'Thoát chế độ khách';
+
+  @override
+  String get setLeaveGuestDesc =>
+      'Quay về màn đăng ký/đăng nhập. Dữ liệu khách vẫn giữ trên máy, dùng thử lại sẽ thấy; không tự chuyển sang tài khoản.';
+
+  @override
+  String get authWelcome => 'Chào mừng bạn!';
 }

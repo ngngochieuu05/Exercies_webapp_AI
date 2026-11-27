@@ -7,6 +7,11 @@ import '../../common_widget/setting_row.dart';
 import '../../common_widget/title_subtitle_cell.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 
+import '../../../data/user_profile.dart';
+import '../../../features/notifications/push_service.dart';
+import '../home/activity_tracker_view.dart';
+import 'profile_pages.dart';
+
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key});
 
@@ -15,7 +20,32 @@ class ProfileView extends StatefulWidget {
 }
 
 class _ProfileViewState extends State<ProfileView> {
-  bool positive = false;
+  void _go(Widget w) => Navigator.push(context, MaterialPageRoute(builder: (_) => w));
+
+  Widget _page(String tag) => switch (tag) {
+        '1' => const EditProfileView(),
+        '2' => const AchievementsView(),
+        '3' => const ActivityHistoryView(),
+        '4' => const ActivityTrackerView(),
+        '5' => const ContactView(),
+        '6' => const PrivacyView(),
+        _ => const SettingsView(),
+      };
+
+  Future<void> _setNotif(UserProfile p, bool on) async {
+    await ProfileStore.save(p.copyWith(notifications: on));
+    await PushService.setEnabled(on);
+  }
+
+  String _goalLabel(String g) {
+    final l = context.l10n;
+    return switch (g) {
+      'lose_fat' => l.profGoalLose,
+      'build_muscle' => l.profGoalMuscle,
+      'stay_fit' => l.profGoalFit,
+      _ => l.profNotSet,
+    };
+  }
 
   List get accountArr => [
     {"image": "assets/kit/img/p_personal.png", "name": context.l10n.kitProfilePersonal, "tag": "1"},
@@ -38,7 +68,14 @@ class _ProfileViewState extends State<ProfileView> {
     {"image": "assets/kit/img/p_setting.png", "name": context.l10n.kitProfileSetting, "tag": "7"},
   ];
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<UserProfile>(
+        valueListenable: ProfileStore.profile,
+        builder: (context, p, _) => _build(context, p),
+      );
+
+  Widget _build(BuildContext context, UserProfile p) {
+    final age = p.ageAt(DateTime.now());
+    String num(double? v, String unit) => v == null ? '-' : '${v == v.roundToDouble() ? v.round() : v}$unit';
     return Scaffold(
       appBar: AppBar(
         backgroundColor: TColor.white,
@@ -52,7 +89,7 @@ class _ProfileViewState extends State<ProfileView> {
         ),
         actions: [
           InkWell(
-            onTap: () {},
+            onTap: () => _go(const SettingsView()),
             child: Container(
               margin: const EdgeInsets.all(8),
               height: 40,
@@ -97,7 +134,7 @@ class _ProfileViewState extends State<ProfileView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Stefani Wong",
+                          p.name.isEmpty ? context.l10n.profNoName : p.name,
                           style: TextStyle(
                             color: TColor.black,
                             fontSize: 14,
@@ -105,7 +142,7 @@ class _ProfileViewState extends State<ProfileView> {
                           ),
                         ),
                         Text(
-                          context.l10n.kitProfileProgram,
+                          _goalLabel(p.goal) + (p.bmi == null ? '' : '  -  ${context.l10n.profBmi(p.bmi!.toStringAsFixed(1))}'),
                           style: TextStyle(
                             color: TColor.gray,
                             fontSize: 12,
@@ -122,15 +159,8 @@ class _ProfileViewState extends State<ProfileView> {
                       type: RoundButtonType.bgGradient,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
-                      onPressed: () {
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //     builder: (context) => const ActivityTrackerView(),
-                        //   ),
-                        // );
-                      },
-                    ),
+                      onPressed: () => _go(const EditProfileView()),
+                                        ),
                   )
                 ],
               ),
@@ -141,7 +171,7 @@ class _ProfileViewState extends State<ProfileView> {
                 children: [
                   Expanded(
                     child: TitleSubtitleCell(
-                      title: "180cm",
+                      title: num(p.heightCm, "cm"),
                       subtitle: context.l10n.kitProfileHeight,
                     ),
                   ),
@@ -150,7 +180,7 @@ class _ProfileViewState extends State<ProfileView> {
                   ),
                   Expanded(
                     child: TitleSubtitleCell(
-                      title: "65kg",
+                      title: num(p.weightKg, "kg"),
                       subtitle: context.l10n.kitProfileWeight,
                     ),
                   ),
@@ -159,7 +189,7 @@ class _ProfileViewState extends State<ProfileView> {
                   ),
                   Expanded(
                     child: TitleSubtitleCell(
-                      title: "22yo",
+                      title: age == null ? "-" : "$age",
                       subtitle: context.l10n.kitProfileAge,
                     ),
                   ),
@@ -200,7 +230,7 @@ class _ProfileViewState extends State<ProfileView> {
                         return SettingRow(
                           icon: iObj["image"].toString(),
                           title: iObj["name"].toString(),
-                          onPressed: () {},
+                          onPressed: () => _go(_page(iObj["tag"].toString())),
                         );
                       },
                     )
@@ -253,19 +283,19 @@ class _ProfileViewState extends State<ProfileView> {
                               ),
                             ),
                             CustomAnimatedToggleSwitch<bool>(
-                              current: positive,
+                              current: p.notifications,
                               values: [false, true],
                               dif: 0.0,
                               indicatorSize: Size.square(30.0),
                               animationDuration:
                                   const Duration(milliseconds: 200),
                               animationCurve: Curves.linear,
-                              onChanged: (b) => setState(() => positive = b),
+                              onChanged: (b) => _setNotif(p, b),
                               iconBuilder: (context, local, global) {
                                 return const SizedBox();
                               },
                               defaultCursor: SystemMouseCursors.click,
-                              onTap: () => setState(() => positive = !positive),
+                              onTap: () => _setNotif(p, !p.notifications),
                               iconsTappable: false,
                               wrapperBuilder: (context, global, child) {
                                 return Stack(
@@ -350,43 +380,10 @@ class _ProfileViewState extends State<ProfileView> {
                         return SettingRow(
                           icon: iObj["image"].toString(),
                           title: iObj["name"].toString(),
-                          onPressed: () {
-                          },
+                          onPressed: () => _go(_page(iObj["tag"].toString())),
                         );
                       },
                     ),
-                    ValueListenableBuilder<Locale?>(
-                      valueListenable: localeMode,
-                      builder: (context, loc, _) => SettingRow(
-                        icon: "assets/kit/img/p_setting.png",
-                        title:
-                            "${context.l10n.kitProfileLanguage}: ${switch (loc?.languageCode) {
-                          'vi' => context.l10n.kitProfileLangVi,
-                          'en' => context.l10n.kitProfileLangEn,
-                          _ => context.l10n.kitProfileLangSystem,
-                        }}",
-                        onPressed: () => showDialog<void>(
-                          context: context,
-                          builder: (ctx) => SimpleDialog(
-                            title: Text(ctx.l10n.kitProfileLanguage),
-                            children: [
-                              for (final (code, label) in [
-                                (null, ctx.l10n.kitProfileLangSystem),
-                                ('vi', ctx.l10n.kitProfileLangVi),
-                                ('en', ctx.l10n.kitProfileLangEn),
-                              ])
-                                SimpleDialogOption(
-                                  onPressed: () {
-                                    setLocaleMode(code == null ? null : Locale(code));
-                                    Navigator.pop(ctx);
-                                  },
-                                  child: Text(label),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    )
                   ],
                 ),
               )

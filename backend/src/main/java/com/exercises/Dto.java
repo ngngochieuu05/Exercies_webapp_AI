@@ -26,6 +26,16 @@ public final class Dto {
                                 @Min(0) int reps, @Min(0) int sets,
                                 @JsonProperty("duration_sec") @Min(0) int durationSec) {}
 
+    /** user_id is only used in guest mode; with a Bearer token the token's sub wins. */
+    public record ProfileUpsert(@JsonProperty("user_id") String userId,
+                                @JsonProperty("display_name") String displayName,
+                                String gender,
+                                @JsonProperty("birth_year") Integer birthYear,
+                                @JsonProperty("height_cm") Double heightCm,
+                                @JsonProperty("weight_kg") Double weightKg,
+                                String goal,
+                                @JsonProperty("notifications_enabled") Boolean notificationsEnabled) {}
+
     public record NotificationSend(@NotBlank String title, @NotBlank String body, String token, String topic) {}
 
     @JsonInclude(JsonInclude.Include.NON_NULL)

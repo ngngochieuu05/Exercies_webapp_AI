@@ -1,3 +1,4 @@
+import 'data/session.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/locale_mode.dart';
@@ -11,6 +12,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await loadThemeMode();
   await loadLocaleMode();
+  await Session.init(); // nạp phiên đăng nhập + hồ sơ của user hiện tại
   runApp(const FitApp());
   PushService.init(); // không chặn khởi động; tự bỏ qua nếu chưa cấu hình Firebase
 }

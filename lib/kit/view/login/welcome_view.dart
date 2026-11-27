@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
 import '../../common_widget/round_button.dart';
-import '../main_tab/main_tab_view.dart';
+import '../../../data/user_profile.dart';
 
 class WelcomeView extends StatefulWidget {
   const WelcomeView({super.key});
@@ -39,7 +39,9 @@ SizedBox(
                 height: media.width * 0.1,
               ),
               Text(
-                context.l10n.kitAuthWelcomeName,
+                ProfileStore.profile.value.name.isEmpty
+                    ? context.l10n.authWelcome
+                    : context.l10n.authWelcomeName(ProfileStore.profile.value.name),
                 style: TextStyle(
                     color: TColor.black,
                     fontSize: 20,
@@ -54,12 +56,7 @@ SizedBox(
 
                RoundButton(
                   title: context.l10n.kitAuthGoHome,
-                  onPressed: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const MainTabView()));
-                  }),
+                  onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst)),
                
             ],
           ),

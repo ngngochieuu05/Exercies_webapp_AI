@@ -59,6 +59,7 @@ dependencies:
   intl: any
   calendar_agenda:
     path: packages/calendar_agenda
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:

@@ -7,13 +7,21 @@ import '../core/config.dart';
 import '../core/locale_mode.dart';
 import 'exercise.dart';
 import 'notification_item.dart';
+import 'session.dart';
 import 'workout_log.dart';
 
 class ApiService {
-  static const _h = {'Content-Type': 'application/json; charset=utf-8'};
+  /// Header chung; có token Supabase thì gửi kèm để backend lấy user id từ token.
+  static Map<String, String> get _h {
+    final t = Session.accessToken;
+    return {'Content-Type': 'application/json; charset=utf-8', if (t != null) 'Authorization': 'Bearer $t'};
+  }
+
+  /// user id gửi cho backend (khách: guest-...; tài khoản: backend dùng `sub` trong token).
+  static String get _uid => Session.userId ?? 'local';
 
   static Future<dynamic> _get(String path) async {
-    final r = await http.get(Uri.parse('$apiBaseUrl$path')).timeout(const Duration(seconds: 15));
+    final r = await http.get(Uri.parse('$apiBaseUrl$path'), headers: _h).timeout(const Duration(seconds: 15));
     if (r.statusCode != 200) throw Exception('HTTP ${r.statusCode}');
     return jsonDecode(utf8.decode(r.bodyBytes));
   }
@@ -56,16 +64,34 @@ class ApiService {
   }
 
   static Future<void> registerDevice(String token) =>
-      _post('/devices/register', {'fcm_token': token, 'platform': 'android'});
+      _post('/devices/register', {'fcm_token': token, 'platform': 'android', 'user_id': Session.userId});
 
   static Future<void> postWorkout(String exerciseId, {int reps = 12, int sets = 3, int durationSec = 0}) =>
-      _post('/workouts', {'user_id': 'local', 'exercise_id': exerciseId, 'reps': reps, 'sets': sets, 'duration_sec': durationSec});
+      _post('/workouts', {'user_id': _uid, 'exercise_id': exerciseId, 'reps': reps, 'sets': sets, 'duration_sec': durationSec});
 
   /// Lịch sử tập của một user_id (backend bắt buộc tham số này).
-  static Future<List<WorkoutLog>> getWorkouts({String userId = 'local'}) async => [
-        for (final e in await _get('/workouts?user_id=${Uri.encodeQueryComponent(userId)}') as List)
+  static Future<List<WorkoutLog>> getWorkouts() async => [
+        for (final e in await _get('/workouts?user_id=${Uri.encodeQueryComponent(_uid)}') as List)
           WorkoutLog.fromJson(e as Map<String, dynamic>)
       ];
+
+  /// Sao lưu hồ sơ (upsert theo user_id).
+  static Future<void> putProfile(Map<String, dynamic> p) async {
+    final r = await http
+        .put(Uri.parse('$apiBaseUrl/profile'), headers: _h, body: jsonEncode({'user_id': _uid, ...p}))
+        .timeout(const Duration(seconds: 15));
+    if (r.statusCode >= 300) throw Exception('HTTP ${r.statusCode}');
+  }
+
+  /// Hồ sơ trên server; null nếu chưa có (404).
+  static Future<Map<String, dynamic>?> getProfile() async {
+    final r = await http
+        .get(Uri.parse('$apiBaseUrl/profile?user_id=${Uri.encodeQueryComponent(_uid)}'), headers: _h)
+        .timeout(const Duration(seconds: 15));
+    if (r.statusCode == 404) return null;
+    if (r.statusCode != 200) throw Exception('HTTP ${r.statusCode}');
+    return jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+  }
 
   /// Thông báo đã gửi (backend cũ có thể trả 404 -> ném lỗi, UI hiện trạng thái trống).
   static Future<List<NotificationItem>> getNotifications({int limit = 50}) async => [

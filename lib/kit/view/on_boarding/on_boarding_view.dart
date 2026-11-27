@@ -1,7 +1,8 @@
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common_widget/on_boarding_page.dart';
-import 'package:exercies_app_vlm/kit/view/login/signup_view.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../data/session.dart';
 
 import '../../common/colo_extension.dart';
 
@@ -111,8 +112,10 @@ class _OnBoardingViewState extends State<OnBoardingView> {
           
                       }else{
                         // Open Welcome Screen
-                        print("Open Welcome Screen");
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => const SignUpView() ));
+                        // Xong phần giới thiệu: AuthGate chuyển màn gốc sang Đăng ký.
+                        Session.finishIntro().then((_) {
+                          if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+                        });
                       }
                       
                   },),

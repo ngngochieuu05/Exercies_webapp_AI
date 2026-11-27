@@ -1,0 +1,18 @@
+{
+ "homeBmiUnder": {
+  "en": "You are underweight",
+  "vi": "Bạn đang thiếu cân"
+ },
+ "homeBmiOver": {
+  "en": "You are overweight",
+  "vi": "Bạn đang thừa cân"
+ },
+ "homeBmiObese": {
+  "en": "You are obese",
+  "vi": "Bạn đang béo phì"
+ },
+ "homeBmiNone": {
+  "en": "Add your height and weight",
+  "vi": "Nhập chiều cao và cân nặng"
+ }
+}

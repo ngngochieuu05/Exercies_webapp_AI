@@ -2,7 +2,7 @@ import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/locale_mode.dart';
-import '../../ui/ui.dart';
+import '../../kit/common_widget/round_button.dart';
 import 'pose_detector.dart';
 import 'pose_models.dart';
 import 'pose_painter.dart';
@@ -33,6 +33,7 @@ class _PoseScreenState extends State<PoseScreen> {
   Detection? _det;
   int _w = 1, _h = 1, _sets = 0, _doneReps = 0;
   bool _busy = false;
+  double _ms = 0; // thời gian xử lý mỗi khung (làm mượt), hiện trên HUD để đo hiệu năng
   String? _error;
   DateTime? _start;
 
@@ -42,40 +43,83 @@ class _PoseScreenState extends State<PoseScreen> {
     _init();
   }
 
+  List<CameraDescription> _cams = [];
+  int _camIdx = 0;
+  bool _switching = false;
+
+  bool get _front => _cams.isNotEmpty && _cams[_camIdx].lensDirection == CameraLensDirection.front;
+
   Future<void> _init() async {
     try {
-      final cams = await availableCameras();
-      final cam = cams.firstWhere(
-        (c) => c.lensDirection == CameraLensDirection.back,
-        orElse: () => cams.first,
-      );
-      final ctrl = CameraController(
-        cam,
-        ResolutionPreset.medium,
-        enableAudio: false,
-        imageFormatGroup: ImageFormatGroup.yuv420,
-      );
-      await Future.wait([_detector.load(), ctrl.initialize()]);
-      if (!mounted) {
-        await ctrl.dispose();
-        return;
-      }
-      _cam = ctrl;
-      _start = DateTime.now();
-      await ctrl.startImageStream(
-        (img) => _onFrame(img, cam.sensorOrientation),
-      );
-      setState(() {});
+      _cams = await availableCameras();
+      _camIdx = _cams.indexWhere((c) => c.lensDirection == CameraLensDirection.back);
+      if (_camIdx < 0) _camIdx = 0;
+      await _detector.load();
+      await _openCamera();
     } catch (e) {
       if (mounted) setState(() => _error = '$e');
     }
   }
 
+  /// Mở camera `_cams[_camIdx]` (đóng camera hiện tại nếu có).
+  Future<void> _openCamera() async {
+    final old = _cam;
+    _cam = null;
+    if (mounted) setState(() {});
+    try {
+      await old?.stopImageStream();
+    } catch (_) {}
+    await old?.dispose();
+    final cam = _cams[_camIdx];
+    final ctrl = CameraController(
+      cam,
+      ResolutionPreset.medium,
+      enableAudio: false,
+      imageFormatGroup: ImageFormatGroup.yuv420,
+    );
+    await ctrl.initialize();
+    if (!mounted) {
+      await ctrl.dispose();
+      return;
+    }
+    _cam = ctrl;
+    _start ??= DateTime.now();
+    _det = null;
+    _w = _h = 1;
+    _counter.reset();
+    await ctrl.startImageStream((img) => _onFrame(img, cam.sensorOrientation));
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _switchCamera() async {
+    if (_switching || _cams.length < 2) return;
+    _switching = true;
+    try {
+      _camIdx = (_camIdx + 1) % _cams.length;
+      await _openCamera();
+    } catch (e) {
+      if (mounted) setState(() => _error = '$e');
+    } finally {
+      _switching = false;
+    }
+  }
+
+  /// Tỉ lệ khung hiển thị (rộng/cao, dọc màn hình). `previewSize` có thể còn null lúc dựng đầu tiên
+  /// (CameraValue.aspectRatio dùng `!` sẽ ném lỗi), nên tự kiểm tra và rơi về 3:4.
+  double _previewAspect(CameraController cam) {
+    if (_w > 1 && _h > 1) return _w / _h;
+    final ps = cam.value.previewSize;
+    if (ps != null && ps.width > 0 && ps.height > 0) return ps.height / ps.width;
+    return 3 / 4;
+  }
+
   Future<void> _onFrame(CameraImage img, int rotation) async {
     if (_busy) return; // bỏ frame khi đang suy luận
     _busy = true;
+    final sw = Stopwatch()..start();
     try {
       final (det, w, h) = await _detector.detect(img, rotation);
+      _ms = _ms == 0 ? sw.elapsedMilliseconds.toDouble() : _ms * 0.8 + sw.elapsedMilliseconds * 0.2;
       if (!mounted) return;
       setState(() {
         _det = det;
@@ -142,13 +186,13 @@ class _PoseScreenState extends State<PoseScreen> {
           Expanded(
             child: Center(
               child: AspectRatio(
-                aspectRatio: _w == 1 ? 1 / cam.value.aspectRatio : _w / _h,
+                aspectRatio: _previewAspect(cam),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
                     CameraPreview(cam),
                     CustomPaint(
-                      painter: PosePainter(_det, _w.toDouble(), _h.toDouble()),
+                      painter: PosePainter(_det, _w.toDouble(), _h.toDouble(), mirror: _front),
                     ),
                   ],
                 ),
@@ -160,7 +204,8 @@ class _PoseScreenState extends State<PoseScreen> {
             child: Column(
               children: [
                 Text(
-                  l.poseHud(_counter.reps, _counter.badReps, _sets, '${_counter.angle?.round() ?? "-"}'),
+                  '${l.poseHud(_counter.reps, _counter.badReps, _sets, '${_counter.angle?.round() ?? "-"}')}\n${_ms.round()} ms [pre ${_detector.msPre} / run ${_detector.msRun} / out ${_detector.msOut}] (~${_ms > 0 ? (1000 / _ms).toStringAsFixed(1) : "-"} FPS)',
+                  textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: cs.primary,
                     fontWeight: FontWeight.w700,
@@ -181,10 +226,11 @@ class _PoseScreenState extends State<PoseScreen> {
                       child: Text(l.endSet),
                     ),
                     const SizedBox(width: 12),
-                    GradientButton(
-                      onPressed: _submit,
-                      icon: Icons.send,
-                      child: Text(l.submitResult),
+                    // Màn này chạy trong theme của kit (không có FitColors) nên dùng RoundButton của kit.
+                    SizedBox(
+                      width: 190,
+                      height: 44,
+                      child: RoundButton(title: l.submitResult, onPressed: _submit),
                     ),
                   ],
                 ),
@@ -195,7 +241,17 @@ class _PoseScreenState extends State<PoseScreen> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: Text(rule.displayLabel)),
+      appBar: AppBar(
+        title: Text(rule.displayLabel),
+        actions: [
+          if (_cams.length > 1)
+            IconButton(
+              icon: const Icon(Icons.cameraswitch_outlined),
+              tooltip: l.poseSwitchCamera,
+              onPressed: _switchCamera,
+            ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(

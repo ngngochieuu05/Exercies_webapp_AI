@@ -10,6 +10,9 @@ class PoseDetector {
   OrtSession? _session;
   static const asset = 'assets/models/yolov8n-pose.onnx';
 
+  /// Thời gian (ms) của lần detect gần nhất theo từng bước: tiền xử lý, chạy model, đọc kết quả + giải mã. Để đo hiệu năng.
+  int msPre = 0, msRun = 0, msOut = 0;
+
   Future<void> load() async =>
       _session = await OnnxRuntime().createSessionFromAsset(asset);
 
@@ -24,6 +27,7 @@ class PoseDetector {
         ys = y.bytesPerRow,
         uvs = u.bytesPerRow,
         uvp = u.bytesPerPixel ?? 1;
+    final sw = Stopwatch()..start();
     final input = await Isolate.run(
       () => yuvToLetterboxCHW(yb, ub, v, w, h, ys, uvs, uvp, rotation),
     );
@@ -34,13 +38,18 @@ class PoseDetector {
       kInputSize,
       kInputSize,
     ]);
+    msPre = sw.elapsedMilliseconds;
+    sw.reset();
     final outs = await _session!.run({'images': tensor});
+    msRun = sw.elapsedMilliseconds;
+    sw.reset();
     final raw = await outs.values.first.asFlattenedList();
     await tensor.dispose();
     for (final o in outs.values) {
       await o.dispose();
     }
     final dets = decodeOutput(raw.cast<num>(), Letterbox(uw, uh));
+    msOut = sw.elapsedMilliseconds;
     return (dets.isEmpty ? null : dets.first, uw, uh);
   }
 }

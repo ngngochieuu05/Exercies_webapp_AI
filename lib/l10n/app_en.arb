@@ -781,5 +781,94 @@
         "type": "int"
       }
     }
-  }
+  },
+  "profName": "Name",
+  "profGender": "Gender",
+  "profMale": "Male",
+  "profFemale": "Female",
+  "profOther": "Other",
+  "profBirthYear": "Birth year",
+  "profGoal": "Goal",
+  "profGoalLose": "Lose fat",
+  "profGoalMuscle": "Build muscle",
+  "profGoalFit": "Stay fit",
+  "profErrHeight": "Height must be 50-250 cm",
+  "profErrWeight": "Weight must be 20-400 kg",
+  "profErrYear": "Birth year is not valid",
+  "profSaved": "Profile saved",
+  "profLoadFailed": "Could not load data. Is the backend running?",
+  "profRetry": "Retry",
+  "profNoHistory": "No workouts yet",
+  "profCopy": "Copy",
+  "profCopied": "Copied",
+  "profCancel": "Cancel",
+  "profConfirm": "Confirm",
+  "profContactIntro": "Questions or feedback? Reach out:",
+  "profNotSet": "Not set",
+  "profNoName": "Your name",
+  "profBmi": "BMI {value}",
+  "@profBmi": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "achFirst": "First workout",
+  "achFirstDesc": "Log your first workout",
+  "achTen": "10 workouts",
+  "achTenDesc": "Log 10 workouts",
+  "achReps100": "100 reps",
+  "achReps100Desc": "Reach 100 total reps",
+  "achReps1000": "1000 reps",
+  "achReps1000Desc": "Reach 1000 total reps",
+  "achStreak3": "3-day streak",
+  "achStreak3Desc": "Work out 3 days in a row",
+  "achStreak7": "7-day streak",
+  "achStreak7Desc": "Work out 7 days in a row",
+  "privDataTitle": "Your data",
+  "privDataBody": "Your profile and schedule are stored on this device. Workout logs and a profile backup are sent to this app's own server.",
+  "privCameraTitle": "Camera",
+  "privCameraBody": "Pose checking runs on the device. Camera frames are never uploaded or saved.",
+  "privNotifTitle": "Notifications",
+  "privNotifBody": "Reminders are sent through Firebase Cloud Messaging. You can turn them off in Profile at any time.",
+  "privDeleteTitle": "Deleting data",
+  "privDeleteBody": "Use Setting to clear the profile and schedule stored on this device.",
+  "setClearSchedule": "Clear workout schedule",
+  "setClearScheduleDesc": "Removes all scheduled workouts on this device.",
+  "setClearProfile": "Clear profile",
+  "setClearProfileDesc": "Removes the profile stored on this device.",
+  "setDone": "Done",
+  "setAbout": "About",
+  "homeBmiUnder": "You are underweight",
+  "homeBmiOver": "You are overweight",
+  "homeBmiObese": "You are obese",
+  "homeBmiNone": "Add your height and weight",
+  "poseSwitchCamera": "Switch camera",
+  "authGuest": "Try without an account",
+  "authNotConfigured": "Sign-in is not set up in this build (missing Supabase keys). You can try as a guest.",
+  "authInvalidCredentials": "Wrong email or password",
+  "authEmailTaken": "This email is already registered",
+  "authConfirmEmail": "Check your inbox to confirm your email, then sign in",
+  "authNetwork": "Cannot reach the server. Check your connection.",
+  "authFailed": "Something went wrong. Please try again.",
+  "authFillAll": "Please fill in all fields",
+  "authInvalidEmail": "Email is not valid",
+  "authPasswordShort": "Password must be at least 6 characters",
+  "authAcceptTerms": "Please accept the terms to continue",
+  "authWelcomeName": "Welcome, {name}",
+  "@authWelcomeName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setAccount": "Account",
+  "setGuestAccount": "Guest (data stays on this device)",
+  "setSignOut": "Sign out",
+  "setSignOutDesc": "You will need to sign in again to see your data.",
+  "setLeaveGuest": "Leave guest mode",
+  "setLeaveGuestDesc": "Go back to sign up or sign in. Guest data stays on this device for next time; it is not moved to an account.",
+  "authWelcome": "Welcome!"
 }

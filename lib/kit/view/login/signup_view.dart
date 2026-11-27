@@ -2,9 +2,11 @@ import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_textfield.dart';
-import 'package:exercies_app_vlm/kit/view/login/complete_profile_view.dart';
 import 'package:exercies_app_vlm/kit/view/login/login_view.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../data/session.dart';
+import 'auth_common.dart';
 
 class SignUpView extends StatefulWidget {
   const SignUpView({super.key});
@@ -14,7 +16,40 @@ class SignUpView extends StatefulWidget {
 }
 
 class _SignUpViewState extends State<SignUpView> {
-  bool isCheck = false;
+  final _first = TextEditingController(), _last = TextEditingController();
+  final _email = TextEditingController(), _pass = TextEditingController();
+  bool isCheck = false, _hide = true, _busy = false;
+
+  @override
+  void dispose() {
+    for (final c in [_first, _last, _email, _pass]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _register() async {
+    final l = context.l10n;
+    final name = '${_first.text.trim()} ${_last.text.trim()}'.trim();
+    if (name.isEmpty || _email.text.trim().isEmpty || _pass.text.isEmpty) return showSnack(context, l.authFillAll);
+    if (!isValidEmail(_email.text)) return showSnack(context, l.authInvalidEmail);
+    if (_pass.text.length < 6) return showSnack(context, l.authPasswordShort);
+    if (!isCheck) return showSnack(context, l.authAcceptTerms);
+    setState(() => _busy = true);
+    try {
+      await Session.signUp(_email.text.trim(), _pass.text, name);
+      if (mounted) goRoot(context); // AuthGate chuyển sang màn nhập hồ sơ
+    } on AuthException2 catch (e) {
+      if (!mounted) return;
+      showSnack(context, authErrorText(l, e));
+      if (e.code == AuthError.confirmEmail) {
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginView()));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     var media = MediaQuery.of(context).size;
@@ -33,197 +68,89 @@ class _SignUpViewState extends State<SignUpView> {
                 ),
                 Text(
                   context.l10n.kitAuthCreate,
-                  style: TextStyle(
-                      color: TColor.black,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700),
+                  style: TextStyle(color: TColor.black, fontSize: 20, fontWeight: FontWeight.w700),
                 ),
-                SizedBox(
-                  height: media.width * 0.05,
-                ),
+                SizedBox(height: media.width * 0.05),
                 RoundTextField(
+                  controller: _first,
                   hitText: context.l10n.kitAuthFirstName,
                   icon: "assets/kit/img/user_text.png",
                 ),
-                SizedBox(
-                  height: media.width * 0.04,
-                ),
+                SizedBox(height: media.width * 0.04),
                 RoundTextField(
+                  controller: _last,
                   hitText: context.l10n.kitAuthLastName,
                   icon: "assets/kit/img/user_text.png",
                 ),
-                SizedBox(
-                  height: media.width * 0.04,
-                ),
+                SizedBox(height: media.width * 0.04),
                 RoundTextField(
+                  controller: _email,
                   hitText: context.l10n.kitAuthEmail,
                   icon: "assets/kit/img/email.png",
                   keyboardType: TextInputType.emailAddress,
                 ),
-                SizedBox(
-                  height: media.width * 0.04,
-                ),
+                SizedBox(height: media.width * 0.04),
                 RoundTextField(
+                  controller: _pass,
                   hitText: context.l10n.kitAuthPassword,
                   icon: "assets/kit/img/lock.png",
-                  obscureText: true,
-                  rigtIcon: TextButton(
-                      onPressed: () {},
-                      child: Container(
-                          alignment: Alignment.center,
-                          width: 20,
-                          height: 20,
-                          child: Image.asset(
-                            "assets/kit/img/show_password.png",
-                            width: 20,
-                            height: 20,
-                            fit: BoxFit.contain,
-                            color: TColor.gray,
-                          ))),
+                  obscureText: _hide,
+                  rigtIcon: PasswordEye(onTap: () => setState(() => _hide = !_hide)),
                 ),
                 Row(
-                  // crossAxisAlignment: CrossAxisAlignment.,
                   children: [
                     IconButton(
-                      onPressed: () {
-                        setState(() {
-                          isCheck = !isCheck;
-                        });
-                      },
+                      onPressed: () => setState(() => isCheck = !isCheck),
                       icon: Icon(
-                        isCheck
-                            ? Icons.check_box_outlined
-                            : Icons.check_box_outline_blank_outlined,
+                        isCheck ? Icons.check_box_outlined : Icons.check_box_outline_blank_outlined,
                         color: TColor.gray,
                         size: 20,
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child:  Text(
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
                           context.l10n.kitAuthTerms,
                           style: TextStyle(color: TColor.gray, fontSize: 10),
                         ),
-                     
-                    )
-                  ],
-                ),
-                SizedBox(
-                  height: media.width * 0.4,
-                ),
-                RoundButton(title: context.l10n.kitAuthRegister, onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const CompleteProfileView()  ));
-                }),
-                SizedBox(
-                  height: media.width * 0.04,
-                ),
-                Row(
-                  // crossAxisAlignment: CrossAxisAlignment.,
-                  children: [
-                    Expanded(
-                        child: Container(
-                      height: 1,
-                      color: TColor.gray.withOpacity(0.5),
-                    )),
-                    Text(
-                      context.l10n.kitAuthOr,
-                      style: TextStyle(color: TColor.black, fontSize: 12),
-                    ),
-                    Expanded(
-                        child: Container(
-                      height: 1,
-                      color: TColor.gray.withOpacity(0.5),
-                    )),
-                  ],
-                ),
-                SizedBox(
-                  height: media.width * 0.04,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        width: 50,
-                        height: 50,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: TColor.white,
-                          border: Border.all(
-                            width: 1,
-                            color: TColor.gray.withOpacity(0.4),
-                          ),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Image.asset(
-                          "assets/kit/img/google.png",
-                          width: 20,
-                          height: 20,
-                        ),
-                      ),
-                    ),
-
-                     SizedBox(
-                      width: media.width * 0.04,
-                    ),
-
-                    GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        width: 50,
-                        height: 50,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: TColor.white,
-                          border: Border.all(
-                            width: 1,
-                            color: TColor.gray.withOpacity(0.4),
-                          ),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Image.asset(
-                          "assets/kit/img/facebook.png",
-                          width: 20,
-                          height: 20,
-                        ),
                       ),
                     )
                   ],
                 ),
-                SizedBox(
-                  height: media.width * 0.04,
+                SizedBox(height: media.width * 0.25),
+                RoundButton(
+                  title: _busy ? '...' : context.l10n.kitAuthRegister,
+                  onPressed: _busy ? () {} : _register,
                 ),
+                SizedBox(height: media.width * 0.04),
+                Row(
+                  children: [
+                    Expanded(child: Container(height: 1, color: TColor.gray.withOpacity(0.5))),
+                    Text(context.l10n.kitAuthOr, style: TextStyle(color: TColor.black, fontSize: 12)),
+                    Expanded(child: Container(height: 1, color: TColor.gray.withOpacity(0.5))),
+                  ],
+                ),
+                const GuestButton(),
                 TextButton(
                   onPressed: () {
-                     Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const LoginView()));
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginView()));
                   },
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         context.l10n.kitAuthHaveAccount,
-                        style: TextStyle(
-                          color: TColor.black,
-                          fontSize: 14,
-                        ),
+                        style: TextStyle(color: TColor.black, fontSize: 14),
                       ),
                       Text(
                         context.l10n.kitAuthLogin,
-                        style: TextStyle(
-                            color: TColor.black,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700),
+                        style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w700),
                       )
                     ],
                   ),
                 ),
-                SizedBox(
-                  height: media.width * 0.04,
-                ),
+                SizedBox(height: media.width * 0.04),
               ],
             ),
           ),

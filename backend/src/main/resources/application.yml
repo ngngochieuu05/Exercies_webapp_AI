@@ -9,6 +9,9 @@ spring:
       initialization-fail-timeout: -1   # start even when the DB is down
       connection-timeout: 5000
       maximum-pool-size: 5
+supabase:
+  url: ${SUPABASE_URL:}                  # JWKS: ${url}/auth/v1/.well-known/jwks.json (ES256/RS256)
+  jwt-secret: ${SUPABASE_JWT_SECRET:}    # optional legacy HS256 secret
 firebase:
   credentials-path: ${FIREBASE_CREDENTIALS_PATH:}
 reminder:

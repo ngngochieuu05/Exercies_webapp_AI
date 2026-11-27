@@ -1,0 +1,81 @@
+{
+ "authGuest": {
+  "en": "Try without an account",
+  "vi": "Dùng thử không cần tài khoản"
+ },
+ "authNotConfigured": {
+  "en": "Sign-in is not set up in this build (missing Supabase keys). You can try as a guest.",
+  "vi": "Bản này chưa cấu hình đăng nhập (thiếu khóa Supabase). Bạn có thể dùng thử dạng khách."
+ },
+ "authInvalidCredentials": {
+  "en": "Wrong email or password",
+  "vi": "Sai email hoặc mật khẩu"
+ },
+ "authEmailTaken": {
+  "en": "This email is already registered",
+  "vi": "Email này đã được đăng ký"
+ },
+ "authConfirmEmail": {
+  "en": "Check your inbox to confirm your email, then sign in",
+  "vi": "Hãy mở email để xác nhận tài khoản, sau đó đăng nhập"
+ },
+ "authNetwork": {
+  "en": "Cannot reach the server. Check your connection.",
+  "vi": "Không kết nối được máy chủ. Kiểm tra mạng."
+ },
+ "authFailed": {
+  "en": "Something went wrong. Please try again.",
+  "vi": "Có lỗi xảy ra. Vui lòng thử lại."
+ },
+ "authFillAll": {
+  "en": "Please fill in all fields",
+  "vi": "Vui lòng nhập đủ thông tin"
+ },
+ "authInvalidEmail": {
+  "en": "Email is not valid",
+  "vi": "Email không hợp lệ"
+ },
+ "authPasswordShort": {
+  "en": "Password must be at least 6 characters",
+  "vi": "Mật khẩu cần ít nhất 6 ký tự"
+ },
+ "authAcceptTerms": {
+  "en": "Please accept the terms to continue",
+  "vi": "Vui lòng đồng ý điều khoản để tiếp tục"
+ },
+ "authWelcomeName": {
+  "en": "Welcome, {name}",
+  "vi": "Chào mừng, {name}",
+  "placeholders": {
+   "name": "String"
+  }
+ },
+ "setAccount": {
+  "en": "Account",
+  "vi": "Tài khoản"
+ },
+ "setGuestAccount": {
+  "en": "Guest (data stays on this device)",
+  "vi": "Khách (dữ liệu chỉ lưu trên máy)"
+ },
+ "setSignOut": {
+  "en": "Sign out",
+  "vi": "Đăng xuất"
+ },
+ "setSignOutDesc": {
+  "en": "You will need to sign in again to see your data.",
+  "vi": "Bạn sẽ cần đăng nhập lại để xem dữ liệu của mình."
+ },
+ "setLeaveGuest": {
+  "en": "Leave guest mode",
+  "vi": "Thoát chế độ khách"
+ },
+ "setLeaveGuestDesc": {
+  "en": "Go back to sign up or sign in. Guest data stays on this device for next time; it is not moved to an account.",
+  "vi": "Quay về màn đăng ký/đăng nhập. Dữ liệu khách vẫn giữ trên máy, dùng thử lại sẽ thấy; không tự chuyển sang tài khoản."
+ },
+ "authWelcome": {
+  "en": "Welcome!",
+  "vi": "Chào mừng bạn!"
+ }
+}

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
 import '../../common_widget/round_button.dart';
+import '../../../data/user_profile.dart';
 
 class WhatYourGoalView extends StatefulWidget {
   const WhatYourGoalView({super.key});
@@ -15,6 +16,10 @@ class WhatYourGoalView extends StatefulWidget {
 
 class _WhatYourGoalViewState extends State<WhatYourGoalView> {
   CarouselSliderController buttonCarouselController = CarouselSliderController();
+  int _page = 0;
+
+  /// Thẻ mục tiêu của kit -> mã mục tiêu lưu trong hồ sơ (cùng thứ tự với goalArr).
+  static const _goalKeys = ['build_muscle', 'stay_fit', 'lose_fat'];
 
   List get goalArr => [
     {
@@ -102,6 +107,7 @@ class _WhatYourGoalViewState extends State<WhatYourGoalView> {
               options: CarouselOptions(
                 autoPlay: false,
                 enlargeCenterPage: true,
+                onPageChanged: (i, _) => _page = i,
                 viewportFraction: 0.7,
                 aspectRatio: 0.74,
                 initialPage: 0,
@@ -134,11 +140,12 @@ class _WhatYourGoalViewState extends State<WhatYourGoalView> {
                 ),
                 RoundButton(
                     title: context.l10n.kitAuthConfirm,
-                    onPressed: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const WelcomeView()));
+                    onPressed: () async {
+                      await ProfileStore.save(ProfileStore.profile.value.copyWith(goal: _goalKeys[_page]));
+                      if (!context.mounted) return;
+                      // Hồ sơ đã đủ -> AuthGate đổi màn gốc sang trang chủ; hiện màn chào ở trên.
+                      Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(builder: (context) => const WelcomeView()), (r) => r.isFirst);
                     }),
               ],
             ),

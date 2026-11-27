@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:simple_animation_progress_bar/simple_animation_progress_bar.dart';
 import 'package:simple_circular_progress_bar/simple_circular_progress_bar.dart';
 import '../../../data/api_service.dart';
+import '../../../data/user_profile.dart';
 import '../../../data/workout_log.dart';
 import '../../common/colo_extension.dart';
 import 'activity_tracker_view.dart';
@@ -29,7 +30,18 @@ class _HomeViewState extends State<HomeView> {
   @override
   void initState() {
     super.initState();
+    ProfileStore.profile.addListener(_onProfile);
     _load();
+  }
+
+  void _onProfile() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    ProfileStore.profile.removeListener(_onProfile);
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -132,7 +144,7 @@ class _HomeViewState extends State<HomeView> {
                           style: TextStyle(color: TColor.gray, fontSize: 12),
                         ),
                         Text(
-                          "Stefani Wong",
+                          ProfileStore.profile.value.name.isEmpty ? context.l10n.profNoName : ProfileStore.profile.value.name,
                           style: TextStyle(
                               color: TColor.black,
                               fontSize: 20,
@@ -178,7 +190,7 @@ class _HomeViewState extends State<HomeView> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
+                          Expanded(child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -190,7 +202,7 @@ class _HomeViewState extends State<HomeView> {
                                     fontWeight: FontWeight.w700),
                               ),
                               Text(
-                                context.l10n.kitHomeNormalWeight,
+                                _bmiText(context),
                                 style: TextStyle(
                                     color: TColor.white.withOpacity(0.7),
                                     fontSize: 12),
@@ -208,7 +220,7 @@ class _HomeViewState extends State<HomeView> {
                                       fontWeight: FontWeight.w400,
                                       onPressed: () {}))
                             ],
-                          ),
+                          )),
                           AspectRatio(
                             aspectRatio: 1,
                             child: PieChart(
@@ -951,6 +963,15 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
+  String _bmiText(BuildContext context) {
+    final l = context.l10n;
+    final b = ProfileStore.profile.value.bmi;
+    if (b == null) return l.homeBmiNone;
+    if (b < 18.5) return l.homeBmiUnder;
+    if (b < 25) return l.kitHomeNormalWeight;
+    return b < 30 ? l.homeBmiOver : l.homeBmiObese;
+  }
+
   List<PieChartSectionData> showingSections() {
     return List.generate(
       2,
@@ -965,9 +986,9 @@ class _HomeViewState extends State<HomeView> {
                 title: '',
                 radius: 55,
                 titlePositionPercentageOffset: 0.55,
-                badgeWidget: const Text(
-                  "20,1",
-                  style: TextStyle(
+                badgeWidget: Text(
+                  ProfileStore.profile.value.bmi?.toStringAsFixed(1) ?? "-",
+                  style: const TextStyle(
                       color: Colors.white,
                       fontSize: 12,
                       fontWeight: FontWeight.w700),

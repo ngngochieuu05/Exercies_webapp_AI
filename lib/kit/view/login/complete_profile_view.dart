@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../common_widget/round_button.dart';
 import '../../common_widget/round_textfield.dart';
+import '../../../data/user_profile.dart';
+import 'auth_common.dart';
 
 class CompleteProfileView extends StatefulWidget {
   const CompleteProfileView({super.key});
@@ -14,7 +16,61 @@ class CompleteProfileView extends StatefulWidget {
 }
 
 class _CompleteProfileViewState extends State<CompleteProfileView> {
-  TextEditingController txtDate = TextEditingController();
+  final txtDate = TextEditingController(), txtWeight = TextEditingController(), txtHeight = TextEditingController();
+  String? _gender;
+  DateTime? _dob;
+
+  @override
+  void initState() {
+    super.initState();
+    final p = ProfileStore.profile.value;
+    if (p.gender.isNotEmpty) _gender = p.gender;
+    if (p.weightKg != null) txtWeight.text = _fmt(p.weightKg!);
+    if (p.heightCm != null) txtHeight.text = _fmt(p.heightCm!);
+    if (p.birthYear != null) txtDate.text = '${p.birthYear}';
+  }
+
+  static String _fmt(double v) => v == v.roundToDouble() ? '${v.round()}' : '$v';
+
+  @override
+  void dispose() {
+    for (final c in [txtDate, txtWeight, txtHeight]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _pickDob() async {
+    final now = DateTime.now();
+    final d = await showDatePicker(
+      context: context,
+      initialDate: _dob ?? DateTime(now.year - 20),
+      firstDate: DateTime(1900),
+      lastDate: now,
+    );
+    if (d == null) return;
+    String two(int n) => n.toString().padLeft(2, '0');
+    setState(() {
+      _dob = d;
+      txtDate.text = '${two(d.day)}/${two(d.month)}/${d.year}';
+    });
+  }
+
+  Future<void> _next() async {
+    final l = context.l10n;
+    double? num(TextEditingController c) => double.tryParse(c.text.trim().replaceAll(',', '.'));
+    final w = num(txtWeight), h = num(txtHeight);
+    final year = _dob?.year ?? int.tryParse(txtDate.text.trim());
+    if (_gender == null || year == null || w == null || h == null) return showSnack(context, l.authFillAll);
+    if (h < 50 || h > 250) return showSnack(context, l.profErrHeight);
+    if (w < 20 || w > 400) return showSnack(context, l.profErrWeight);
+    if (year < 1900 || year > DateTime.now().year) return showSnack(context, l.profErrYear);
+    await ProfileStore.save(
+      ProfileStore.profile.value.copyWith(gender: _gender, birthYear: year, weightKg: w, heightCm: h),
+    );
+    if (!mounted) return;
+    Navigator.push(context, MaterialPageRoute(builder: (context) => const WhatYourGoalView()));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,19 +131,19 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                             
                               Expanded(
                                 child: DropdownButtonHideUnderline(
-                                  child: DropdownButton(
-                                    items: [context.l10n.kitAuthMale, context.l10n.kitAuthFemale]
-                                        .map((name) => DropdownMenuItem(
-                                              value: name,
+                                  child: DropdownButton<String>(
+                                    value: _gender,
+                                    items: {'male': context.l10n.kitAuthMale, 'female': context.l10n.kitAuthFemale, 'other': context.l10n.profOther}
+                                        .entries
+                                        .map((e) => DropdownMenuItem(
+                                              value: e.key,
                                               child: Text(
-                                                name,
-                                                style: TextStyle(
-                                                    color: TColor.gray,
-                                                    fontSize: 14),
+                                                e.value,
+                                                style: TextStyle(color: TColor.gray, fontSize: 14),
                                               ),
                                             ))
                                         .toList(),
-                                    onChanged: (value) {},
+                                    onChanged: (value) => setState(() => _gender = value),
                                     isExpanded: true,
                                     hint: Text(
                                       context.l10n.kitAuthChooseGender,
@@ -109,6 +165,8 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                         controller: txtDate,
                         hitText: context.l10n.kitAuthDob,
                         icon: "assets/kit/img/date.png",
+                        readOnly: true,
+                        onTap: _pickDob,
                       ),
                       SizedBox(
                         height: media.width * 0.04,
@@ -117,7 +175,8 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                         children: [
                           Expanded(
                             child: RoundTextField(
-                              controller: txtDate,
+                              controller: txtWeight,
+                              keyboardType: const TextInputType.numberWithOptions(decimal: true),
                               hitText: context.l10n.kitAuthWeight,
                               icon: "assets/kit/img/weight.png",
                             ),
@@ -150,7 +209,8 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                         children: [
                           Expanded(
                             child: RoundTextField(
-                              controller: txtDate,
+                              controller: txtHeight,
+                              keyboardType: const TextInputType.numberWithOptions(decimal: true),
                               hitText: context.l10n.kitAuthHeight,
                               icon: "assets/kit/img/hight.png",
                             ),
@@ -181,13 +241,7 @@ class _CompleteProfileViewState extends State<CompleteProfileView> {
                       ),
                       RoundButton(
                           title: context.l10n.kitAuthNext,
-                          onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) =>
-                                        const WhatYourGoalView()));
-                          }),
+                          onPressed: _next),
                     ],
                   ),
                 ),

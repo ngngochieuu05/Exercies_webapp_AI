@@ -1464,4 +1464,243 @@ class AppLocalizationsEn extends AppLocalizations {
   String progDetailInfo(int count, int mins) {
     return '$count exercises | $mins mins';
   }
+
+  @override
+  String get profName => 'Name';
+
+  @override
+  String get profGender => 'Gender';
+
+  @override
+  String get profMale => 'Male';
+
+  @override
+  String get profFemale => 'Female';
+
+  @override
+  String get profOther => 'Other';
+
+  @override
+  String get profBirthYear => 'Birth year';
+
+  @override
+  String get profGoal => 'Goal';
+
+  @override
+  String get profGoalLose => 'Lose fat';
+
+  @override
+  String get profGoalMuscle => 'Build muscle';
+
+  @override
+  String get profGoalFit => 'Stay fit';
+
+  @override
+  String get profErrHeight => 'Height must be 50-250 cm';
+
+  @override
+  String get profErrWeight => 'Weight must be 20-400 kg';
+
+  @override
+  String get profErrYear => 'Birth year is not valid';
+
+  @override
+  String get profSaved => 'Profile saved';
+
+  @override
+  String get profLoadFailed => 'Could not load data. Is the backend running?';
+
+  @override
+  String get profRetry => 'Retry';
+
+  @override
+  String get profNoHistory => 'No workouts yet';
+
+  @override
+  String get profCopy => 'Copy';
+
+  @override
+  String get profCopied => 'Copied';
+
+  @override
+  String get profCancel => 'Cancel';
+
+  @override
+  String get profConfirm => 'Confirm';
+
+  @override
+  String get profContactIntro => 'Questions or feedback? Reach out:';
+
+  @override
+  String get profNotSet => 'Not set';
+
+  @override
+  String get profNoName => 'Your name';
+
+  @override
+  String profBmi(String value) {
+    return 'BMI $value';
+  }
+
+  @override
+  String get achFirst => 'First workout';
+
+  @override
+  String get achFirstDesc => 'Log your first workout';
+
+  @override
+  String get achTen => '10 workouts';
+
+  @override
+  String get achTenDesc => 'Log 10 workouts';
+
+  @override
+  String get achReps100 => '100 reps';
+
+  @override
+  String get achReps100Desc => 'Reach 100 total reps';
+
+  @override
+  String get achReps1000 => '1000 reps';
+
+  @override
+  String get achReps1000Desc => 'Reach 1000 total reps';
+
+  @override
+  String get achStreak3 => '3-day streak';
+
+  @override
+  String get achStreak3Desc => 'Work out 3 days in a row';
+
+  @override
+  String get achStreak7 => '7-day streak';
+
+  @override
+  String get achStreak7Desc => 'Work out 7 days in a row';
+
+  @override
+  String get privDataTitle => 'Your data';
+
+  @override
+  String get privDataBody =>
+      'Your profile and schedule are stored on this device. Workout logs and a profile backup are sent to this app\'s own server.';
+
+  @override
+  String get privCameraTitle => 'Camera';
+
+  @override
+  String get privCameraBody =>
+      'Pose checking runs on the device. Camera frames are never uploaded or saved.';
+
+  @override
+  String get privNotifTitle => 'Notifications';
+
+  @override
+  String get privNotifBody =>
+      'Reminders are sent through Firebase Cloud Messaging. You can turn them off in Profile at any time.';
+
+  @override
+  String get privDeleteTitle => 'Deleting data';
+
+  @override
+  String get privDeleteBody =>
+      'Use Setting to clear the profile and schedule stored on this device.';
+
+  @override
+  String get setClearSchedule => 'Clear workout schedule';
+
+  @override
+  String get setClearScheduleDesc =>
+      'Removes all scheduled workouts on this device.';
+
+  @override
+  String get setClearProfile => 'Clear profile';
+
+  @override
+  String get setClearProfileDesc =>
+      'Removes the profile stored on this device.';
+
+  @override
+  String get setDone => 'Done';
+
+  @override
+  String get setAbout => 'About';
+
+  @override
+  String get homeBmiUnder => 'You are underweight';
+
+  @override
+  String get homeBmiOver => 'You are overweight';
+
+  @override
+  String get homeBmiObese => 'You are obese';
+
+  @override
+  String get homeBmiNone => 'Add your height and weight';
+
+  @override
+  String get poseSwitchCamera => 'Switch camera';
+
+  @override
+  String get authGuest => 'Try without an account';
+
+  @override
+  String get authNotConfigured =>
+      'Sign-in is not set up in this build (missing Supabase keys). You can try as a guest.';
+
+  @override
+  String get authInvalidCredentials => 'Wrong email or password';
+
+  @override
+  String get authEmailTaken => 'This email is already registered';
+
+  @override
+  String get authConfirmEmail =>
+      'Check your inbox to confirm your email, then sign in';
+
+  @override
+  String get authNetwork => 'Cannot reach the server. Check your connection.';
+
+  @override
+  String get authFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get authFillAll => 'Please fill in all fields';
+
+  @override
+  String get authInvalidEmail => 'Email is not valid';
+
+  @override
+  String get authPasswordShort => 'Password must be at least 6 characters';
+
+  @override
+  String get authAcceptTerms => 'Please accept the terms to continue';
+
+  @override
+  String authWelcomeName(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get setAccount => 'Account';
+
+  @override
+  String get setGuestAccount => 'Guest (data stays on this device)';
+
+  @override
+  String get setSignOut => 'Sign out';
+
+  @override
+  String get setSignOutDesc =>
+      'You will need to sign in again to see your data.';
+
+  @override
+  String get setLeaveGuest => 'Leave guest mode';
+
+  @override
+  String get setLeaveGuestDesc =>
+      'Go back to sign up or sign in. Guest data stays on this device for next time; it is not moved to an account.';
+
+  @override
+  String get authWelcome => 'Welcome!';
 }

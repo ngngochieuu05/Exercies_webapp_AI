@@ -2749,6 +2749,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} exercises | {mins} mins'**
   String progDetailInfo(int count, int mins);
+
+  /// No description provided for @profName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profName;
+
+  /// No description provided for @profGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get profGender;
+
+  /// No description provided for @profMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get profMale;
+
+  /// No description provided for @profFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get profFemale;
+
+  /// No description provided for @profOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get profOther;
+
+  /// No description provided for @profBirthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth year'**
+  String get profBirthYear;
+
+  /// No description provided for @profGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get profGoal;
+
+  /// No description provided for @profGoalLose.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose fat'**
+  String get profGoalLose;
+
+  /// No description provided for @profGoalMuscle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build muscle'**
+  String get profGoalMuscle;
+
+  /// No description provided for @profGoalFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay fit'**
+  String get profGoalFit;
+
+  /// No description provided for @profErrHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height must be 50-250 cm'**
+  String get profErrHeight;
+
+  /// No description provided for @profErrWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight must be 20-400 kg'**
+  String get profErrWeight;
+
+  /// No description provided for @profErrYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth year is not valid'**
+  String get profErrYear;
+
+  /// No description provided for @profSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profSaved;
+
+  /// No description provided for @profLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load data. Is the backend running?'**
+  String get profLoadFailed;
+
+  /// No description provided for @profRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get profRetry;
+
+  /// No description provided for @profNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts yet'**
+  String get profNoHistory;
+
+  /// No description provided for @profCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get profCopy;
+
+  /// No description provided for @profCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get profCopied;
+
+  /// No description provided for @profCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get profCancel;
+
+  /// No description provided for @profConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get profConfirm;
+
+  /// No description provided for @profContactIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions or feedback? Reach out:'**
+  String get profContactIntro;
+
+  /// No description provided for @profNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get profNotSet;
+
+  /// No description provided for @profNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get profNoName;
+
+  /// No description provided for @profBmi.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI {value}'**
+  String profBmi(String value);
+
+  /// No description provided for @achFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First workout'**
+  String get achFirst;
+
+  /// No description provided for @achFirstDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first workout'**
+  String get achFirstDesc;
+
+  /// No description provided for @achTen.
+  ///
+  /// In en, this message translates to:
+  /// **'10 workouts'**
+  String get achTen;
+
+  /// No description provided for @achTenDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 10 workouts'**
+  String get achTenDesc;
+
+  /// No description provided for @achReps100.
+  ///
+  /// In en, this message translates to:
+  /// **'100 reps'**
+  String get achReps100;
+
+  /// No description provided for @achReps100Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach 100 total reps'**
+  String get achReps100Desc;
+
+  /// No description provided for @achReps1000.
+  ///
+  /// In en, this message translates to:
+  /// **'1000 reps'**
+  String get achReps1000;
+
+  /// No description provided for @achReps1000Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach 1000 total reps'**
+  String get achReps1000Desc;
+
+  /// No description provided for @achStreak3.
+  ///
+  /// In en, this message translates to:
+  /// **'3-day streak'**
+  String get achStreak3;
+
+  /// No description provided for @achStreak3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Work out 3 days in a row'**
+  String get achStreak3Desc;
+
+  /// No description provided for @achStreak7.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day streak'**
+  String get achStreak7;
+
+  /// No description provided for @achStreak7Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Work out 7 days in a row'**
+  String get achStreak7Desc;
+
+  /// No description provided for @privDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get privDataTitle;
+
+  /// No description provided for @privDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile and schedule are stored on this device. Workout logs and a profile backup are sent to this app\'s own server.'**
+  String get privDataBody;
+
+  /// No description provided for @privCameraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get privCameraTitle;
+
+  /// No description provided for @privCameraBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pose checking runs on the device. Camera frames are never uploaded or saved.'**
+  String get privCameraBody;
+
+  /// No description provided for @privNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get privNotifTitle;
+
+  /// No description provided for @privNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are sent through Firebase Cloud Messaging. You can turn them off in Profile at any time.'**
+  String get privNotifBody;
+
+  /// No description provided for @privDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting data'**
+  String get privDeleteTitle;
+
+  /// No description provided for @privDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Setting to clear the profile and schedule stored on this device.'**
+  String get privDeleteBody;
+
+  /// No description provided for @setClearSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear workout schedule'**
+  String get setClearSchedule;
+
+  /// No description provided for @setClearScheduleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes all scheduled workouts on this device.'**
+  String get setClearScheduleDesc;
+
+  /// No description provided for @setClearProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear profile'**
+  String get setClearProfile;
+
+  /// No description provided for @setClearProfileDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes the profile stored on this device.'**
+  String get setClearProfileDesc;
+
+  /// No description provided for @setDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get setDone;
+
+  /// No description provided for @setAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get setAbout;
+
+  /// No description provided for @homeBmiUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'You are underweight'**
+  String get homeBmiUnder;
+
+  /// No description provided for @homeBmiOver.
+  ///
+  /// In en, this message translates to:
+  /// **'You are overweight'**
+  String get homeBmiOver;
+
+  /// No description provided for @homeBmiObese.
+  ///
+  /// In en, this message translates to:
+  /// **'You are obese'**
+  String get homeBmiObese;
+
+  /// No description provided for @homeBmiNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your height and weight'**
+  String get homeBmiNone;
+
+  /// No description provided for @poseSwitchCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch camera'**
+  String get poseSwitchCamera;
+
+  /// No description provided for @authGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Try without an account'**
+  String get authGuest;
+
+  /// No description provided for @authNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in is not set up in this build (missing Supabase keys). You can try as a guest.'**
+  String get authNotConfigured;
+
+  /// No description provided for @authInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password'**
+  String get authInvalidCredentials;
+
+  /// No description provided for @authEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered'**
+  String get authEmailTaken;
+
+  /// No description provided for @authConfirmEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox to confirm your email, then sign in'**
+  String get authConfirmEmail;
+
+  /// No description provided for @authNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot reach the server. Check your connection.'**
+  String get authNetwork;
+
+  /// No description provided for @authFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get authFailed;
+
+  /// No description provided for @authFillAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in all fields'**
+  String get authFillAll;
+
+  /// No description provided for @authInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is not valid'**
+  String get authInvalidEmail;
+
+  /// No description provided for @authPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get authPasswordShort;
+
+  /// No description provided for @authAcceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the terms to continue'**
+  String get authAcceptTerms;
+
+  /// No description provided for @authWelcomeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String authWelcomeName(String name);
+
+  /// No description provided for @setAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get setAccount;
+
+  /// No description provided for @setGuestAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest (data stays on this device)'**
+  String get setGuestAccount;
+
+  /// No description provided for @setSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get setSignOut;
+
+  /// No description provided for @setSignOutDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to see your data.'**
+  String get setSignOutDesc;
+
+  /// No description provided for @setLeaveGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave guest mode'**
+  String get setLeaveGuest;
+
+  /// No description provided for @setLeaveGuestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to sign up or sign in. Guest data stays on this device for next time; it is not moved to an account.'**
+  String get setLeaveGuestDesc;
+
+  /// No description provided for @authWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome!'**
+  String get authWelcome;
 }
 
 class _AppLocalizationsDelegate

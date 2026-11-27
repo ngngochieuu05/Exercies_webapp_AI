@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../../data/api_service.dart';
+import '../../data/user_profile.dart';
 
 /// Handler nền (isolate riêng). Tin có `notification` được hệ thống tự hiển thị.
 @pragma('vm:entry-point')
@@ -47,7 +48,7 @@ class PushService {
 
       final fm = FirebaseMessaging.instance;
       await fm.requestPermission(); // Android 13+: POST_NOTIFICATIONS
-      await fm.subscribeToTopic('daily_reminder');
+      if (ProfileStore.profile.value.notifications) await fm.subscribeToTopic('daily_reminder');
 
       FirebaseMessaging.onMessage.listen((m) {
         final n = m.notification;
@@ -76,6 +77,16 @@ class PushService {
       if (token != null) await _register(token);
     } catch (e) {
       debugPrint('Lỗi khởi tạo push: $e');
+    }
+  }
+
+  /// Bật/tắt nhắc tập (topic FCM). Chưa cấu hình Firebase thì chỉ lưu lựa chọn, không lỗi.
+  static Future<void> setEnabled(bool on) async {
+    try {
+      final fm = FirebaseMessaging.instance;
+      on ? await fm.subscribeToTopic('daily_reminder') : await fm.unsubscribeFromTopic('daily_reminder');
+    } catch (e) {
+      debugPrint('Đổi đăng ký thông báo thất bại: $e');
     }
   }
 
