@@ -1,463 +1,62 @@
-import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
-import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
-import 'package:exercies_app_vlm/core/locale_mode.dart';
-import 'package:exercies_app_vlm/data/activity_store.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:readmore/readmore.dart';
-
-import '../../common_widget/food_step_detail_row.dart';
+import 'package:exercies_app_vlm/data/activity_store.dart';
+import 'package:exercies_app_vlm/data/food_repository.dart';
 
 class FoodInfoDetailsView extends StatefulWidget {
-  final Map mObj;
-  final Map dObj;
-  const FoodInfoDetailsView({
-    super.key,
-    required this.dObj,
-    required this.mObj,
-  });
-
+  final Map mObj, dObj;
+  const FoodInfoDetailsView({super.key, required this.dObj, required this.mObj});
   @override
   State<FoodInfoDetailsView> createState() => _FoodInfoDetailsViewState();
 }
-
 class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
-  Map get d => widget.dObj;
-  bool get _recipe => d["recipe"] == true;
-
-  List get nutritionArr => [
-    {"image": "assets/kit/img/burn.png", "title": "${d["kcal"]}"},
-    {"image": "assets/kit/img/egg.png", "title": context.l10n.kitFoodFats(d["fat"] as int? ?? 0)},
-    {"image": "assets/kit/img/proteins.png", "title": context.l10n.kitFoodProteins(d["protein"] as int? ?? 0)},
-    {"image": "assets/kit/img/carbo.png", "title": context.l10n.kitFoodCarbo(d["carbs"] as int? ?? 0)},
-  ];
-
-  static const _slotTime = {'breakfast': 7, 'lunch': 12, 'snack': 16, 'dinner': 19};
-
-  /// Chọn giờ ăn rồi lưu món vào bữa/ngày đã chọn, quay về màn trước danh sách món.
+  final _grams = TextEditingController(text: '100');
+  bool _saving = false;
+  bool get vi => Localizations.localeOf(context).languageCode == 'vi';
+  Food get food => widget.dObj['food'] as Food;
+  double? get grams => double.tryParse(_grams.text.replaceAll(',', '.'));
+  bool get valid => grams != null && grams!.isFinite && grams! > 0 && grams! <= 5000;
+  @override
+  void dispose() { _grams.dispose(); super.dispose(); }
   Future<void> _add() async {
-    final slot = '${widget.mObj["slot"] ?? 'breakfast'}';
-    final day = widget.mObj["date"] as DateTime? ?? DateTime.now();
-    final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: _slotTime[slot] ?? 7, minute: 0));
-    if (t == null || !mounted) return;
-    await MealStore.save(MealEntry(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      name: '${d["name"]}',
-      image: '${d["image"]}',
-      slot: slot,
-      at: DateTime(day.year, day.month, day.day, t.hour, t.minute),
-      kcal: d["kcal_n"] as int? ?? 0,
-      protein: d["protein"] as int? ?? 0,
-      fat: d["fat"] as int? ?? 0,
-      carbs: d["carbs"] as int? ?? 0,
-    ));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.schedSaved)));
-    Navigator.of(context)
-      ..pop()
-      ..pop();
+    if (!valid || _saving) return;
+    final portion = food.portion(vi, grams!);
+    final slot = '${widget.mObj['slot'] ?? 'breakfast'}';
+    final day = widget.mObj['date'] as DateTime? ?? DateTime.now();
+    final time = await showTimePicker(context: context, initialTime: TimeOfDay(hour: {'breakfast': 7, 'lunch': 12, 'snack': 16, 'dinner': 19}[slot] ?? 7, minute: 0));
+    if (time == null || !mounted) return;
+    setState(() => _saving = true);
+    try {
+      await MealStore.save(MealEntry(id: DateTime.now().microsecondsSinceEpoch.toString(),
+        name: '${portion['name']} (${portion['grams']} g)', image: food.image, slot: slot,
+        at: DateTime(day.year, day.month, day.day, time.hour, time.minute),
+        foodId: food.id, grams: portion['grams'], kcal: portion['kcal_n'],
+        protein: portion['protein'], fat: portion['fat'], carbs: portion['carbs']));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(vi ? 'Đã lưu bữa ăn' : 'Meal saved')));
+      Navigator.of(context)..pop()..pop();
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(vi ? 'Chưa lưu được. Kiểm tra kết nối và thử lại.' : 'Save failed. Check connection and retry.')));
+    } finally { if (mounted) setState(() => _saving = false); }
   }
-
-  List get ingredientsArr => [
-    {
-      "image": "assets/kit/img/flour.png",
-      "title": context.l10n.kitFoodWheatFlour,
-      "value": context.l10n.kitFoodGrams(100),
-    },
-    {"image": "assets/kit/img/sugar.png", "title": context.l10n.kitFoodSugar, "value": context.l10n.kitFoodTbsp(3)},
-    {
-      "image": "assets/kit/img/baking_soda.png",
-      "title": context.l10n.kitFoodBakingSoda,
-      "value": context.l10n.kitFoodTsp(2),
-    },
-    {"image": "assets/kit/img/eggs.png", "title": context.l10n.kitFoodEggs, "value": context.l10n.kitFoodEggCount(2)},
-  ];
-
-  List get stepArr => [
-    {"no": "1", "detail": context.l10n.kitFoodStep1},
-    {"no": "2", "detail": context.l10n.kitFoodStep2},
-    {
-      "no": "3",
-      "detail":
-          context.l10n.kitFoodStep3,
-    },
-    {
-      "no": "4",
-      "detail": context.l10n.kitFoodStep4,
-    },
-    {"no": "5", "detail": context.l10n.kitFoodStep1},
-  ];
-
   @override
   Widget build(BuildContext context) {
-    var media = MediaQuery.of(context).size;
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(colors: TColor.primaryG),
-      ),
-      child: NestedScrollView(
-        headerSliverBuilder: (context, innerBoxIsScrolled) {
-          return [
-            SliverAppBar(
-              backgroundColor: Colors.transparent,
-              centerTitle: true,
-              elevation: 0,
-              leading: InkWell(
-                onTap: () {
-                  Navigator.pop(context);
-                },
-                child: Container(
-                  margin: const EdgeInsets.all(8),
-                  height: 40,
-                  width: 40,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: TColor.lightGray,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Image.asset(
-                    "assets/kit/img/black_btn.png",
-                    width: 15,
-                    height: 15,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-              ),
-            ),
-            SliverAppBar(
-              backgroundColor: Colors.transparent,
-              centerTitle: true,
-              elevation: 0,
-              leadingWidth: 0,
-              leading: Container(),
-              expandedHeight: media.width * 0.5,
-              flexibleSpace: ClipRect(
-                child: Stack(
-                  alignment: Alignment.bottomCenter,
-                  children: [
-                    Transform.scale(
-                      scale: 1.25,
-                      child: Container(
-                        width: media.width * 0.55,
-                        height: media.width * 0.55,
-                        decoration: BoxDecoration(
-                          color: Colors.white24,
-                          borderRadius: BorderRadius.circular(
-                            media.width * 0.275,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Transform.scale(
-                      scale: 1.25,
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Image.asset(
-                          widget.dObj["b_image"].toString(),
-                          width: media.width * 0.50,
-                          height: media.width * 0.50,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ];
-        },
-        body: Container(
-          decoration: BoxDecoration(
-            color: TColor.white,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(25),
-              topRight: Radius.circular(25),
-            ),
-          ),
-          child: Scaffold(
-            backgroundColor: Colors.transparent,
-            body: Stack(
-              children: [
-                SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 50,
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: TColor.gray.withOpacity(0.3),
-                              borderRadius: BorderRadius.circular(3),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: media.width * 0.05),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    widget.dObj["name"].toString(),
-                                    style: TextStyle(
-                                      color: TColor.black,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  Text(
-                                    "${d["size"]} | ${d["time"]}",
-                                    style: TextStyle(
-                                      color: TColor.gray,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: media.width * 0.05),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: Text(
-                          context.l10n.kitFoodNutrition,
-                          style: TextStyle(
-                            color: TColor.black,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: 50,
-                        child: ListView.builder(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          scrollDirection: Axis.horizontal,
-                          shrinkWrap: true,
-                          itemCount: nutritionArr.length,
-                          itemBuilder: (context, index) {
-                            var nObj = nutritionArr[index] as Map? ?? {};
-                            return Container(
-                              margin: const EdgeInsets.symmetric(
-                                vertical: 8,
-                                horizontal: 4,
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                              ),
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    TColor.primaryColor2.withOpacity(0.4),
-                                    TColor.primaryColor1.withOpacity(0.4),
-                                  ],
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Image.asset(
-                                    nObj["image"].toString(),
-                                    width: 15,
-                                    height: 15,
-                                    fit: BoxFit.contain,
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Text(
-                                      nObj["title"].toString(),
-                                      style: TextStyle(
-                                        color: TColor.black,
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                      if (_recipe) ...[
-                      SizedBox(height: media.width * 0.05),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: Text(
-                          context.l10n.kitFoodDescriptions,
-                          style: TextStyle(
-                            color: TColor.black,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: ReadMoreText(
-                          context.l10n.kitFoodDescription,
-                          trimLines: 4,
-                          colorClickableText: TColor.black,
-                          trimMode: TrimMode.Line,
-                          trimCollapsedText: ' ${context.l10n.kitFoodReadMore}',
-                          trimExpandedText: ' ${context.l10n.kitFoodReadLess}',
-                          style: TextStyle(color: TColor.gray, fontSize: 12),
-                          moreStyle: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 15),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              context.l10n.kitFoodIngredientsTitle,
-                              style: TextStyle(
-                                color: TColor.black,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            Text(
-                              context.l10n.kitFoodItemsHeader(ingredientsArr.length),
-                              style: TextStyle(
-                                color: TColor.gray,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        height: (media.width * 0.25) + 40,
-                        child: ListView.builder(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          scrollDirection: Axis.horizontal,
-                          shrinkWrap: true,
-                          itemCount: ingredientsArr.length,
-                          itemBuilder: (context, index) {
-                            var nObj = ingredientsArr[index] as Map? ?? {};
-                            return Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 4),
-                              width: media.width * 0.23,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    width: media.width * 0.23,
-                                    height: media.width * 0.23,
-                                    decoration: BoxDecoration(
-                                      color: TColor.lightGray,
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    alignment: Alignment.center,
-                                    child: Image.asset(
-                                      nObj["image"].toString(),
-                                      width: 45,
-                                      height: 45,
-                                      fit: BoxFit.contain,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    nObj["title"].toString(),
-                                    style: TextStyle(
-                                      color: TColor.black,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                  Text(
-                                    nObj["value"].toString(),
-                                    style: TextStyle(
-                                      color: TColor.gray,
-                                      fontSize: 10,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              context.l10n.kitFoodStepByStep,
-                              style: TextStyle(
-                                color: TColor.black,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            Text(
-                              context.l10n.kitFoodStepsHeader(stepArr.length),
-                              style: TextStyle(
-                                color: TColor.gray,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      ListView.builder(
-                        physics: const NeverScrollableScrollPhysics(),
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        shrinkWrap: true,
-                        itemCount: stepArr.length,
-                        itemBuilder: ((context, index) {
-                          var sObj = stepArr[index] as Map? ?? {};
-
-                          return FoodStepDetailRow(
-                            sObj: sObj,
-                            isLast: index == stepArr.length - 1,
-                          );
-                        }),
-                      ),
-                      ],
-                      SizedBox(height: media.width * 0.25),
-                    ],
-                  ),
-                ),
-                SafeArea(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        child: RoundButton(
-                          title: context.l10n.kitFoodAddToMeal(widget.mObj["name"].toString()),
-                          onPressed: _add,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+    final p = food.portion(vi, valid ? grams! : 100);
+    return Scaffold(appBar: AppBar(title: Text(p['name'])), body: ListView(padding: const EdgeInsets.all(20), children: [
+      Image.asset(food.image, height: 160, errorBuilder: (_, _, _) => const Icon(Icons.restaurant, size: 80)),
+      Text(vi ? 'Ảnh minh họa' : 'Illustration', textAlign: TextAlign.center),
+      const SizedBox(height: 20),
+      TextField(controller: _grams, keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        decoration: InputDecoration(labelText: vi ? 'Khối lượng ăn được (g)' : 'Edible portion (g)', errorText: valid ? null : (vi ? 'Nhập từ 0 đến 5000 g (lớn hơn 0)' : 'Enter more than 0 and up to 5000 g')),
+        onChanged: (_) => setState(() {})),
+      const SizedBox(height: 20),
+      Text('${p['kcal']} • Protein ${p['protein']} g • Fat ${p['fat']} g • Carbs ${p['carbs']} g'),
+      const SizedBox(height: 12),
+      Text(vi ? 'Số liệu làm tròn theo khẩu phần. Cân đúng thực phẩm và trạng thái chế biến ghi trong tên.' : 'Rounded for this portion. Weigh the food in the preparation state described in its name.'),
+      const SizedBox(height: 20),
+      const Text('USDA FoodData Central • SR Legacy (04/2018)'),
+      SelectableText(food.sourceUrl),
+      const SizedBox(height: 24),
+      FilledButton(onPressed: valid && !_saving ? _add : null, child: Text(_saving ? '…' : (vi ? 'Thêm vào bữa ăn' : 'Add to meal'))),
+    ]));
   }
 }

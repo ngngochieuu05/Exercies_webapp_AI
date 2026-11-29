@@ -1,0 +1,112 @@
+[
+  {
+    "id": 171477,
+    "name_vi": "Ức gà chín, bỏ da",
+    "name_en": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+    "image": "assets/kit/img/chicken.png",
+    "kcal_100g": 165,
+    "protein_100g": 31.0,
+    "fat_100g": 3.57,
+    "carbs_100g": 0.0,
+    "source_url": "https://fdc.nal.usda.gov/food-details/171477/nutrients"
+  },
+  {
+    "id": 169967,
+    "name_vi": "Bông cải xanh luộc, không muối",
+    "name_en": "Broccoli, cooked, boiled, drained, without salt",
+    "image": "assets/kit/img/salad.png",
+    "kcal_100g": 35.0,
+    "protein_100g": 2.38,
+    "fat_100g": 0.41,
+    "carbs_100g": 7.18,
+    "source_url": "https://fdc.nal.usda.gov/food-details/169967/nutrients"
+  },
+  {
+    "id": 170394,
+    "name_vi": "Cà rốt luộc, không muối",
+    "name_en": "Carrots, cooked, boiled, drained, without salt",
+    "image": "assets/kit/img/salad.png",
+    "kcal_100g": 35.0,
+    "protein_100g": 0.76,
+    "fat_100g": 0.18,
+    "carbs_100g": 8.22,
+    "source_url": "https://fdc.nal.usda.gov/food-details/170394/nutrients"
+  },
+  {
+    "id": 169704,
+    "name_vi": "Cơm gạo lứt chín",
+    "name_en": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+    "image": "assets/kit/img/oatmeal.png",
+    "kcal_100g": 123,
+    "protein_100g": 2.74,
+    "fat_100g": 0.97,
+    "carbs_100g": 25.6,
+    "source_url": "https://fdc.nal.usda.gov/food-details/169704/nutrients"
+  },
+  {
+    "id": 173424,
+    "name_vi": "Trứng luộc chín",
+    "name_en": "Egg, whole, cooked, hard-boiled",
+    "image": "assets/kit/img/eggs.png",
+    "kcal_100g": 155,
+    "protein_100g": 12.6,
+    "fat_100g": 10.6,
+    "carbs_100g": 1.12,
+    "source_url": "https://fdc.nal.usda.gov/food-details/173424/nutrients"
+  },
+  {
+    "id": 173944,
+    "name_vi": "Chuối tươi",
+    "name_en": "Bananas, raw",
+    "image": "assets/kit/img/orange.png",
+    "kcal_100g": 89.0,
+    "protein_100g": 1.09,
+    "fat_100g": 0.33,
+    "carbs_100g": 22.8,
+    "source_url": "https://fdc.nal.usda.gov/food-details/173944/nutrients"
+  },
+  {
+    "id": 173905,
+    "name_vi": "Yến mạch nấu nước, không muối",
+    "name_en": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+    "image": "assets/kit/img/oatmeal.png",
+    "kcal_100g": 71.0,
+    "protein_100g": 2.54,
+    "fat_100g": 1.52,
+    "carbs_100g": 12.0,
+    "source_url": "https://fdc.nal.usda.gov/food-details/173905/nutrients"
+  },
+  {
+    "id": 168484,
+    "name_vi": "Khoai lang luộc, bỏ vỏ",
+    "name_en": "Sweet potato, cooked, boiled, without skin",
+    "image": "assets/kit/img/m_4.png",
+    "kcal_100g": 76.0,
+    "protein_100g": 1.37,
+    "fat_100g": 0.14,
+    "carbs_100g": 17.7,
+    "source_url": "https://fdc.nal.usda.gov/food-details/168484/nutrients"
+  },
+  {
+    "id": 170894,
+    "name_vi": "Sữa chua Hy Lạp không béo, không vị",
+    "name_en": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+    "image": "assets/kit/img/glass-of-milk 1.png",
+    "kcal_100g": 59.0,
+    "protein_100g": 10.2,
+    "fat_100g": 0.39,
+    "carbs_100g": 3.6,
+    "source_url": "https://fdc.nal.usda.gov/food-details/170894/nutrients"
+  },
+  {
+    "id": 175168,
+    "name_vi": "Cá hồi nuôi chín, nhiệt khô",
+    "name_en": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+    "image": "assets/kit/img/nigiri.png",
+    "kcal_100g": 206,
+    "protein_100g": 22.1,
+    "fat_100g": 12.4,
+    "carbs_100g": 0.0,
+    "source_url": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+  }
+]

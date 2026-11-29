@@ -6,7 +6,7 @@
       "label": "Squat",
       "label_en": "Squat",
       "view": "side",
-      "primary": {"name": "knee", "triplets": [[11,13,15],[12,14,16]], "down": "below", "down_threshold": 100, "up_threshold": 160,
+      "primary": {"name": "knee", "triplets": [[11,13,15],[12,14,16]], "down": "below", "down_threshold": 110, "up_threshold": 160,
         "basis": "Hướng dẫn: 'đùi song song với mặt đất' tương ứng góc gối khoảng 90 độ; đứng thẳng là gần 170 độ."},
       "checks": [
         {"name": "torso", "triplet": [5,11,13], "min": 45, "max": 180, "phase": "down", "message_vi": "Giữ ngực thẳng, đừng gập người quá thấp", "message_en": "Keep your chest up, don't bend over too far",
@@ -37,7 +37,7 @@
       "label": "Hít đất",
       "label_en": "Push-up",
       "view": "side",
-      "primary": {"name": "elbow", "triplets": [[5,7,9],[6,8,10]], "down": "below", "down_threshold": 90, "up_threshold": 150,
+      "primary": {"name": "elbow", "triplets": [[5,7,9],[6,8,10]], "down": "below", "down_threshold": 100, "up_threshold": 150,
         "basis": "Hướng dẫn: hạ ngực sát sàn khi gập khuỷu (khoảng 90 độ hoặc nhỏ hơn); đẩy lên là duỗi thẳng tay."},
       "checks": [
         {"name": "body_line", "triplet": [5,11,15], "min": 160, "max": 180, "phase": "down", "message_vi": "Giữ thân thẳng, đừng võng hông hay nhô mông", "message_en": "Keep your body straight, don't sag your hips or push your butt up",

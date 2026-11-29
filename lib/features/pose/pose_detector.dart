@@ -14,7 +14,10 @@ class PoseDetector {
   int msPre = 0, msRun = 0, msOut = 0;
 
   Future<void> load() async =>
-      _session = await OnnxRuntime().createSessionFromAsset(asset);
+      _session = await OnnxRuntime().createSessionFromAsset(
+        asset,
+        options: OrtSessionOptions(intraOpNumThreads: 4),
+      );
 
   Future<void> close() async => _session?.close();
 
@@ -54,7 +57,7 @@ class PoseDetector {
   }
 }
 
-/// YUV420 -> RGB, xoay [rotation] độ (theo chiều kim đồng hồ) -> letterbox 640 -> CHW float 0..1.
+/// YUV420 -> RGB, xoay [rotation] độ (theo chiều kim đồng hồ) -> letterbox kInputSize -> CHW float 0..1.
 /// shortcut: lấy mẫu nearest-neighbor, đủ cho pose; nâng lên bilinear nếu keypoint rung.
 Float32List yuvToLetterboxCHW(
   Uint8List y,
@@ -71,25 +74,42 @@ Float32List yuvToLetterboxCHW(
   final lb = Letterbox(uw, uh);
   const n = kInputSize * kInputSize;
   final out = Float32List(3 * n)..fillRange(0, 3 * n, 114 / 255);
-  for (var Y = 0; Y < kInputSize; Y++) {
-    final py = ((Y - lb.padY) / lb.scale).floor();
-    if (py < 0 || py >= uh) continue;
-    for (var X = 0; X < kInputSize; X++) {
-      final px = ((X - lb.padX) / lb.scale).floor();
-      if (px < 0 || px >= uw) continue;
-      final (rx, ry) = switch (rotation) {
-        90 => (py, h - 1 - px),
-        180 => (w - 1 - px, h - 1 - py),
-        270 => (w - 1 - py, px),
-        _ => (px, py),
-      };
-      final yy = y[ry * yStride + rx].toDouble();
+  // Vùng có ảnh trong ô letterbox; chỉ lặp trong vùng này.
+  final x0 = lb.padX.ceil(), x1 = (kInputSize - lb.padX).floor();
+  final y0 = lb.padY.ceil(), y1 = (kInputSize - lb.padY).floor();
+  final pxs = Int32List(kInputSize);
+  for (var X = x0; X < x1; X++) {
+    pxs[X] = ((X - lb.padX) / lb.scale).floor().clamp(0, uw - 1);
+  }
+  const k = 1 / 255;
+  for (var Y = y0; Y < y1; Y++) {
+    final py = ((Y - lb.padY) / lb.scale).floor().clamp(0, uh - 1);
+    final row = Y * kInputSize;
+    for (var X = x0; X < x1; X++) {
+      final px = pxs[X];
+      final int rx, ry;
+      switch (rotation) {
+        case 90:
+          rx = py;
+          ry = h - 1 - px;
+        case 180:
+          rx = w - 1 - px;
+          ry = h - 1 - py;
+        case 270:
+          rx = w - 1 - py;
+          ry = px;
+        default:
+          rx = px;
+          ry = py;
+      }
+      final yy = y[ry * yStride + rx];
       final uvi = (ry >> 1) * uvStride + (rx >> 1) * uvPixStride;
       final uu = u[uvi] - 128, vv = v[uvi] - 128;
-      final i = Y * kInputSize + X;
-      out[i] = (yy + 1.402 * vv).clamp(0, 255) / 255;
-      out[n + i] = (yy - 0.344136 * uu - 0.714136 * vv).clamp(0, 255) / 255;
-      out[2 * n + i] = (yy + 1.772 * uu).clamp(0, 255) / 255;
+      final i = row + X;
+      // Hệ số BT.601 fixed-point (/256), tránh double + clamp num.
+      out[i] = (yy + ((359 * vv) >> 8)).clamp(0, 255) * k;
+      out[n + i] = (yy - ((88 * uu + 183 * vv) >> 8)).clamp(0, 255) * k;
+      out[2 * n + i] = (yy + ((454 * uu) >> 8)).clamp(0, 255) * k;
     }
   }
   return out;

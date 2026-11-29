@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../../data/api_service.dart';
 import '../../data/user_profile.dart';
+import '../../data/session.dart';
 
 /// Handler nền (isolate riêng). Tin có `notification` được hệ thống tự hiển thị.
 @pragma('vm:entry-point')
@@ -17,6 +18,8 @@ Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
 class PushService {
   /// Tăng mỗi khi người dùng bấm vào thông báo (main.dart lắng nghe để về tab Bài tập).
   static final tapped = ValueNotifier<int>(0);
+  static String? _token;
+  static bool _listening = false;
   static final _local = FlutterLocalNotificationsPlugin();
   static const _channel = AndroidNotificationChannel(
     'daily_reminder',
@@ -44,6 +47,12 @@ class PushService {
           AndroidFlutterLocalNotificationsPlugin
         >()
         ?.createNotificationChannel(_channel);
+    for (final quiet in [false, true]) {
+      await _local.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.createNotificationChannel(
+        AndroidNotificationChannel(quiet ? 'sleep_reminder_quiet' : 'sleep_reminder',
+          quiet ? 'Nhắc giấc ngủ (không rung)' : 'Nhắc giấc ngủ',
+          importance: Importance.high, enableVibration: !quiet));
+    }
     return _local;
   }
 
@@ -69,15 +78,16 @@ class PushService {
 
       FirebaseMessaging.onMessage.listen((m) {
         final n = m.notification;
-        if (n == null) return;
+        if (n == null || !ProfileStore.profile.value.notifications) return;
         _local.show(
           id: m.hashCode,
           title: n.title,
           body: n.body,
           notificationDetails: NotificationDetails(
             android: AndroidNotificationDetails(
-              _channel.id,
-              _channel.name,
+              m.data['type'] == 'sleep' ? (m.data['vibrate'] == 'false' ? 'sleep_reminder_quiet' : 'sleep_reminder') : _channel.id,
+              m.data['type'] == 'sleep' ? 'Nhắc giấc ngủ' : _channel.name,
+              enableVibration: m.data['vibrate'] != 'false',
               importance: Importance.high,
             ),
           ),
@@ -92,6 +102,14 @@ class PushService {
       // ignore: deprecated_member_use
       final token = await fm.getToken();
       if (token != null) await _register(token);
+      if (!_listening) {
+        _listening = true;
+        Session.stage.addListener(() {
+          final token = _token;
+          if (token != null) _register(token);
+          setEnabled(ProfileStore.profile.value.notifications && Session.userId != null);
+        });
+      }
     } catch (e) {
       debugPrint('Lỗi khởi tạo push: $e');
     }
@@ -108,6 +126,7 @@ class PushService {
   }
 
   static Future<void> _register(String token) async {
+    _token = token;
     try {
       await ApiService.registerDevice(token);
     } catch (e) {

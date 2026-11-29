@@ -46,4 +46,16 @@ public class FirebaseService {
         if (token != null && !token.isBlank()) b.setToken(token); else b.setTopic(topic);
         return messaging.send(b.build());
     }
+    public String sendSleep(String title, String body, String token, boolean vibrate) throws FirebaseMessagingException {
+        if (messaging == null) throw new IllegalStateException("Firebase not configured");
+        return messaging.send(Message.builder().setToken(token)
+            .setNotification(Notification.builder().setTitle(title).setBody(body).build())
+            .putData("type", "sleep").putData("vibrate", Boolean.toString(vibrate))
+            .setAndroidConfig(com.google.firebase.messaging.AndroidConfig.builder()
+                .setPriority(com.google.firebase.messaging.AndroidConfig.Priority.HIGH)
+                .setTtl(300000)
+                .setNotification(com.google.firebase.messaging.AndroidNotification.builder()
+                    .setChannelId(vibrate ? "sleep_reminder" : "sleep_reminder_quiet").build()).build())
+            .build());
+    }
 }

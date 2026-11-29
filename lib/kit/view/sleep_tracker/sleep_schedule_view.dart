@@ -26,7 +26,7 @@ Future<void> syncSleepReminders(BuildContext context, SleepAlarm a) async {
   final l = context.l10n;
   final base = Reminders.idFor(a.id, 1);
   await Reminders.cancel([for (var i = 0; i < 16; i++) base + i]);
-  if (!a.enabled) return;
+  if (!a.enabled || SleepStore.remote) return;
   final now = DateTime.now();
   final bedBody = l.kitActBedtimeBody(hhmm(a.wakeHour, a.wakeMinute));
   if (a.days.isEmpty) {
@@ -44,8 +44,12 @@ Future<void> syncSleepReminders(BuildContext context, SleepAlarm a) async {
 
 Future<void> _setEnabled(BuildContext context, SleepAlarm a, bool on) async {
   final n = a.copyWith(enabled: on);
-  await SleepStore.saveAlarm(n);
-  if (context.mounted) await syncSleepReminders(context, n);
+  try {
+    await SleepStore.saveAlarm(n);
+    if (context.mounted) await syncSleepReminders(context, n);
+  } catch (_) {
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Không cập nhật được lịch ngủ. Vui lòng thử lại.')));
+  }
 }
 
 Future<void> _delete(BuildContext context, SleepAlarm a) async {
@@ -61,8 +65,12 @@ Future<void> _delete(BuildContext context, SleepAlarm a) async {
     ),
   );
   if (ok != true) return;
-  await SleepStore.removeAlarm(a.id);
-  if (context.mounted) await syncSleepReminders(context, a.copyWith(enabled: false));
+  try {
+    await SleepStore.removeAlarm(a.id);
+    if (context.mounted) await syncSleepReminders(context, a.copyWith(enabled: false));
+  } catch (_) {
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Không xóa được lịch ngủ. Vui lòng thử lại.')));
+  }
 }
 
 /// Hai dòng (giờ ngủ, báo thức) cho mỗi lịch áp dụng vào [day]; "sau ..." tính từ bây giờ.

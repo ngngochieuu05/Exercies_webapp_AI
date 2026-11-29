@@ -6,8 +6,12 @@ import '../../common_widget/profile_avatar.dart';
 import '../../common_widget/round_button.dart';
 import '../../common_widget/setting_row.dart';
 import '../../common_widget/title_subtitle_cell.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 
+import '../../../data/api_service.dart';
+import '../../../data/profile_extras.dart';
+import '../../../data/session.dart';
 import '../../../data/user_profile.dart';
 import '../../../features/notifications/push_service.dart';
 import '../home/activity_tracker_view.dart';
@@ -21,6 +25,110 @@ class ProfileView extends StatefulWidget {
 }
 
 class _ProfileViewState extends State<ProfileView> {
+  Future<int?>? _week; // số ngày có tập trong tuần này
+
+  @override
+  void initState() {
+    super.initState();
+    ProfileExtras.load();
+    _week = _weekDays();
+  }
+
+  Future<int?> _weekDays() async {
+    try {
+      final now = DateTime.now();
+      final start = DateTime(now.year, now.month, now.day).subtract(Duration(days: now.weekday - 1));
+      final days = {
+        for (final g in await ApiService.getWorkouts())
+          if (g.completedAt != null && !g.completedAt!.isBefore(start))
+            DateTime(g.completedAt!.year, g.completedAt!.month, g.completedAt!.day)
+      };
+      return days.length;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _pickGoal() async {
+    final l = context.l10n;
+    final n = await showModalBottomSheet<int>(
+      context: context,
+      backgroundColor: TColor.white,
+      builder: (_) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          for (var i = 1; i <= 7; i++)
+            ListTile(
+              title: Text(l.profDaysPerWeek(i), style: TextStyle(color: TColor.black, fontSize: 14)),
+              trailing: i == ProfileExtras.weeklyGoal.value ? Icon(LucideIcons.check, color: TColor.primaryColor1) : null,
+              onTap: () => Navigator.pop(context, i),
+            ),
+        ]),
+      ),
+    );
+    if (n != null) await ProfileExtras.setWeeklyGoal(n);
+  }
+
+  Widget _guestBanner() {
+    final l = context.l10n;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 15),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: TColor.lightGray, borderRadius: BorderRadius.circular(12)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(LucideIcons.info, size: 18, color: TColor.primaryColor1),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l.profGuestBanner, style: TextStyle(color: TColor.black, fontSize: 13, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 2),
+            Text(l.profGuestBannerDesc, style: TextStyle(color: TColor.gray, fontSize: 12)),
+          ]),
+        ),
+      ]),
+    );
+  }
+
+  Widget _goalCard() {
+    final l = context.l10n;
+    return ValueListenableBuilder<int>(
+      valueListenable: ProfileExtras.weeklyGoal,
+      builder: (context, goal, _) => FutureBuilder<int?>(
+        future: _week,
+        builder: (context, snap) {
+          final done = snap.data ?? 0;
+          return InkWell(
+            borderRadius: BorderRadius.circular(15),
+            onTap: _pickGoal,
+            child: Container(
+              padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                  color: TColor.card, borderRadius: BorderRadius.circular(15), boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Expanded(child: Text(l.profWeeklyGoal, style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w700))),
+                  Text(l.profDaysPerWeek(goal), style: TextStyle(color: TColor.gray, fontSize: 12)),
+                  const SizedBox(width: 6),
+                  Icon(LucideIcons.pencil, size: 14, color: TColor.gray),
+                ]),
+                const SizedBox(height: 8),
+                Text(snap.data == null && snap.connectionState == ConnectionState.done ? '-' : l.profWeekProgress(done, goal),
+                    style: TextStyle(color: TColor.gray, fontSize: 12)),
+                const SizedBox(height: 8),
+                LinearProgressIndicator(
+                  value: (done / goal).clamp(0, 1).toDouble(),
+                  minHeight: 6,
+                  color: TColor.primaryColor1,
+                  backgroundColor: TColor.lightGray,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ]),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   void _go(Widget w) => Navigator.push(context, MaterialPageRoute(builder: (_) => w));
 
   Widget _page(String tag) => switch (tag) {
@@ -28,6 +136,7 @@ class _ProfileViewState extends State<ProfileView> {
         '2' => const AchievementsView(),
         '3' => const ActivityHistoryView(),
         '4' => const ActivityTrackerView(),
+        '8' => const WeightProgressView(),
         '5' => const ContactView(),
         '6' => const PrivacyView(),
         _ => const SettingsView(),
@@ -60,7 +169,8 @@ class _ProfileViewState extends State<ProfileView> {
       "image": "assets/kit/img/p_workout.png",
       "name": context.l10n.kitProfileWorkoutProgress,
       "tag": "4"
-    }
+    },
+    {"image": "assets/kit/img/p_workout.png", "name": context.l10n.profWeightProgress, "tag": "8"},
   ];
 
   List get otherArr => [
@@ -116,6 +226,7 @@ class _ProfileViewState extends State<ProfileView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (Session.isGuest) _guestBanner(),
               Row(
                 children: [
                   ProfileAvatar(path: p.avatarPath),
@@ -193,6 +304,10 @@ class _ProfileViewState extends State<ProfileView> {
                   ),
                 ],
               ),
+              const SizedBox(
+                height: 25,
+              ),
+              _goalCard(),
               const SizedBox(
                 height: 25,
               ),

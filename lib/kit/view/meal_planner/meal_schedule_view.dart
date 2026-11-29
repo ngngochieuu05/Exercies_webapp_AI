@@ -32,7 +32,7 @@ Future<void> toggleMealReminder(BuildContext context, MealEntry e) async {
   final id = Reminders.idFor(e.id, 2);
   final messenger = ScaffoldMessenger.of(context);
   if (e.remind) {
-    await MealStore.save(e.copyWith(remind: false));
+    try { await MealStore.save(e.copyWith(remind: false)); } catch (_) { messenger.showSnackBar(const SnackBar(content: Text("Không lưu được / Save failed"))); return; }
     await Reminders.cancel([id]);
     messenger.showSnackBar(SnackBar(content: Text(l.kitActReminderOff)));
     return;
@@ -40,14 +40,21 @@ Future<void> toggleMealReminder(BuildContext context, MealEntry e) async {
   final t = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(e.at));
   if (t == null) return;
   final n = e.copyWith(at: DateTime(e.at.year, e.at.month, e.at.day, t.hour, t.minute), remind: true);
-  await MealStore.save(n);
+  try { await MealStore.save(n); } catch (_) { messenger.showSnackBar(const SnackBar(content: Text("Không lưu được / Save failed"))); return; }
   await Reminders.once(id, l.kitActMealReminder, '${slotLabel(l, n.slot)}: ${n.name}', n.at);
   messenger.showSnackBar(SnackBar(content: Text(l.kitActReminderSet(_hhmm(n.at)))));
 }
 
-Future<void> deleteMeal(MealEntry e) async {
-  await MealStore.remove(e.id);
-  await Reminders.cancel([Reminders.idFor(e.id, 2)]);
+Future<bool> deleteMeal(BuildContext context, MealEntry e) async {
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    await MealStore.remove(e.id);
+    await Reminders.cancel([Reminders.idFor(e.id, 2)]);
+    return true;
+  } catch (_) {
+    messenger.showSnackBar(const SnackBar(content: Text('Không xóa được / Delete failed')));
+    return false;
+  }
 }
 
 class MealScheduleView extends StatefulWidget {
@@ -126,7 +133,7 @@ class _MealScheduleViewState extends State<MealScheduleView> {
             mObj: {"name": e.name, "image": e.image, "time": "${_hhmm(e.at)} | ${e.kcal} kCal"},
             index: index,
             onRemind: () => toggleMealReminder(context, e),
-            onDelete: () => deleteMeal(e),
+            onDelete: () => deleteMeal(context, e),
           );
         },
       ),

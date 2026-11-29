@@ -1804,4 +1804,138 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kitActReminderOff => 'Đã tắt nhắc';
+
+  @override
+  String get profGuestBanner => 'Đang dùng chế độ khách';
+
+  @override
+  String get profGuestBannerDesc =>
+      'Dữ liệu chỉ lưu trên máy này. Đăng ký tài khoản để đồng bộ giữa các thiết bị.';
+
+  @override
+  String get profWeightProgress => 'Tiến trình cân nặng';
+
+  @override
+  String get profWeightLog => 'Ghi cân nặng';
+
+  @override
+  String get profWeightEmpty => 'Chưa có bản ghi cân nặng nào.';
+
+  @override
+  String get profWeightPrompt => 'Cân nặng hôm nay (kg)';
+
+  @override
+  String get profWeeklyGoal => 'Mục tiêu mỗi tuần';
+
+  @override
+  String profWeekProgress(int done, int goal) {
+    return 'Tuần này: $done/$goal buổi';
+  }
+
+  @override
+  String profDaysPerWeek(int n) {
+    return '$n buổi/tuần';
+  }
+
+  @override
+  String get ppEmpty =>
+      'Chưa có ảnh tiến trình. Nhấn nút máy ảnh để chụp tấm đầu tiên.';
+
+  @override
+  String ppNextOn(String date) {
+    return 'Lần chụp tiếp theo khoảng $date';
+  }
+
+  @override
+  String get ppSaveTitle => 'Lưu ảnh tiến trình';
+
+  @override
+  String get ppAngle => 'Góc chụp';
+
+  @override
+  String get ppWeight => 'Cân nặng (kg)';
+
+  @override
+  String get ppHeight => 'Chiều cao (cm)';
+
+  @override
+  String get ppBodyFat => 'Tỉ lệ mỡ (%) - không bắt buộc';
+
+  @override
+  String get ppSave => 'Lưu';
+
+  @override
+  String get ppCancel => 'Hủy';
+
+  @override
+  String get ppSaved => 'Đã lưu ảnh';
+
+  @override
+  String get ppSavedLocal => 'Đã lưu trên máy. Sẽ thử tải lên đám mây lại sau.';
+
+  @override
+  String get ppSaveFailed => 'Không lưu được ảnh';
+
+  @override
+  String get ppCameraFailed => 'Không mở được máy ảnh';
+
+  @override
+  String get ppDelete => 'Xóa ảnh';
+
+  @override
+  String get ppDeleteConfirm => 'Xóa vĩnh viễn ảnh này?';
+
+  @override
+  String get ppDeleted => 'Đã xóa ảnh';
+
+  @override
+  String get ppDeleteFailed => 'Không xóa được ảnh';
+
+  @override
+  String get ppGuestNote => 'Chế độ khách: ảnh chỉ lưu trên máy này.';
+
+  @override
+  String get ppNeedTwo => 'Cần ít nhất 2 ảnh để so sánh.';
+
+  @override
+  String get ppPickFirst => 'Ảnh thứ nhất';
+
+  @override
+  String get ppPickSecond => 'Ảnh thứ hai';
+
+  @override
+  String get ppSelectPhoto => 'Chọn ảnh';
+
+  @override
+  String get ppPickBoth => 'Hãy chọn hai ảnh khác nhau trước.';
+
+  @override
+  String get ppMetrics => 'Chỉ số cơ thể';
+
+  @override
+  String get ppNoData => 'Chưa có dữ liệu';
+
+  @override
+  String get ppBmi => 'BMI';
+
+  @override
+  String get ppInvalidWeight => 'Nhập cân nặng từ 20 đến 400 kg';
+
+  @override
+  String get ppInvalidHeight => 'Nhập chiều cao từ 50 đến 250 cm';
+
+  @override
+  String get ppInvalidBodyFat => 'Tỉ lệ mỡ phải từ 1 đến 70 %';
+
+  @override
+  String get ppDifference => 'Chênh lệch';
+
+  @override
+  String get ppPhotoDetail => 'Chi tiết ảnh';
+
+  @override
+  String get ppSyncing => 'Đang đồng bộ ảnh...';
+
+  @override
+  String get ppDate => 'Ngày chụp';
 }

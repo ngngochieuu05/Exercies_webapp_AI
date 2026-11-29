@@ -220,12 +220,12 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
                                     value: name,
                                     child: Text(
                                       name,
-                                      style: TextStyle(
-                                          color: TColor.gray, fontSize: 14),
+                                      style: TextStyle(color: TColor.black, fontSize: 14),
                                     ),
                                   ))
                               .toList(),
                           onChanged: (value) {},
+                          borderRadius: BorderRadius.circular(14),
                           icon: Icon(Icons.expand_more, color: Colors.white),
                           hint: Text(
                             context.l10n.kitActWeekly,

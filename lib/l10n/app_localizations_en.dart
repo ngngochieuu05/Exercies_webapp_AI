@@ -1829,4 +1829,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitActReminderOff => 'Reminder turned off';
+
+  @override
+  String get profGuestBanner => 'Guest mode';
+
+  @override
+  String get profGuestBannerDesc =>
+      'Data is stored on this device only. Sign up to sync across devices.';
+
+  @override
+  String get profWeightProgress => 'Weight progress';
+
+  @override
+  String get profWeightLog => 'Log weight';
+
+  @override
+  String get profWeightEmpty => 'No weight entries yet.';
+
+  @override
+  String get profWeightPrompt => 'Today\'s weight (kg)';
+
+  @override
+  String get profWeeklyGoal => 'Weekly goal';
+
+  @override
+  String profWeekProgress(int done, int goal) {
+    return 'This week: $done/$goal sessions';
+  }
+
+  @override
+  String profDaysPerWeek(int n) {
+    return '$n sessions/week';
+  }
+
+  @override
+  String get ppEmpty =>
+      'No progress photos yet. Tap the camera button to take your first one.';
+
+  @override
+  String ppNextOn(String date) {
+    return 'Next photo around $date';
+  }
+
+  @override
+  String get ppSaveTitle => 'Save progress photo';
+
+  @override
+  String get ppAngle => 'Angle';
+
+  @override
+  String get ppWeight => 'Weight (kg)';
+
+  @override
+  String get ppHeight => 'Height (cm)';
+
+  @override
+  String get ppBodyFat => 'Body fat (%) - optional';
+
+  @override
+  String get ppSave => 'Save';
+
+  @override
+  String get ppCancel => 'Cancel';
+
+  @override
+  String get ppSaved => 'Photo saved';
+
+  @override
+  String get ppSavedLocal =>
+      'Saved on this device. Cloud upload will retry later.';
+
+  @override
+  String get ppSaveFailed => 'Could not save the photo';
+
+  @override
+  String get ppCameraFailed => 'Could not open the camera';
+
+  @override
+  String get ppDelete => 'Delete photo';
+
+  @override
+  String get ppDeleteConfirm => 'Delete this photo permanently?';
+
+  @override
+  String get ppDeleted => 'Photo deleted';
+
+  @override
+  String get ppDeleteFailed => 'Could not delete the photo';
+
+  @override
+  String get ppGuestNote => 'Guest mode: photos are kept on this device only.';
+
+  @override
+  String get ppNeedTwo => 'Take at least 2 photos to compare.';
+
+  @override
+  String get ppPickFirst => 'First photo';
+
+  @override
+  String get ppPickSecond => 'Second photo';
+
+  @override
+  String get ppSelectPhoto => 'Select photo';
+
+  @override
+  String get ppPickBoth => 'Select two different photos first.';
+
+  @override
+  String get ppMetrics => 'Body metrics';
+
+  @override
+  String get ppNoData => 'No data';
+
+  @override
+  String get ppBmi => 'BMI';
+
+  @override
+  String get ppInvalidWeight => 'Enter a weight between 20 and 400 kg';
+
+  @override
+  String get ppInvalidHeight => 'Enter a height between 50 and 250 cm';
+
+  @override
+  String get ppInvalidBodyFat => 'Body fat must be between 1 and 70 %';
+
+  @override
+  String get ppDifference => 'Difference';
+
+  @override
+  String get ppPhotoDetail => 'Photo detail';
+
+  @override
+  String get ppSyncing => 'Syncing photos...';
+
+  @override
+  String get ppDate => 'Date taken';
 }

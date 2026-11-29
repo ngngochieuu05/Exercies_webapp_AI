@@ -32,7 +32,7 @@ public class DeviceWorkoutController {
         jdbc.update("""
                 INSERT INTO device_tokens(user_id, fcm_token, platform) VALUES (?,?,?)
                 ON CONFLICT (fcm_token) DO UPDATE SET platform = EXCLUDED.platform,
-                  user_id = COALESCE(EXCLUDED.user_id, device_tokens.user_id), updated_at = now()""",
+                  user_id = EXCLUDED.user_id, updated_at = now()""",
                 userId, r.fcmToken(), r.platform());
         return Map.of("status", "registered");
     }

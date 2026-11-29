@@ -73,7 +73,7 @@ class _PoseScreenState extends State<PoseScreen> {
     final cam = _cams[_camIdx];
     final ctrl = CameraController(
       cam,
-      ResolutionPreset.medium,
+      ResolutionPreset.low,
       enableAudio: false,
       imageFormatGroup: ImageFormatGroup.yuv420,
     );

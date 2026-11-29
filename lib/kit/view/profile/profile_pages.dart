@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/locale_mode.dart';
 import '../../../core/theme_mode.dart';
 import '../../../data/api_service.dart';
+import '../../../data/profile_extras.dart';
 import '../../../data/session.dart';
 import '../../../data/user_profile.dart';
 import '../../../data/workout_log.dart';
@@ -137,6 +139,7 @@ class _EditProfileViewState extends State<EditProfileView> {
     if (_weight.text.isNotEmpty && (w == null || w < 20 || w > 400)) return _snack(l.profErrWeight);
     if (_year.text.isNotEmpty && (y == null || y < 1900 || y > DateTime.now().year)) return _snack(l.profErrYear);
     final old = ProfileStore.profile.value.avatarPath;
+    final oldW = ProfileStore.profile.value.weightKg;
     await ProfileStore.save(UserProfile(
       name: _name.text.trim(),
       gender: _gender ?? '',
@@ -147,7 +150,11 @@ class _EditProfileViewState extends State<EditProfileView> {
       notifications: ProfileStore.profile.value.notifications,
       avatarPath: _avatar,
     ));
-    if (old != null && old != _avatar) File(old).delete().ignore();
+    if (w != null && w != oldW) await ProfileExtras.logWeight(w, heightCm: h);
+    if (old != _avatar) {
+      ProfileExtras.syncAvatar(_avatar);
+      if (old != null) File(old).delete().ignore();
+    }
     if (!mounted) return;
     _snack(l.profSaved);
     Navigator.pop(context);
@@ -296,6 +303,89 @@ class _EditProfileViewState extends State<EditProfileView> {
             RoundButton(title: l.kitWorkSave, onPressed: _save),
           ]),
         ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Tiến trình cân nặng
+class WeightProgressView extends StatelessWidget {
+  const WeightProgressView({super.key});
+
+  Future<void> _add(BuildContext context) async {
+    final l = context.l10n;
+    final c = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.profWeightLog),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: InputDecoration(hintText: l.profWeightPrompt),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.profCancel)),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.profConfirm)),
+        ],
+      ),
+    );
+    final kg = double.tryParse(c.text.trim().replaceAll(',', '.'));
+    c.dispose();
+    if (ok != true) return;
+    if (kg == null || kg < 20 || kg > 400) {
+      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.profErrWeight)));
+      return;
+    }
+    await ProfileExtras.logWeight(kg);
+    await ProfileStore.save(ProfileStore.profile.value.copyWith(weightKg: kg)); // cân nặng hiện tại = bản ghi mới nhất
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return ProfileSubPage(
+      title: l.profWeightProgress,
+      body: ValueListenableBuilder<List<WeightEntry>>(
+        valueListenable: ProfileExtras.weights,
+        builder: (context, list, _) {
+          final rev = list.reversed.toList();
+          String two(int n) => n.toString().padLeft(2, '0');
+          return Column(children: [
+            Expanded(
+              child: rev.isEmpty
+                  ? Center(child: Text(l.profWeightEmpty, style: TextStyle(color: TColor.gray)))
+                  : ListView.separated(
+                      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+                      itemCount: rev.length,
+                      separatorBuilder: (_, __) => const Divider(height: 1),
+                      itemBuilder: (_, i) {
+                        final e = rev[i];
+                        final d = i + 1 < rev.length ? e.kg - rev[i + 1].kg : null;
+                        final delta = d == null || d == 0 ? '' : '  -  ${d > 0 ? '+' : ''}${d.toStringAsFixed(1)} kg';
+                        return ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text('${e.kg == e.kg.roundToDouble() ? e.kg.round() : e.kg.toStringAsFixed(1)} kg',
+                              style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500)),
+                          subtitle: Text('${two(e.day.day)}/${two(e.day.month)}/${e.day.year}$delta',
+                              style: TextStyle(color: TColor.gray, fontSize: 12)),
+                          trailing: IconButton(
+                            icon: Icon(LucideIcons.trash2, size: 18, color: TColor.gray),
+                            onPressed: () => ProfileExtras.deleteWeight(e),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(25, 8, 25, 15),
+                child: RoundButton(title: l.profWeightLog, onPressed: () => _add(context)),
+              ),
+            ),
+          ]);
+        },
       ),
     );
   }

@@ -1,7 +1,8 @@
 import 'dart:math';
 
-const int kInputSize = 640;
-const int kNumAnchors = 8400;
+/// Model xuất 320x320 (4x nhanh hơn 640 trên CPU, keypoint lệch vài px): output [1,56,2100].
+const int kInputSize = 320;
+const int kNumAnchors = 2100; // (320/8)^2 + (320/16)^2 + (320/32)^2
 const int kNumKeypoints = 17;
 
 /// Cặp keypoint COCO nối thành khung xương.
@@ -42,7 +43,7 @@ class Detection {
   final List<Keypoint> keypoints;
 }
 
-/// Tham số letterbox: ảnh (w,h) upright -> 640x640.
+/// Tham số letterbox: ảnh (w,h) upright -> kInputSize^2.
 class Letterbox {
   Letterbox(int w, int h)
     : scale = kInputSize / max(w, h),
@@ -72,7 +73,7 @@ List<Detection> nms(List<Detection> dets, {double iouThr = 0.7}) {
   return keep;
 }
 
-/// Giải mã output [1,56,8400] (flat, attribute-major) về toạ độ ảnh upright gốc.
+/// Giải mã output [1,56,2100] (flat, attribute-major) về toạ độ ảnh upright gốc.
 List<Detection> decodeOutput(
   List<num> out,
   Letterbox lb, {

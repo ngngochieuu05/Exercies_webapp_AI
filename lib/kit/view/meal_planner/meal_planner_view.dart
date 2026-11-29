@@ -1,4 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
+import 'package:exercies_app_vlm/data/food_repository.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/data/activity_store.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,6 +28,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
   void initState() {
     super.initState();
     MealStore.load();
+    FoodRepository.load().then((_) { if (mounted) setState(() {}); }).catchError((Object _) {});
   }
 
   List get findEatArr => [
@@ -83,6 +85,9 @@ class _MealPlannerViewState extends State<MealPlannerView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            ValueListenableBuilder<String?>(valueListenable: MealStore.error,
+              builder: (_, error, _) => error == null ? const SizedBox.shrink() : ListTile(
+                title: Text(error), trailing: IconButton(icon: const Icon(Icons.refresh), onPressed: MealStore.load))),
             Padding(
               padding: const EdgeInsets.all(20.0),
               child: Column(
@@ -112,12 +117,12 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                                         value: p.$1,
                                         child: Text(
                                           p.$2,
-                                          style: TextStyle(
-                                              color: TColor.gray, fontSize: 14),
+                                          style: TextStyle(color: TColor.black, fontSize: 14),
                                         ),
                                       ))
                                   .toList(),
                               onChanged: (v) => setState(() => _days = v ?? 7),
+                              borderRadius: BorderRadius.circular(14),
                               icon:
                                   Icon(Icons.expand_more, color: Colors.white),
                               hint: Text(
@@ -317,12 +322,12 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                                         value: s ?? '',
                                         child: Text(
                                           s == null ? context.l10n.kitActAll : slotLabel(context.l10n, s),
-                                          style: TextStyle(
-                                              color: TColor.gray, fontSize: 14),
+                                          style: TextStyle(color: TColor.black, fontSize: 14),
                                         ),
                                       ))
                                   .toList(),
                               onChanged: (v) => setState(() => _slot = (v == null || v.isEmpty) ? null : v),
+                              borderRadius: BorderRadius.circular(14),
                               icon:
                                   Icon(Icons.expand_more, color: Colors.white),
                               hint: Text(
@@ -344,7 +349,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                     Dismissible(
                       key: ValueKey(e.id),
                       direction: DismissDirection.endToStart,
-                      onDismissed: (_) => deleteMeal(e),
+                      confirmDismiss: (_) => deleteMeal(context, e),
                       background: Container(
                         alignment: Alignment.centerRight,
                         padding: const EdgeInsets.only(right: 20),

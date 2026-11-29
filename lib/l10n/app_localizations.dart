@@ -3439,6 +3439,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder turned off'**
   String get kitActReminderOff;
+
+  /// No description provided for @profGuestBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest mode'**
+  String get profGuestBanner;
+
+  /// No description provided for @profGuestBannerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Data is stored on this device only. Sign up to sync across devices.'**
+  String get profGuestBannerDesc;
+
+  /// No description provided for @profWeightProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight progress'**
+  String get profWeightProgress;
+
+  /// No description provided for @profWeightLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log weight'**
+  String get profWeightLog;
+
+  /// No description provided for @profWeightEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No weight entries yet.'**
+  String get profWeightEmpty;
+
+  /// No description provided for @profWeightPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s weight (kg)'**
+  String get profWeightPrompt;
+
+  /// No description provided for @profWeeklyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly goal'**
+  String get profWeeklyGoal;
+
+  /// No description provided for @profWeekProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'This week: {done}/{goal} sessions'**
+  String profWeekProgress(int done, int goal);
+
+  /// No description provided for @profDaysPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} sessions/week'**
+  String profDaysPerWeek(int n);
+
+  /// No description provided for @ppEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No progress photos yet. Tap the camera button to take your first one.'**
+  String get ppEmpty;
+
+  /// No description provided for @ppNextOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next photo around {date}'**
+  String ppNextOn(String date);
+
+  /// No description provided for @ppSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save progress photo'**
+  String get ppSaveTitle;
+
+  /// No description provided for @ppAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Angle'**
+  String get ppAngle;
+
+  /// No description provided for @ppWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get ppWeight;
+
+  /// No description provided for @ppHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get ppHeight;
+
+  /// No description provided for @ppBodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Body fat (%) - optional'**
+  String get ppBodyFat;
+
+  /// No description provided for @ppSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get ppSave;
+
+  /// No description provided for @ppCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get ppCancel;
+
+  /// No description provided for @ppSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo saved'**
+  String get ppSaved;
+
+  /// No description provided for @ppSavedLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device. Cloud upload will retry later.'**
+  String get ppSavedLocal;
+
+  /// No description provided for @ppSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the photo'**
+  String get ppSaveFailed;
+
+  /// No description provided for @ppCameraFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the camera'**
+  String get ppCameraFailed;
+
+  /// No description provided for @ppDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get ppDelete;
+
+  /// No description provided for @ppDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo permanently?'**
+  String get ppDeleteConfirm;
+
+  /// No description provided for @ppDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo deleted'**
+  String get ppDeleted;
+
+  /// No description provided for @ppDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the photo'**
+  String get ppDeleteFailed;
+
+  /// No description provided for @ppGuestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest mode: photos are kept on this device only.'**
+  String get ppGuestNote;
+
+  /// No description provided for @ppNeedTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take at least 2 photos to compare.'**
+  String get ppNeedTwo;
+
+  /// No description provided for @ppPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First photo'**
+  String get ppPickFirst;
+
+  /// No description provided for @ppPickSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Second photo'**
+  String get ppPickSecond;
+
+  /// No description provided for @ppSelectPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Select photo'**
+  String get ppSelectPhoto;
+
+  /// No description provided for @ppPickBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Select two different photos first.'**
+  String get ppPickBoth;
+
+  /// No description provided for @ppMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Body metrics'**
+  String get ppMetrics;
+
+  /// No description provided for @ppNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get ppNoData;
+
+  /// No description provided for @ppBmi.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI'**
+  String get ppBmi;
+
+  /// No description provided for @ppInvalidWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight between 20 and 400 kg'**
+  String get ppInvalidWeight;
+
+  /// No description provided for @ppInvalidHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a height between 50 and 250 cm'**
+  String get ppInvalidHeight;
+
+  /// No description provided for @ppInvalidBodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Body fat must be between 1 and 70 %'**
+  String get ppInvalidBodyFat;
+
+  /// No description provided for @ppDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Difference'**
+  String get ppDifference;
+
+  /// No description provided for @ppPhotoDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo detail'**
+  String get ppPhotoDetail;
+
+  /// No description provided for @ppSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing photos...'**
+  String get ppSyncing;
+
+  /// No description provided for @ppDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date taken'**
+  String get ppDate;
 }
 
 class _AppLocalizationsDelegate

@@ -1,16 +1,15 @@
-import 'package:exercies_app_vlm/core/locale_mode.dart';
-import 'package:dotted_dashed_line/dotted_dashed_line.dart';
-import 'package:exercies_app_vlm/kit/common_widget/profile_avatar.dart';
-import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
-import 'package:exercies_app_vlm/kit/common_widget/workout_row.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:simple_animation_progress_bar/simple_animation_progress_bar.dart';
-import 'package:simple_circular_progress_bar/simple_circular_progress_bar.dart';
+import 'package:fl_chart/fl_chart.dart';
+
+import '../../../core/locale_mode.dart';
 import '../../../data/api_service.dart';
+import '../../../data/activity_store.dart';
+import '../../../data/home_repository.dart';
+import '../../../data/session.dart';
 import '../../../data/user_profile.dart';
 import '../../../data/workout_log.dart';
 import '../../common/colo_extension.dart';
+import '../../common_widget/profile_avatar.dart';
 import 'activity_tracker_view.dart';
 import 'finished_workout_view.dart';
 import 'notification_view.dart';
@@ -18,8 +17,8 @@ import 'notification_view.dart';
 class HomeView extends StatefulWidget {
   final Future<List<WorkoutLog>> Function()? loadLogs;
   final Future<Map<String, String>> Function()? loadNames;
-  const HomeView({super.key, this.loadLogs, this.loadNames});
-
+  final Future<HomeDaily> Function()? loadDaily;
+  const HomeView({super.key, this.loadLogs, this.loadNames, this.loadDaily});
   @override
   State<HomeView> createState() => _HomeViewState();
 }
@@ -27,11 +26,17 @@ class HomeView extends StatefulWidget {
 class _HomeViewState extends State<HomeView> {
   List<WorkoutLog> _logs = [];
   Map<String, String> _names = {};
+  HomeDaily _daily = const HomeDaily();
+  bool _loading = true, _failed = false, _dailyFailed = false;
+  DateTime _day = DateTime.now();
+  String tr(String vi, String en) =>
+      Localizations.localeOf(context).languageCode == 'vi' ? vi : en;
 
   @override
   void initState() {
     super.initState();
     ProfileStore.profile.addListener(_onProfile);
+    SleepStore.entries.addListener(_onProfile);
     _load();
   }
 
@@ -42,924 +47,529 @@ class _HomeViewState extends State<HomeView> {
   @override
   void dispose() {
     ProfileStore.profile.removeListener(_onProfile);
+    SleepStore.entries.removeListener(_onProfile);
     super.dispose();
   }
 
   Future<void> _load() async {
-    try {
-      _names = await (widget.loadNames ?? loadExerciseNames)();
-    } catch (_) {}
-    try {
-      _logs = newestFirst(await (widget.loadLogs ?? ApiService.getWorkouts)());
-    } catch (_) {} // lỗi mạng -> danh sách trống
-    if (mounted) setState(() {});
+    final uid = Session.userId;
+    final day = DateTime.now();
+    if (mounted) {
+      setState(() {
+        _loading = true;
+        _failed = false;
+        _dailyFailed = false;
+      });
+    }
+    var failed = false, dailyFailed = false;
+    List<WorkoutLog> logs = [];
+    Map<String, String> names = {};
+    HomeDaily daily = const HomeDaily();
+    await Future.wait([
+      if (widget.loadLogs == null)
+        SleepStore.load().catchError((Object _) {
+          failed = true;
+        }),
+      () async {
+        try {
+          names = await (widget.loadNames ?? loadExerciseNames)();
+        } catch (_) {}
+      }(),
+      () async {
+        try {
+          logs = newestFirst(
+            await (widget.loadLogs ?? ApiService.getWorkouts)(),
+          );
+        } catch (_) {
+          failed = true;
+        }
+      }(),
+      () async {
+        try {
+          daily = await (widget.loadDaily?.call() ?? HomeRepository.load(day));
+        } catch (_) {
+          failed = dailyFailed = true;
+        }
+      }(),
+      if (widget.loadLogs == null && uid != null) ProfileStore.load(uid),
+    ]);
+    if (!mounted || Session.userId != uid) return;
+    setState(() {
+      _logs = logs;
+      _names = names;
+      _daily = daily;
+      _day = day;
+      _loading = false;
+      _failed = failed;
+      _dailyFailed = dailyFailed;
+    });
   }
 
-  List<int> showingTooltipOnSpots = [21];
+  Future<void> _edit() async {
+    if (_dailyFailed) {
+      await _load();
+      return;
+    }
+    final values = [
+      _daily.waterMl,
+      _daily.sleepMinutes,
+      _daily.heartRate,
+      _daily.caloriesBurned,
+      _daily.waterTargetMl,
+      _daily.workoutTargetMinutes,
+    ];
+    final controllers = [
+      for (final v in values) TextEditingController(text: v?.toString() ?? ''),
+    ];
+    final labels = [
+      tr('Nước đã uống (ml)', 'Water consumed (ml)'),
+      tr('Giấc ngủ đã ghi (phút)', 'Recorded sleep (minutes)'),
+      tr('Nhịp tim đã đo (BPM)', 'Measured heart rate (BPM)'),
+      tr('Calo tiêu hao đã ghi (kcal)', 'Recorded burned calories (kcal)'),
+      tr('Mục tiêu nước (ml)', 'Water target (ml)'),
+      tr('Mục tiêu tập (phút)', 'Workout target (minutes)'),
+    ];
+    final limits = [
+      (0, 20000),
+      (0, 1440),
+      (20, 250),
+      (0, 20000),
+      (100, 20000),
+      (1, 1440),
+    ];
+    final form = GlobalKey<FormState>();
+    bool saving = false;
+    String? error;
+    final uid = Session.userId;
+    final day = _day;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: Text(tr('Ghi số liệu hôm nay', 'Record today’s measurements')),
+          content: SizedBox(
+            width: 360,
+            child: SingleChildScrollView(
+              child: Form(
+                key: form,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      tr(
+                        'Để trống nếu chưa đo. Các giá trị do bạn nhập, không phải dữ liệu cảm biến.',
+                        'Leave unknown measurements blank. These are manually recorded, not sensor readings.',
+                      ),
+                    ),
+                    for (var i = 0; i < controllers.length; i++)
+                      TextFormField(
+                        controller: controllers[i],
+                        enabled: !saving,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(labelText: labels[i]),
+                        validator: (s) {
+                          if ((s ?? '').trim().isEmpty && i < 4) return null;
+                          final n = int.tryParse(s?.trim() ?? '');
+                          return n == null ||
+                                  n < limits[i].$1 ||
+                                  n > limits[i].$2
+                              ? '${limits[i].$1} – ${limits[i].$2}'
+                              : null;
+                        },
+                      ),
+                    if (error != null)
+                      Text(error!, style: const TextStyle(color: Colors.red)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: saving ? null : () => Navigator.pop(context),
+              child: Text(tr('Hủy', 'Cancel')),
+            ),
+            TextButton(
+              onPressed: saving
+                  ? null
+                  : () async {
+                      if (!form.currentState!.validate()) return;
+                      update(() {
+                        saving = true;
+                        error = null;
+                      });
+                      final v = controllers
+                          .map((c) => int.tryParse(c.text.trim()))
+                          .toList();
+                      final data = HomeDaily(
+                        waterMl: v[0],
+                        sleepMinutes: v[1],
+                        heartRate: v[2],
+                        caloriesBurned: v[3],
+                        waterTargetMl: v[4]!,
+                        workoutTargetMinutes: v[5]!,
+                      );
+                      try {
+                        if (Session.userId != uid) {
+                          throw StateError('Account changed');
+                        }
+                        await HomeRepository.save(day, data);
+                        if (!mounted || Session.userId != uid) return;
+                        setState(() => _daily = data);
+                        if (context.mounted) Navigator.pop(context);
+                      } catch (_) {
+                        if (context.mounted) {
+                          update(() {
+                            saving = false;
+                            error = tr(
+                              'Chưa lưu được. Kiểm tra kết nối và thử lại.',
+                              'Could not save. Check connection and retry.',
+                            );
+                          });
+                        }
+                      }
+                    },
+              child: Text(
+                saving ? tr('Đang lưu…', 'Saving…') : tr('Lưu', 'Save'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    // Dialog route finishes its exit transition before disposing input controllers.
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    for (final c in controllers) {
+      c.dispose();
+    }
+  }
 
-  List<FlSpot> get allSpots => const [
-        FlSpot(0, 20),
-        FlSpot(1, 25),
-        FlSpot(2, 40),
-        FlSpot(3, 50),
-        FlSpot(4, 35),
-        FlSpot(5, 40),
-        FlSpot(6, 30),
-        FlSpot(7, 20),
-        FlSpot(8, 25),
-        FlSpot(9, 40),
-        FlSpot(10, 50),
-        FlSpot(11, 35),
-        FlSpot(12, 50),
-        FlSpot(13, 60),
-        FlSpot(14, 40),
-        FlSpot(15, 50),
-        FlSpot(16, 20),
-        FlSpot(17, 25),
-        FlSpot(18, 40),
-        FlSpot(19, 50),
-        FlSpot(20, 35),
-        FlSpot(21, 80),
-        FlSpot(22, 30),
-        FlSpot(23, 20),
-        FlSpot(24, 25),
-        FlSpot(25, 40),
-        FlSpot(26, 50),
-        FlSpot(27, 35),
-        FlSpot(28, 50),
-        FlSpot(29, 60),
-        FlSpot(30, 40)
-      ];
-
-  List get waterArr => [
-    {"title": "6am - 8am", "subtitle": "600ml"},
-    {"title": "9am - 11am", "subtitle": "500ml"},
-    {"title": "11am - 2pm", "subtitle": "1000ml"},
-    {"title": "2pm - 4pm", "subtitle": "700ml"},
-    {"title": context.l10n.kitHomeWaterNow, "subtitle": "900ml"},
-  ];
+  Widget _card(String title, String value, {String? subtitle}) => Container(
+    width: double.infinity,
+    margin: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.all(18),
+    decoration: BoxDecoration(
+      color: TColor.primaryColor2.withValues(alpha: .15),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: TextStyle(color: TColor.gray)),
+        const SizedBox(height: 6),
+        Text(
+          value,
+          style: TextStyle(
+            color: TColor.black,
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        if (subtitle != null)
+          Text(subtitle, style: TextStyle(color: TColor.gray)),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
-    var media = MediaQuery.of(context).size;
-
-    final lineBarsData = [
-      LineChartBarData(
-        showingIndicators: showingTooltipOnSpots,
-        spots: allSpots,
-        isCurved: false,
-        barWidth: 3,
-        belowBarData: BarAreaData(
-          show: true,
-          gradient: LinearGradient(colors: [
-            TColor.primaryColor2.withOpacity(0.4),
-            TColor.primaryColor1.withOpacity(0.1),
-          ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
-        ),
-        dotData: FlDotData(show: false),
-        gradient: LinearGradient(
-          colors: TColor.primaryG,
-        ),
-      ),
-    ];
-
-    final tooltipsOnBar = lineBarsData[0];
-
+    final profile = ProfileStore.profile.value;
+    final todayLogs = _logs.where(
+      (l) =>
+          HomeRepository.dayKey(l.completedAt!) == HomeRepository.dayKey(_day),
+    );
+    final minutes = todayLogs.fold<int>(0, (n, l) => n + l.durationSec) ~/ 60;
+    final reps = dailyReps(_logs, _day);
+    // Trục Y chia theo bước "tròn" (<= 5 khoảng) và trần là bội của bước, để nhãn không chồng nhau.
+    final repsPeak = reps.fold<int>(0, (m, v) => v > m ? v : m);
+    final repsStep = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000]
+        .firstWhere((s) => repsPeak <= s * 5, orElse: () => 2000)
+        .toDouble();
+    final repsTop = ((repsPeak / repsStep).ceil() * repsStep).clamp(repsStep * 4, double.infinity).toDouble();
+    final sleep =
+        SleepStore.entries.value
+            .where((e) => dayOf(e.date) == dayOf(_day))
+            .firstOrNull
+            ?.minutes ??
+        _daily.sleepMinutes;
+    final missing = tr('Chưa ghi nhận', 'Not recorded');
     return Scaffold(
       backgroundColor: TColor.white,
-      body: SingleChildScrollView(
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: _load,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    ProfileAvatar(path: ProfileStore.profile.value.avatarPath, size: 45),
+                    ProfileAvatar(path: profile.avatarPath, size: 45),
                     const SizedBox(width: 12),
-                    Expanded(child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          context.l10n.kitHomeWelcomeBack,
-                          style: TextStyle(color: TColor.gray, fontSize: 12),
-                        ),
-                        Text(
-                          ProfileStore.profile.value.name.isEmpty ? context.l10n.profNoName : ProfileStore.profile.value.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              color: TColor.black,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700),
-                        ),
-                      ],
-                    )),
-                    IconButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const NotificationView(),
-                            ),
-                          );
-                        },
-                        icon: Image.asset(
-                          "assets/kit/img/notification_active.png",
-                          width: 25,
-                          height: 25,
-                          fit: BoxFit.fitHeight,
-                        ))
-                  ],
-                ),
-                SizedBox(
-                  height: media.width * 0.05,
-                ),
-                Container(
-                  height: media.width * 0.4,
-                  decoration: BoxDecoration(
-                      gradient: LinearGradient(colors: TColor.primaryG),
-                      borderRadius: BorderRadius.circular(media.width * 0.075)),
-                  child: Stack(alignment: Alignment.center, children: [
-                    Image.asset(
-                      "assets/kit/img/bg_dots.png",
-                      height: media.width * 0.4,
-                      width: double.maxFinite,
-                      fit: BoxFit.fitHeight,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 25, horizontal: 25),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                context.l10n.kitHomeBmi,
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700),
-                              ),
-                              Text(
-                                _bmiText(context),
-                                style: TextStyle(
-                                    color: Colors.white.withOpacity(0.7),
-                                    fontSize: 12),
-                              ),
-                              SizedBox(
-                                height: media.width * 0.05,
-                              ),
-                              SizedBox(
-                                  width: 120,
-                                  height: 35,
-                                  child: RoundButton(
-                                      title: context.l10n.kitCommonViewMore,
-                                      type: RoundButtonType.bgSGradient,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
-                                      onPressed: () {}))
-                            ],
-                          )),
-                          AspectRatio(
-                            aspectRatio: 1,
-                            child: PieChart(
-                              PieChartData(
-                                pieTouchData: PieTouchData(
-                                  touchCallback:
-                                      (FlTouchEvent event, pieTouchResponse) {},
-                                ),
-                                startDegreeOffset: 250,
-                                borderData: FlBorderData(
-                                  show: false,
-                                ),
-                                sectionsSpace: 1,
-                                centerSpaceRadius: 0,
-                                sections: showingSections(),
-                              ),
+                          Text(
+                            context.l10n.kitHomeWelcomeBack,
+                            style: TextStyle(color: TColor.gray),
+                          ),
+                          Text(
+                            profile.name.isEmpty
+                                ? context.l10n.profNoName
+                                : profile.name,
+                            style: TextStyle(
+                              color: TColor.black,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ],
                       ),
-                    )
-                  ]),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const NotificationView(),
+                        ),
+                      ),
+                      icon: const Icon(Icons.notifications_outlined),
+                    ),
+                    IconButton(
+                      onPressed: _loading ? null : _load,
+                      icon: const Icon(Icons.refresh),
+                    ),
+                  ],
                 ),
-                SizedBox(
-                  height: media.width * 0.05,
-                ),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
-                  decoration: BoxDecoration(
-                    color: TColor.primaryColor2.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(15),
+                const SizedBox(height: 20),
+                if (_loading) const LinearProgressIndicator(),
+                if (Session.isGuest)
+                  Text(
+                    tr(
+                      'Chế độ khách: số liệu hôm nay chỉ lưu trên máy.',
+                      'Guest mode: daily measurements are stored on this device.',
+                    ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
+                if (_failed)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      tr(
+                        'Không tải được một phần dữ liệu. Kéo xuống để thử lại.',
+                        'Some data could not be loaded. Pull down to retry.',
+                      ),
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                  ),
+                _card(
+                  context.l10n.kitHomeBmi,
+                  profile.bmi?.toStringAsFixed(1) ?? missing,
+                  subtitle:
+                      '${profile.heightCm?.toStringAsFixed(1) ?? "—"} cm · ${profile.weightKg?.toStringAsFixed(1) ?? "—"} kg',
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
                         context.l10n.kitHomeTodayTarget,
                         style: TextStyle(
-                            color: TColor.black,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700),
-                      ),
-                      SizedBox(
-                        width: 70,
-                        height: 25,
-                        child: RoundButton(
-                          title: context.l10n.kitHomeCheck,
-                          type: RoundButtonType.bgGradient,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    const ActivityTrackerView(),
-                              ),
-                            );
-                          },
+                          color: TColor.black,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
                         ),
-                      )
-                    ],
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _loading ? null : _edit,
+                      child: Text(tr('Ghi số liệu', 'Record data')),
+                    ),
+                  ],
+                ),
+                _card(
+                  tr('Tập luyện hôm nay', 'Today’s workout'),
+                  '$minutes / ${_daily.workoutTargetMinutes} ${tr("phút", "min")}',
+                  subtitle: tr(
+                    'Mục tiêu có thể chỉnh trong Ghi số liệu',
+                    'Edit your target in Record data',
                   ),
                 ),
-                SizedBox(
-                  height: media.width * 0.05,
+                _card(
+                  tr('Nước uống', 'Water'),
+                  _daily.waterMl == null
+                      ? missing
+                      : '${_daily.waterMl} / ${_daily.waterTargetMl} ml',
+                ),
+                _card(
+                  tr(
+                    'Nhịp tim đã đo (nhập tay)',
+                    'Measured heart rate (manual)',
+                  ),
+                  _daily.heartRate == null
+                      ? missing
+                      : '${_daily.heartRate} BPM',
+                ),
+                _card(
+                  tr('Giấc ngủ đã ghi', 'Recorded sleep'),
+                  sleep == null ? missing : '${sleep ~/ 60}h ${sleep % 60}m',
+                ),
+                _card(
+                  tr('Calo tiêu hao đã ghi', 'Recorded burned calories'),
+                  _daily.caloriesBurned == null
+                      ? missing
+                      : '${_daily.caloriesBurned} kcal',
                 ),
                 Text(
-                  context.l10n.kitHomeActivityStatus,
+                  tr('Số rep trong 7 ngày gần nhất', 'Reps in the last 7 days'),
                   style: TextStyle(
-                      color: TColor.black,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700),
+                    color: TColor.black,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
+                const SizedBox(height: 16),
                 SizedBox(
-                  height: media.width * 0.02,
-                ),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(25),
-                  child: Container(
-                    height: media.width * 0.4,
-                    width: double.maxFinite,
-                    decoration: BoxDecoration(
-                      color: TColor.primaryColor2.withOpacity(0.3),
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    child: Stack(
-                      alignment: Alignment.topLeft,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 20, horizontal: 20),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                context.l10n.kitHomeHeartRate,
+                  height: 160,
+                  child: BarChart(
+                    BarChartData(
+                      minY: 0,
+                      maxY: repsTop,
+                      alignment: BarChartAlignment.spaceAround,
+                      borderData: FlBorderData(show: false),
+                      gridData: FlGridData(
+                        drawVerticalLine: false,
+                        horizontalInterval: repsStep,
+                        getDrawingHorizontalLine: (_) =>
+                            FlLine(color: TColor.lightGray, strokeWidth: 1),
+                      ),
+                      titlesData: FlTitlesData(
+                        topTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
+                        rightTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
+                        leftTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            reservedSize: 34,
+                            interval: repsStep,
+                            getTitlesWidget: (value, meta) => Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: Text(
+                                '${value.toInt()}',
+                                textAlign: TextAlign.right,
                                 style: TextStyle(
-                                    color: TColor.black,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700),
+                                  fontSize: 10,
+                                  color: TColor.gray,
+                                ),
                               ),
-                              ShaderMask(
-                                blendMode: BlendMode.srcIn,
-                                shaderCallback: (bounds) {
-                                  return LinearGradient(
-                                          colors: TColor.primaryG,
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.centerRight)
-                                      .createShader(Rect.fromLTRB(
-                                          0, 0, bounds.width, bounds.height));
-                                },
-                                child: Text(
-                                  "78 BPM",
-                                  style: TextStyle(
-                                      color: Colors.white.withOpacity(0.7),
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 18),
+                            ),
+                          ),
+                        ),
+                        bottomTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            reservedSize: 24,
+                            getTitlesWidget: (value, meta) {
+                              final d = DateTime(
+                                _day.year,
+                                _day.month,
+                                _day.day - 6 + value.toInt(),
+                              );
+                              return Text(
+                                '${d.day}/${d.month}',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  color: TColor.gray,
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                      barGroups: [
+                        for (var i = 0; i < reps.length; i++)
+                          BarChartGroupData(
+                            x: i,
+                            barRods: [
+                              BarChartRodData(
+                                toY: reps[i].toDouble(),
+                                gradient: LinearGradient(
+                                  colors: TColor.primaryG,
+                                  begin: Alignment.bottomCenter,
+                                  end: Alignment.topCenter,
+                                ),
+                                width: 16,
+                                borderRadius: const BorderRadius.vertical(
+                                  top: Radius.circular(6),
+                                ),
+                                // Thanh nền mờ để ngày chưa tập vẫn thấy cột trống.
+                                backDrawRodData: BackgroundBarChartRodData(
+                                  show: true,
+                                  toY: repsTop,
+                                  color: TColor.lightGray,
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                        LineChart(
-                          LineChartData(
-                            showingTooltipIndicators:
-                                showingTooltipOnSpots.map((index) {
-                              return ShowingTooltipIndicators([
-                                LineBarSpot(
-                                  tooltipsOnBar,
-                                  lineBarsData.indexOf(tooltipsOnBar),
-                                  tooltipsOnBar.spots[index],
-                                ),
-                              ]);
-                            }).toList(),
-                            lineTouchData: LineTouchData(
-                              enabled: true,
-                              handleBuiltInTouches: false,
-                              touchCallback: (FlTouchEvent event,
-                                  LineTouchResponse? response) {
-                                if (response == null ||
-                                    response.lineBarSpots == null) {
-                                  return;
-                                }
-                                if (event is FlTapUpEvent) {
-                                  final spotIndex =
-                                      response.lineBarSpots!.first.spotIndex;
-                                  showingTooltipOnSpots.clear();
-                                  setState(() {
-                                    showingTooltipOnSpots.add(spotIndex);
-                                  });
-                                }
-                              },
-                              mouseCursorResolver: (FlTouchEvent event,
-                                  LineTouchResponse? response) {
-                                if (response == null ||
-                                    response.lineBarSpots == null) {
-                                  return SystemMouseCursors.basic;
-                                }
-                                return SystemMouseCursors.click;
-                              },
-                              getTouchedSpotIndicator:
-                                  (LineChartBarData barData,
-                                      List<int> spotIndexes) {
-                                return spotIndexes.map((index) {
-                                  return TouchedSpotIndicatorData(
-                                    FlLine(
-                                      color: Colors.red,
-                                    ),
-                                    FlDotData(
-                                      show: true,
-                                      getDotPainter:
-                                          (spot, percent, barData, index) =>
-                                              FlDotCirclePainter(
-                                        radius: 3,
-                                        color: Colors.white,
-                                        strokeWidth: 3,
-                                        strokeColor: TColor.secondaryColor1,
-                                      ),
-                                    ),
-                                  );
-                                }).toList();
-                              },
-                              touchTooltipData: LineTouchTooltipData(
-                                getTooltipColor: (_) => TColor.secondaryColor1,
-                                tooltipBorderRadius: BorderRadius.circular(20),
-                                getTooltipItems:
-                                    (List<LineBarSpot> lineBarsSpot) {
-                                  return lineBarsSpot.map((lineBarSpot) {
-                                    return LineTooltipItem(
-                                      context.l10n.kitHomeMinsAgo(lineBarSpot.x.toInt()),
-                                      const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    );
-                                  }).toList();
-                                },
-                              ),
-                            ),
-                            lineBarsData: lineBarsData,
-                            minY: 0,
-                            maxY: 130,
-                            titlesData: FlTitlesData(
-                              show: false,
-                            ),
-                            gridData: FlGridData(show: false),
-                            borderData: FlBorderData(
-                              show: true,
-                              border: Border.all(
-                                color: Colors.transparent,
-                              ),
-                            ),
-                          ),
-                        )
                       ],
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: media.width * 0.05,
-                ),
+                const SizedBox(height: 24),
                 Row(
                   children: [
                     Expanded(
-                      child: Container(
-                        // Cao hơn bản gốc (0.95) để tiêu đề tiếng Việt xuống 2 dòng không tràn.
-                        height: media.width * 1.05,
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 25, horizontal: 20),
-                        decoration: BoxDecoration(
-                            color: TColor.card,
-                            borderRadius: BorderRadius.circular(25),
-                            boxShadow: const [
-                              BoxShadow(color: Colors.black12, blurRadius: 2)
-                            ]),
-                        child: Row(
-                          children: [
-                            SimpleAnimationProgressBar(
-                              height: media.width * 0.95,
-                              width: media.width * 0.07,
-                              backgroundColor: Colors.grey.shade100,
-                              foregroundColor: Colors.purple,
-                              ratio: 0.5,
-                              direction: Axis.vertical,
-                              curve: Curves.fastLinearToSlowEaseIn,
-                              duration: const Duration(seconds: 3),
-                              borderRadius: BorderRadius.circular(15),
-                              gradientColor: LinearGradient(
-                                  colors: TColor.primaryG,
-                                  begin: Alignment.bottomCenter,
-                                  end: Alignment.topCenter),
-                            ),
-                            const SizedBox(
-                              width: 10,
-                            ),
-                            Expanded(
-                                child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  context.l10n.kitHomeWaterIntake,
-                                  style: TextStyle(
-                                      color: TColor.black,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                                ShaderMask(
-                                  blendMode: BlendMode.srcIn,
-                                  shaderCallback: (bounds) {
-                                    return LinearGradient(
-                                            colors: TColor.primaryG,
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.centerRight)
-                                        .createShader(Rect.fromLTRB(
-                                            0, 0, bounds.width, bounds.height));
-                                  },
-                                  child: Text(
-                                    context.l10n.kitHomeWaterTotal,
-                                    style: TextStyle(
-                                        color: Colors.white.withOpacity(0.7),
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 14),
-                                  ),
-                                ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Text(
-                                  context.l10n.kitHomeRealtime,
-                                  style: TextStyle(
-                                    color: TColor.gray,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: waterArr.map((wObj) {
-                                    var isLast = wObj == waterArr.last;
-                                    return Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Container(
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                      vertical: 4),
-                                              width: 10,
-                                              height: 10,
-                                              decoration: BoxDecoration(
-                                                color: TColor.secondaryColor1
-                                                    .withOpacity(0.5),
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                              ),
-                                            ),
-                                            if (!isLast)
-                                              DottedDashedLine(
-                                                  height: media.width * 0.078,
-                                                  width: 0,
-                                                  dashColor: TColor
-                                                      .secondaryColor1
-                                                      .withOpacity(0.5),
-                                                  axis: Axis.vertical)
-                                          ],
-                                        ),
-                                        const SizedBox(
-                                          width: 10,
-                                        ),
-                                        Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              wObj["title"].toString(),
-                                              style: TextStyle(
-                                                color: TColor.gray,
-                                                fontSize: 10,
-                                              ),
-                                            ),
-                                            ShaderMask(
-                                              blendMode: BlendMode.srcIn,
-                                              shaderCallback: (bounds) {
-                                                return LinearGradient(
-                                                        colors:
-                                                            TColor.secondaryG,
-                                                        begin: Alignment
-                                                            .centerLeft,
-                                                        end: Alignment
-                                                            .centerRight)
-                                                    .createShader(Rect.fromLTRB(
-                                                        0,
-                                                        0,
-                                                        bounds.width,
-                                                        bounds.height));
-                                              },
-                                              child: Text(
-                                                wObj["subtitle"].toString(),
-                                                style: TextStyle(
-                                                    color: Colors.white
-                                                        .withOpacity(0.7),
-                                                    fontSize: 12),
-                                              ),
-                                            ),
-                                          ],
-                                        )
-                                      ],
-                                    );
-                                  }).toList(),
-                                )
-                              ],
-                            ))
-                          ],
+                      child: Text(
+                        context.l10n.kitHomeLatestWorkout,
+                        style: TextStyle(
+                          color: TColor.black,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: media.width * 0.05,
-                    ),
-                    Expanded(
-                        child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: double.maxFinite,
-                          height: media.width * 0.45,
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 25, horizontal: 20),
-                          decoration: BoxDecoration(
-                              color: TColor.card,
-                              borderRadius: BorderRadius.circular(25),
-                              boxShadow: const [
-                                BoxShadow(color: Colors.black12, blurRadius: 2)
-                              ]),
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  context.l10n.kitHomeSleep,
-                                  style: TextStyle(
-                                      color: TColor.black,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                                ShaderMask(
-                                  blendMode: BlendMode.srcIn,
-                                  shaderCallback: (bounds) {
-                                    return LinearGradient(
-                                            colors: TColor.primaryG,
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.centerRight)
-                                        .createShader(Rect.fromLTRB(
-                                            0, 0, bounds.width, bounds.height));
-                                  },
-                                  child: Text(
-                                    context.l10n.kitHomeSleepValue,
-                                    style: TextStyle(
-                                        color: Colors.white.withOpacity(0.7),
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 14),
-                                  ),
-                                ),
-                                const Spacer(),
-                                Image.asset("assets/kit/img/sleep_grap.png",
-                                    width: double.maxFinite,
-                                    fit: BoxFit.fitWidth)
-                              ]),
-                        ),
-                        SizedBox(
-                          height: media.width * 0.05,
-                        ),
-                        Container(
-                          width: double.maxFinite,
-                          height: media.width * 0.45,
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 25, horizontal: 20),
-                          decoration: BoxDecoration(
-                              color: TColor.card,
-                              borderRadius: BorderRadius.circular(25),
-                              boxShadow: const [
-                                BoxShadow(color: Colors.black12, blurRadius: 2)
-                              ]),
-                          child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  context.l10n.kitHomeCalories,
-                                  style: TextStyle(
-                                      color: TColor.black,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                                ShaderMask(
-                                  blendMode: BlendMode.srcIn,
-                                  shaderCallback: (bounds) {
-                                    return LinearGradient(
-                                            colors: TColor.primaryG,
-                                            begin: Alignment.centerLeft,
-                                            end: Alignment.centerRight)
-                                        .createShader(Rect.fromLTRB(
-                                            0, 0, bounds.width, bounds.height));
-                                  },
-                                  child: Text(
-                                    "760 kCal",
-                                    style: TextStyle(
-                                        color: Colors.white.withOpacity(0.7),
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 14),
-                                  ),
-                                ),
-                                const Spacer(),
-                                Container(
-                                  alignment: Alignment.center,
-                                  child: SizedBox(
-                                    width: media.width * 0.2,
-                                    height: media.width * 0.2,
-                                    child: Stack(
-                                      alignment: Alignment.center,
-                                      children: [
-                                        Container(
-                                          width: media.width * 0.15,
-                                          height: media.width * 0.15,
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                                colors: TColor.primaryG),
-                                            borderRadius: BorderRadius.circular(
-                                                media.width * 0.075),
-                                          ),
-                                          child: FittedBox(
-                                            child: Text(
-                                              context.l10n.kitHomeCalLeft,
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 11),
-                                            ),
-                                          ),
-                                        ),
-                                        SimpleCircularProgressBar(
-                                          progressStrokeWidth: 10,
-                                          backStrokeWidth: 10,
-                                          progressColors: TColor.primaryG,
-                                          backColor: Colors.grey.shade100,
-                                          valueNotifier: ValueNotifier(50),
-                                          startAngle: -180,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                              ]),
-                        ),
-                      ],
-                    ))
-                  ],
-                ),
-                SizedBox(
-                  height: media.width * 0.1,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.l10n.kitHomeWorkoutProgress,
-                      style: TextStyle(
-                          color: TColor.black,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700),
-                    ),
-                    Container(
-                        height: 30,
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(colors: TColor.primaryG),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton(
-                            items: [context.l10n.kitHomeWeekly, context.l10n.kitHomeMonthly]
-                                .map((name) => DropdownMenuItem(
-                                      value: name,
-                                      child: Text(
-                                        name,
-                                        style: TextStyle(
-                                            color: TColor.gray, fontSize: 14),
-                                      ),
-                                    ))
-                                .toList(),
-                            onChanged: (value) {},
-                            icon: Icon(Icons.expand_more, color: Colors.white),
-                            hint: Text(
-                              context.l10n.kitHomeWeekly,
-                              textAlign: TextAlign.center,
-                              style:
-                                  TextStyle(color: Colors.white, fontSize: 12),
-                            ),
-                          ),
-                        )),
-                  ],
-                ),
-                SizedBox(
-                  height: media.width * 0.05,
-                ),
-                Container(
-                    padding: const EdgeInsets.only(left: 15),
-                    height: media.width * 0.5,
-                    width: double.maxFinite,
-                    child: LineChart(
-                      LineChartData(
-                        showingTooltipIndicators:
-                            showingTooltipOnSpots.map((index) {
-                          return ShowingTooltipIndicators([
-                            LineBarSpot(
-                              tooltipsOnBar,
-                              lineBarsData.indexOf(tooltipsOnBar),
-                              tooltipsOnBar.spots[index],
-                            ),
-                          ]);
-                        }).toList(),
-                        lineTouchData: LineTouchData(
-                          enabled: true,
-                          handleBuiltInTouches: false,
-                          touchCallback: (FlTouchEvent event,
-                              LineTouchResponse? response) {
-                            if (response == null ||
-                                response.lineBarSpots == null) {
-                              return;
-                            }
-                            if (event is FlTapUpEvent) {
-                              final spotIndex =
-                                  response.lineBarSpots!.first.spotIndex;
-                              showingTooltipOnSpots.clear();
-                              setState(() {
-                                showingTooltipOnSpots.add(spotIndex);
-                              });
-                            }
-                          },
-                          mouseCursorResolver: (FlTouchEvent event,
-                              LineTouchResponse? response) {
-                            if (response == null ||
-                                response.lineBarSpots == null) {
-                              return SystemMouseCursors.basic;
-                            }
-                            return SystemMouseCursors.click;
-                          },
-                          getTouchedSpotIndicator: (LineChartBarData barData,
-                              List<int> spotIndexes) {
-                            return spotIndexes.map((index) {
-                              return TouchedSpotIndicatorData(
-                                FlLine(
-                                  color: Colors.transparent,
-                                ),
-                                FlDotData(
-                                  show: true,
-                                  getDotPainter:
-                                      (spot, percent, barData, index) =>
-                                          FlDotCirclePainter(
-                                    radius: 3,
-                                    color: Colors.white,
-                                    strokeWidth: 3,
-                                    strokeColor: TColor.secondaryColor1,
-                                  ),
-                                ),
-                              );
-                            }).toList();
-                          },
-                          touchTooltipData: LineTouchTooltipData(
-                            getTooltipColor: (_) => TColor.secondaryColor1,
-                            tooltipBorderRadius: BorderRadius.circular(20),
-                            getTooltipItems: (List<LineBarSpot> lineBarsSpot) {
-                              return lineBarsSpot.map((lineBarSpot) {
-                                return LineTooltipItem(
-                                  context.l10n.kitHomeMinsAgo(lineBarSpot.x.toInt()),
-                                  const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                );
-                              }).toList();
-                            },
-                          ),
-                        ),
-                        lineBarsData: lineBarsData1,
-                        minY: -0.5,
-                        maxY: 110,
-                        titlesData: FlTitlesData(
-                            show: true,
-                            leftTitles: AxisTitles(),
-                            topTitles: AxisTitles(),
-                            bottomTitles: AxisTitles(
-                              sideTitles: bottomTitles,
-                            ),
-                            rightTitles: AxisTitles(
-                              sideTitles: rightTitles,
-                            )),
-                        gridData: FlGridData(
-                          show: true,
-                          drawHorizontalLine: true,
-                          horizontalInterval: 25,
-                          drawVerticalLine: false,
-                          getDrawingHorizontalLine: (value) {
-                            return FlLine(
-                              color: TColor.gray.withOpacity(0.15),
-                              strokeWidth: 2,
-                            );
-                          },
-                        ),
-                        borderData: FlBorderData(
-                          show: true,
-                          border: Border.all(
-                            color: Colors.transparent,
-                          ),
-                        ),
-                      ),
-                    )),
-                SizedBox(
-                  height: media.width * 0.05,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.l10n.kitHomeLatestWorkout,
-                      style: TextStyle(
-                          color: TColor.black,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700),
                     ),
                     TextButton(
-                      onPressed: () {},
-                      child: Text(
-                        context.l10n.kitHomeSeeMore,
-                        style: TextStyle(
-                            color: TColor.gray,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ActivityTrackerView(
+                            loadLogs: widget.loadLogs,
+                            loadNames: widget.loadNames,
+                          ),
+                        ),
                       ),
-                    )
+                      child: Text(context.l10n.kitHomeSeeMore),
+                    ),
                   ],
                 ),
-                if (_logs.isEmpty)
+                if (_logs.isEmpty && !_loading)
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 20),
-                    child: Center(child: Text(context.l10n.actNoWorkout, style: TextStyle(color: TColor.gray))),
+                    padding: const EdgeInsets.all(20),
+                    child: Text(context.l10n.actNoWorkout),
                   ),
-                for (final g in _logs.take(3))
-                  InkWell(
+                for (final log in _logs.take(3))
+                  ListTile(
+                    title: Text(_names[log.exerciseId] ?? log.exerciseId),
+                    subtitle: Text(
+                      '${context.l10n.actSetsReps(log.sets, log.reps)} | ${agoText(context.l10n, log.completedAt!, DateTime.now())}',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => FinishedWorkoutView(log: g, loadNames: widget.loadNames)),
-                    ),
-                    child: _LogRow(
-                      name: _names[g.exerciseId] ?? g.exerciseId,
-                      meta: '${context.l10n.actSetsReps(g.sets, g.reps)} | ${agoText(context.l10n, g.completedAt!, DateTime.now())}',
+                      MaterialPageRoute(
+                        builder: (_) => FinishedWorkoutView(
+                          log: log,
+                          loadNames: widget.loadNames,
+                        ),
+                      ),
                     ),
                   ),
-                SizedBox(
-                  height: media.width * 0.1,
-                ),
+                const SizedBox(height: 24),
               ],
             ),
           ),
@@ -967,221 +577,4 @@ class _HomeViewState extends State<HomeView> {
       ),
     );
   }
-
-  String _bmiText(BuildContext context) {
-    final l = context.l10n;
-    final b = ProfileStore.profile.value.bmi;
-    if (b == null) return l.homeBmiNone;
-    if (b < 18.5) return l.homeBmiUnder;
-    if (b < 25) return l.kitHomeNormalWeight;
-    return b < 30 ? l.homeBmiOver : l.homeBmiObese;
-  }
-
-  List<PieChartSectionData> showingSections() {
-    return List.generate(
-      2,
-      (i) {
-        var color0 = TColor.secondaryColor1;
-
-        switch (i) {
-          case 0:
-            return PieChartSectionData(
-                color: color0,
-                value: 33,
-                title: '',
-                radius: 55,
-                titlePositionPercentageOffset: 0.55,
-                badgeWidget: Text(
-                  ProfileStore.profile.value.bmi?.toStringAsFixed(1) ?? "-",
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700),
-                ));
-          case 1:
-            return PieChartSectionData(
-              color: Colors.white,
-              value: 75,
-              title: '',
-              radius: 45,
-              titlePositionPercentageOffset: 0.55,
-            );
-
-          default:
-            throw Error();
-        }
-      },
-    );
-  }
-
-  LineTouchData get lineTouchData1 => LineTouchData(
-        handleBuiltInTouches: true,
-        touchTooltipData: LineTouchTooltipData(
-          getTooltipColor: (_) => Colors.blueGrey.withOpacity(0.8),
-        ),
-      );
-
-  List<LineChartBarData> get lineBarsData1 => [
-        lineChartBarData1_1,
-        lineChartBarData1_2,
-      ];
-
-  LineChartBarData get lineChartBarData1_1 => LineChartBarData(
-        isCurved: true,
-        gradient: LinearGradient(colors: [
-          TColor.primaryColor2.withOpacity(0.5),
-          TColor.primaryColor1.withOpacity(0.5),
-        ]),
-        barWidth: 4,
-        isStrokeCapRound: true,
-        dotData: FlDotData(show: false),
-        belowBarData: BarAreaData(show: false),
-        spots: const [
-          FlSpot(1, 35),
-          FlSpot(2, 70),
-          FlSpot(3, 40),
-          FlSpot(4, 80),
-          FlSpot(5, 25),
-          FlSpot(6, 70),
-          FlSpot(7, 35),
-        ],
-      );
-
-  LineChartBarData get lineChartBarData1_2 => LineChartBarData(
-        isCurved: true,
-        gradient: LinearGradient(colors: [
-          TColor.secondaryColor2.withOpacity(0.5),
-          TColor.secondaryColor1.withOpacity(0.5),
-        ]),
-        barWidth: 2,
-        isStrokeCapRound: true,
-        dotData: FlDotData(show: false),
-        belowBarData: BarAreaData(
-          show: false,
-        ),
-        spots: const [
-          FlSpot(1, 80),
-          FlSpot(2, 50),
-          FlSpot(3, 90),
-          FlSpot(4, 40),
-          FlSpot(5, 80),
-          FlSpot(6, 35),
-          FlSpot(7, 60),
-        ],
-      );
-
-  SideTitles get rightTitles => SideTitles(
-        getTitlesWidget: rightTitleWidgets,
-        showTitles: true,
-        interval: 20,
-        reservedSize: 40,
-      );
-
-  Widget rightTitleWidgets(double value, TitleMeta meta) {
-    String text;
-    switch (value.toInt()) {
-      case 0:
-        text = '0%';
-        break;
-      case 20:
-        text = '20%';
-        break;
-      case 40:
-        text = '40%';
-        break;
-      case 60:
-        text = '60%';
-        break;
-      case 80:
-        text = '80%';
-        break;
-      case 100:
-        text = '100%';
-        break;
-      default:
-        return Container();
-    }
-
-    return Text(text,
-        style: TextStyle(
-          color: TColor.gray,
-          fontSize: 12,
-        ),
-        textAlign: TextAlign.center);
-  }
-
-  SideTitles get bottomTitles => SideTitles(
-        showTitles: true,
-        reservedSize: 32,
-        interval: 1,
-        getTitlesWidget: bottomTitleWidgets,
-      );
-
-  Widget bottomTitleWidgets(double value, TitleMeta meta) {
-    var style = TextStyle(
-      color: TColor.gray,
-      fontSize: 12,
-    );
-    Widget text;
-    switch (value.toInt()) {
-      case 1:
-        text = Text(context.l10n.kitHomeSun, style: style);
-        break;
-      case 2:
-        text = Text(context.l10n.kitHomeMon, style: style);
-        break;
-      case 3:
-        text = Text(context.l10n.kitHomeTue, style: style);
-        break;
-      case 4:
-        text = Text(context.l10n.kitHomeWed, style: style);
-        break;
-      case 5:
-        text = Text(context.l10n.kitHomeThu, style: style);
-        break;
-      case 6:
-        text = Text(context.l10n.kitHomeFri, style: style);
-        break;
-      case 7:
-        text = Text(context.l10n.kitHomeSat, style: style);
-        break;
-      default:
-        text = const Text('');
-        break;
-    }
-
-    return SideTitleWidget(
-      meta: meta,
-      space: 10,
-      child: text,
-    );
-  }
-}
-
-class _LogRow extends StatelessWidget {
-  final String name, meta;
-  const _LogRow({required this.name, required this.meta});
-
-  @override
-  Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
-        padding: const EdgeInsets.all(15),
-        decoration: BoxDecoration(
-            color: TColor.card,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
-        child: Row(children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(30),
-            child: Image.asset("assets/kit/img/Workout1.png", width: 60, height: 60, fit: BoxFit.cover),
-          ),
-          const SizedBox(width: 15),
-          Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(name, style: TextStyle(color: TColor.black, fontSize: 12)),
-            const SizedBox(height: 4),
-            Text(meta, style: TextStyle(color: TColor.gray, fontSize: 10)),
-          ])),
-        ]),
-      );
 }

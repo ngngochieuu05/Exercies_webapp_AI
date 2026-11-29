@@ -51,7 +51,32 @@ class _KitAppState extends State<KitApp> with WidgetsBindingObserver {
 
   static ThemeData _theme(bool dark) {
     final base = ThemeData(brightness: dark ? Brightness.dark : Brightness.light, primaryColor: TColor.primaryColor1, fontFamily: "Poppins");
-    if (!dark) return base;
+    if (!dark) {
+      // Mặc định của Material 3 là nền tím nhạt cho menu, hộp thoại, bộ chọn: ép về trắng để khớp giao diện kit.
+      const fill = Color(0xffF7F8F8);
+      return base.copyWith(
+        colorScheme: base.colorScheme.copyWith(
+          primary: TColor.primaryColor1,
+          secondary: TColor.secondaryColor1,
+          surface: Colors.white,
+          surfaceTint: Colors.transparent,
+          surfaceContainerHighest: fill,
+          surfaceContainerHigh: Colors.white,
+          surfaceContainer: Colors.white,
+        ),
+        canvasColor: Colors.white,
+        popupMenuTheme: PopupMenuThemeData(
+          color: Colors.white,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        dialogTheme: const DialogThemeData(backgroundColor: Colors.white, surfaceTintColor: Colors.transparent),
+        bottomSheetTheme: const BottomSheetThemeData(backgroundColor: Colors.white, surfaceTintColor: Colors.transparent),
+        datePickerTheme: const DatePickerThemeData(backgroundColor: Colors.white, surfaceTintColor: Colors.transparent),
+        timePickerTheme: const TimePickerThemeData(backgroundColor: Colors.white),
+        dropdownMenuTheme: const DropdownMenuThemeData(menuStyle: MenuStyle(backgroundColor: WidgetStatePropertyAll(Colors.white))),
+      );
+    }
     final surface = const Color(0xff141218);
     final fill = const Color(0xff211F26);
     return base.copyWith(

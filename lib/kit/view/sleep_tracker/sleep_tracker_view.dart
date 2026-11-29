@@ -34,12 +34,16 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
         context: context, helpText: l.kitActWakeUp, initialTime: const TimeOfDay(hour: 6, minute: 0));
     if (wake == null) return;
     final min = ((wake.hour * 60 + wake.minute) - (bed.hour * 60 + bed.minute)) % 1440;
-    await SleepStore.logSleep(SleepEntry(_today, min));
+    try {
+      await SleepStore.logSleep(SleepEntry(_today, min));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Không lưu được giấc ngủ. Kiểm tra giờ và kết nối.')));
+    }
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-      listenable: Listenable.merge([SleepStore.alarms, SleepStore.entries]),
+      listenable: Listenable.merge([SleepStore.alarms, SleepStore.entries, SleepStore.error]),
       builder: (context, _) => _build(context));
 
   Widget _build(BuildContext context) {
@@ -116,6 +120,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (SleepStore.error.value != null) Text(SleepStore.error.value!, style: const TextStyle(color: Colors.red)),
                   if (!hasData)
                     Container(
                       height: media.width * 0.5,
