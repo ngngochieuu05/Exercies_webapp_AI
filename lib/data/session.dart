@@ -6,9 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'user_profile.dart';
+import 'personal_plan.dart';
 
 /// Màn gốc của app theo trạng thái tài khoản.
-enum AppStage { intro, signedOut, needsProfile, ready }
+enum AppStage { intro, signedOut, needsProfile, needsPlan, ready }
 
 /// Lý do đăng ký/đăng nhập thất bại, để UI hiện câu tiếng Việt/Anh phù hợp.
 enum AuthError { notConfigured, invalidCredentials, emailTaken, confirmEmail, network, other }
@@ -56,30 +57,36 @@ class Session {
     } catch (_) {}
     if (configured) {
       try {
-        await Supabase.initialize(url: _url, anonKey: _anonKey);
+        await Supabase.initialize(url: _url, publishableKey: _anonKey);
         _sub = Supabase.instance.client.auth.onAuthStateChange.listen((_) => _onUserChanged());
       } catch (e) {
         debugPrint('Khởi tạo Supabase thất bại: $e');
       }
     }
+    await PersonalPlanStore.load(userId);
     await ProfileStore.load(userId);
     ProfileStore.profile.addListener(_recompute);
     _recompute();
   }
 
   static Future<void> _onUserChanged() async {
+    await PersonalPlanStore.load(userId);
     await ProfileStore.load(userId);
     _recompute();
   }
+
+  static void refreshPlanStage() => _recompute();
 
   static void _recompute() {
     stage.value = !_introSeen
         ? AppStage.intro
         : userId == null
             ? AppStage.signedOut
-            : ProfileStore.profile.value.isComplete
-                ? AppStage.ready
-                : AppStage.needsProfile;
+            : !ProfileStore.profile.value.isComplete
+                ? AppStage.needsProfile
+                : PersonalPlanStore.setupDone
+                    ? AppStage.ready
+                    : AppStage.needsPlan;
   }
 
   static Future<void> finishIntro() async {

@@ -5,6 +5,7 @@ import '../../../core/locale_mode.dart';
 import '../../../data/api_service.dart';
 import '../../../data/activity_store.dart';
 import '../../../data/home_repository.dart';
+import '../../../data/personal_plan.dart';
 import '../../../data/session.dart';
 import '../../../data/user_profile.dart';
 import '../../../data/workout_log.dart';
@@ -13,6 +14,7 @@ import '../../common_widget/profile_avatar.dart';
 import 'activity_tracker_view.dart';
 import 'finished_workout_view.dart';
 import 'notification_view.dart';
+import '../personal_plan/personal_plan_view.dart';
 
 class HomeView extends StatefulWidget {
   final Future<List<WorkoutLog>> Function()? loadLogs;
@@ -365,6 +367,24 @@ class _HomeViewState extends State<HomeView> {
                       style: const TextStyle(color: Colors.red),
                     ),
                   ),
+                Card(
+                  color: TColor.card,
+                  margin: const EdgeInsets.only(bottom: 12),
+                  child: ListTile(
+                    leading: Icon(Icons.calendar_month_outlined, color: TColor.primaryColor1),
+                    title: Text(tr('Kế hoạch của tôi', 'My plan'),
+                        style: TextStyle(color: TColor.black, fontWeight: FontWeight.w700)),
+                    subtitle: Text(PersonalPlanStore.current == null
+                        ? tr('Tạo gợi ý tập luyện, bữa ăn và giấc ngủ', 'Create workout, meal and sleep suggestions')
+                        : tr('${PersonalPlanStore.current!.weekdays.length} ngày tập/tuần · ${PersonalPlanStore.current!.minutesPerSession} phút/buổi',
+                            '${PersonalPlanStore.current!.weekdays.length} workout days/week · ${PersonalPlanStore.current!.minutesPerSession} min/session')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () async {
+                      await Navigator.push(context, MaterialPageRoute(builder: (_) => const PersonalPlanView()));
+                      if (mounted) setState(() {});
+                    },
+                  ),
+                ),
                 _card(
                   context.l10n.kitHomeBmi,
                   profile.bmi?.toStringAsFixed(1) ?? missing,

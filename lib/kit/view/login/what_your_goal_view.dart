@@ -1,6 +1,5 @@
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:exercies_app_vlm/kit/view/login/welcome_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/colo_extension.dart';
@@ -143,9 +142,8 @@ class _WhatYourGoalViewState extends State<WhatYourGoalView> {
                     onPressed: () async {
                       await ProfileStore.save(ProfileStore.profile.value.copyWith(goal: _goalKeys[_page]));
                       if (!context.mounted) return;
-                      // Hồ sơ đã đủ -> AuthGate đổi màn gốc sang trang chủ; hiện màn chào ở trên.
-                      Navigator.of(context).pushAndRemoveUntil(
-                          MaterialPageRoute(builder: (context) => const WelcomeView()), (r) => r.isFirst);
+                      // AuthGate now opens the personal plan setup before Home.
+                      Navigator.of(context).popUntil((r) => r.isFirst);
                     }),
               ],
             ),
