@@ -21,32 +21,41 @@ class TabButton extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeOut,
+      child: Container(
         height: 48,
-        padding: EdgeInsets.symmetric(horizontal: isActive ? 16 : 12),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
-            gradient: isActive ? LinearGradient(colors: TColor.primaryG) : null,
-            borderRadius: BorderRadius.circular(24)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Image.asset(icon,
-              width: 24, height: 24, fit: BoxFit.contain, color: isActive ? Colors.white : TColor.gray),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOut,
-            child: isActive
-                ? Padding(
-                    padding: const EdgeInsets.only(left: 6),
-                    child: Text(label,
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600)),
-                  )
-                : const SizedBox.shrink(),
-          ),
-        ]),
+          gradient: isActive ? LinearGradient(colors: TColor.primaryG) : null,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              icon,
+              width: 24,
+              height: 24,
+              fit: BoxFit.contain,
+              color: isActive ? Colors.white : TColor.gray,
+            ),
+            if (isActive)
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

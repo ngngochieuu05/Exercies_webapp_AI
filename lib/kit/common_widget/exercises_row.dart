@@ -35,12 +35,24 @@ class ExercisesRow extends StatelessWidget {
                 eObj["title"].toString(),
                 style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500),
               ),
-              Text(
-                eObj["value"].toString(),
-                style: TextStyle(
-                  color: TColor.gray,
-                  fontSize: 12,
-                ),
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  Text(
+                    eObj["value"].toString(),
+                    style: TextStyle(color: TColor.gray, fontSize: 12),
+                  ),
+                  if (eObj["has_video"] == true)
+                    const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.play_circle_outline, size: 15),
+                        SizedBox(width: 3),
+                        Text('Video', style: TextStyle(fontSize: 12)),
+                      ],
+                    ),
+                ],
               ),
             ],
           )),

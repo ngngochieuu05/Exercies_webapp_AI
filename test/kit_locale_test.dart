@@ -5,7 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_app.dart';
 import 'package:exercies_app_vlm/kit/view/main_tab/main_tab_view.dart';
-import 'package:exercies_app_vlm/kit/view/profile/profile_view.dart';
 import 'package:exercies_app_vlm/kit/view/profile/profile_pages.dart';
 
 void main() {

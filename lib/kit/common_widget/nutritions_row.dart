@@ -35,7 +35,7 @@ class NutritionRow extends StatelessWidget {
             const Spacer(),
             Text(
               "${nObj["value"].toString()} ${nObj["unit_name"].toString()}",
-              style: TextStyle(color: TColor.gray, fontSize: 11),
+              style: TextStyle(color: TColor.gray, fontSize: 12),
             ),
           ],
         ),

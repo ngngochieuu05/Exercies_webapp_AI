@@ -3,7 +3,6 @@ import 'package:exercies_app_vlm/kit/common_widget/on_boarding_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../data/session.dart';
-
 import '../../common/colo_extension.dart';
 
 class OnBoardingView extends StatefulWidget {
@@ -14,117 +13,130 @@ class OnBoardingView extends StatefulWidget {
 }
 
 class _OnBoardingViewState extends State<OnBoardingView> {
-  int selectPage = 0;
-  PageController controller = PageController();
+  static const _images = [
+    'assets/kit/img/on_1.png',
+    'assets/kit/img/on_2.png',
+    'assets/kit/img/on_3.png',
+    'assets/kit/img/on_4.png',
+  ];
+
+  final PageController _controller = PageController();
+  int _selectedPage = 0;
+  bool _advancing = false;
 
   @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-
-    controller.addListener(() {
-        selectPage = controller.page?.round() ?? 0;
-
-      setState(() {
-        
-      });
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _precacheNextPage();
     });
   }
 
-  List get pageArr => [
-    {
-      "title": context.l10n.kitOnbTitle1,
-      "subtitle":
-          context.l10n.kitOnbSub1,
-      "image": "assets/kit/img/on_1.png"
-    },
-    {
-      "title": context.l10n.kitOnbTitle2,
-      "subtitle":
-          context.l10n.kitOnbSub2,
-      "image": "assets/kit/img/on_2.png"
-    },
-    {
-      "title": context.l10n.kitOnbTitle3,
-      "subtitle":
-          context.l10n.kitOnbSub3,
-      "image": "assets/kit/img/on_3.png"
-    },
-    {
-      "title": context.l10n.kitOnbTitle4,
-      "subtitle":
-          context.l10n.kitOnbSub4,
-      "image": "assets/kit/img/on_4.png"
-    },
-  ];
+  void _precacheNextPage() {
+    final next = _selectedPage + 1;
+    if (next >= _images.length) return;
+    final width = (MediaQuery.sizeOf(context).width * MediaQuery.devicePixelRatioOf(context)).round();
+    precacheImage(ResizeImage(AssetImage(_images[next]), width: width), context);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  List<Map<String, String>> get _pages => [
+        {
+          'title': context.l10n.kitOnbTitle1,
+          'subtitle': context.l10n.kitOnbSub1,
+          'image': _images[0],
+        },
+        {
+          'title': context.l10n.kitOnbTitle2,
+          'subtitle': context.l10n.kitOnbSub2,
+          'image': _images[1],
+        },
+        {
+          'title': context.l10n.kitOnbTitle3,
+          'subtitle': context.l10n.kitOnbSub3,
+          'image': _images[2],
+        },
+        {
+          'title': context.l10n.kitOnbTitle4,
+          'subtitle': context.l10n.kitOnbSub4,
+          'image': _images[3],
+        },
+      ];
+
+  Future<void> _next() async {
+    if (_advancing) return;
+    _advancing = true;
+    try {
+      if (_selectedPage < _images.length - 1) {
+        await _controller.animateToPage(
+          _selectedPage + 1,
+          duration: const Duration(milliseconds: 320),
+          curve: Curves.easeOutCubic,
+        );
+      } else {
+        await Session.finishIntro();
+        if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
+      }
+    } finally {
+      _advancing = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-
+    final pages = _pages;
     return Scaffold(
       backgroundColor: TColor.white,
       body: Stack(
         alignment: Alignment.bottomRight,
         children: [
           PageView.builder(
-              controller: controller,
-              itemCount: pageArr.length,
-              itemBuilder: (context, index) {
-                var pObj = pageArr[index] as Map? ?? {};
-                return OnBoardingPage(pObj: pObj) ;
-              }),
-
+            controller: _controller,
+            itemCount: pages.length,
+            onPageChanged: (page) {
+              if (_selectedPage != page) setState(() => _selectedPage = page);
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _precacheNextPage();
+              });
+            },
+            itemBuilder: (context, index) => OnBoardingPage(pObj: pages[index]),
+          ),
           SizedBox(
             width: 120,
             height: 120,
             child: Stack(
               alignment: Alignment.center,
               children: [
-
                 SizedBox(
                   width: 70,
                   height: 70,
                   child: CircularProgressIndicator(
                     color: TColor.primaryColor1,
-                    value: (selectPage + 1) / 4 ,
+                    value: (_selectedPage + 1) / pages.length,
                     strokeWidth: 2,
                   ),
                 ),
-
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 30),
                   width: 60,
                   height: 60,
-                  decoration: BoxDecoration(color: TColor.primaryColor1, borderRadius: BorderRadius.circular(35)),
-                  child: IconButton(icon: Icon( Icons.navigate_next, color: Colors.white, ), onPressed: (){
-          
-                      if(selectPage < 3) {
-          
-                         selectPage = selectPage + 1;
-
-                        controller.animateToPage(selectPage, duration: const Duration(milliseconds: 600), curve: Curves.bounceInOut);
-                        
-                        // controller.jumpToPage(selectPage);
-                        
-                          setState(() {
-                            
-                          });
-          
-                      }else{
-                        // Open Welcome Screen
-                        // Xong phần giới thiệu: AuthGate chuyển màn gốc sang Đăng ký.
-                        Session.finishIntro().then((_) {
-                          if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
-                        });
-                      }
-                      
-                  },),
+                  decoration: BoxDecoration(
+                    color: TColor.primaryColor1,
+                    borderRadius: BorderRadius.circular(35),
+                  ),
+                  child: IconButton(
+                    icon: const Icon(Icons.navigate_next, color: Colors.white),
+                    onPressed: _next,
+                  ),
                 ),
-
-                
               ],
             ),
-          )
+          ),
         ],
       ),
     );

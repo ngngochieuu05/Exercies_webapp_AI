@@ -66,6 +66,9 @@ class _KitAppState extends State<KitApp> with WidgetsBindingObserver {
           surfaceContainer: Colors.white,
         ),
         canvasColor: Colors.white,
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(foregroundColor: const Color(0xff4B5BB5)),
+        ),
         popupMenuTheme: PopupMenuThemeData(
           color: Colors.white,
           surfaceTintColor: Colors.transparent,

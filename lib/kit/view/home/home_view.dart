@@ -475,7 +475,7 @@ class _HomeViewState extends State<HomeView> {
                         leftTitles: AxisTitles(
                           sideTitles: SideTitles(
                             showTitles: true,
-                            reservedSize: 34,
+                            reservedSize: 40,
                             interval: repsStep,
                             getTitlesWidget: (value, meta) => Padding(
                               padding: const EdgeInsets.only(right: 6),
@@ -483,7 +483,7 @@ class _HomeViewState extends State<HomeView> {
                                 '${value.toInt()}',
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   color: TColor.gray,
                                 ),
                               ),
@@ -493,7 +493,7 @@ class _HomeViewState extends State<HomeView> {
                         bottomTitles: AxisTitles(
                           sideTitles: SideTitles(
                             showTitles: true,
-                            reservedSize: 24,
+                            reservedSize: 28,
                             getTitlesWidget: (value, meta) {
                               final d = DateTime(
                                 _day.year,
@@ -503,7 +503,7 @@ class _HomeViewState extends State<HomeView> {
                               return Text(
                                 '${d.day}/${d.month}',
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   color: TColor.gray,
                                 ),
                               );

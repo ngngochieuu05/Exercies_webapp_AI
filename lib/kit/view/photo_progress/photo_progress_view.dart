@@ -202,8 +202,12 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                 margin: const EdgeInsets.symmetric(horizontal: 20),
                 padding: const EdgeInsets.all(15),
                 decoration: BoxDecoration(color: TColor.primaryColor2.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(15)),
-                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(l.kitPhotoCompareMy, style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500)),
+                child: Row(children: [
+                  Expanded(
+                    child: Text(l.kitPhotoCompareMy,
+                        style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500)),
+                  ),
+                  const SizedBox(width: 8),
                   SizedBox(
                     width: 100,
                     height: 25,

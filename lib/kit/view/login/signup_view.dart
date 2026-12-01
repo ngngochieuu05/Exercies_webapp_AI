@@ -123,7 +123,7 @@ class _SignUpViewState extends State<SignUpView> {
                         padding: const EdgeInsets.only(top: 8),
                         child: Text(
                           context.l10n.kitAuthTerms,
-                          style: TextStyle(color: TColor.gray, fontSize: 10),
+                          style: TextStyle(color: TColor.gray, fontSize: 12),
                         ),
                       ),
                     )

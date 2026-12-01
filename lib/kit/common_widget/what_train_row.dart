@@ -58,7 +58,7 @@ class WhatTrainRow extends StatelessWidget {
                       height: 30,
                       child: RoundButton(
                           title: context.l10n.kitCommonViewMore,
-                          fontSize: 10,
+                          fontSize: 12,
                           type: RoundButtonType.textGradient,
                           elevation:0.05,
                           fontWeight: FontWeight.w400,

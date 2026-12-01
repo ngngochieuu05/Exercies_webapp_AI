@@ -55,6 +55,7 @@ ThemeData _build(FitColors f, ColorScheme cs, Color bg) {
   final accent = cs.primary;
   return ThemeData(
     useMaterial3: true,
+    fontFamily: 'Poppins',
     brightness: cs.brightness,
     scaffoldBackgroundColor: bg,
     colorScheme: cs,

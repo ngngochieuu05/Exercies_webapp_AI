@@ -50,7 +50,7 @@ class MealFoodScheduleRow extends StatelessWidget {
                     mObj["time"].toString(),
                     style: TextStyle(
                       color: TColor.gray,
-                      fontSize: 10,
+                      fontSize: 12,
                     ),
                   ),
                 ],

@@ -47,7 +47,7 @@ class _ComparisonViewState extends State<ComparisonView> {
                   Expanded(child: SizedBox.expand(child: PhotoTile(photo: p, onTap: () => Navigator.pop(ctx, p)))),
                   const SizedBox(height: 4),
                   Text('${fmtPhotoDate(p.takenAt)}\n${photoAngleLabel(context, p.angle)}',
-                      textAlign: TextAlign.center, style: TextStyle(color: TColor.gray, fontSize: 10)),
+                      textAlign: TextAlign.center, style: TextStyle(color: TColor.gray, fontSize: 12)),
                 ]);
               },
             ),

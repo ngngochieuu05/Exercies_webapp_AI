@@ -5,12 +5,15 @@ import 'package:readmore/readmore.dart';
 import '../../../core/locale_mode.dart';
 import '../../../data/api_service.dart';
 import '../../../data/exercise.dart';
+import '../../../data/exercise_video_repository.dart';
 import '../../../features/pose/pose_rule.dart';
 import '../../../features/pose/pose_screen.dart';
 import '../../common/colo_extension.dart';
 import '../../common_widget/countdown_sheet.dart';
 import '../../common_widget/round_button.dart';
 import '../../common_widget/step_detail_row.dart';
+import 'exercise_video_player.dart';
+import 'video_library_view.dart';
 
 class ExercisesStepDetails extends StatefulWidget {
   final Exercise exercise;
@@ -23,6 +26,7 @@ class ExercisesStepDetails extends StatefulWidget {
 class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
   Exercise get ex => widget.exercise;
   PoseRule? _rule;
+  late Future<ExerciseVideo?> _video;
   int _reps = 12, _sets = 3;
   final _opened = DateTime.now();
   bool _saving = false;
@@ -30,6 +34,7 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
   @override
   void initState() {
     super.initState();
+    _video = ExerciseVideoRepository.instance.forExercise(ex);
     PoseRule.forExercise(ex.id).then((r) {
       if (mounted) setState(() => _rule = r);
     }).catchError((_) {});
@@ -122,20 +127,48 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Dữ liệu không có ảnh/video bài tập: khung placeholder.
-              Container(
-                width: media.width,
-                height: media.width * 0.43,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: TColor.primaryG),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(Icons.fitness_center, size: 48, color: Colors.white),
-                  const SizedBox(height: 8),
-                  Text(l.progNoVideo, style: TextStyle(color: Colors.white, fontSize: 12)),
-                ]),
+              FutureBuilder<ExerciseVideo?>(
+                future: _video,
+                builder: (context, snapshot) {
+                  if (snapshot.hasData && snapshot.data != null) {
+                    return ExerciseVideoPlayer(video: snapshot.data!);
+                  }
+                  return Container(
+                    width: media.width,
+                    height: media.width * 0.43,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: TColor.primaryG),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.fitness_center, size: 48, color: Colors.white),
+                      const SizedBox(height: 8),
+                      Text(snapshot.hasError
+                          ? (Localizations.localeOf(context).languageCode == 'vi'
+                              ? 'Không tải được video.' : 'Could not load video.')
+                          : snapshot.connectionState != ConnectionState.done
+                              ? (Localizations.localeOf(context).languageCode == 'vi'
+                                  ? 'Đang tìm video...' : 'Finding video...')
+                              : l.progNoVideo,
+                          style: const TextStyle(color: Colors.white, fontSize: 12)),
+                      if (snapshot.hasError)
+                        TextButton(
+                          onPressed: () => setState(() => _video = ExerciseVideoRepository.instance.forExercise(ex)),
+                          child: Text(Localizations.localeOf(context).languageCode == 'vi' ? 'Thử lại' : 'Retry',
+                              style: const TextStyle(color: Colors.white)),
+                        )
+                      else if (snapshot.connectionState == ConnectionState.done)
+                        TextButton(
+                          onPressed: () => Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => const VideoLibraryView())),
+                          child: Text(Localizations.localeOf(context).languageCode == 'vi'
+                              ? 'Xem thư viện video' : 'Browse video library',
+                              style: const TextStyle(color: Colors.white)),
+                        ),
+                    ]),
+                  );
+                },
               ),
               const SizedBox(height: 15),
               Text(ex.displayName, style: h16),

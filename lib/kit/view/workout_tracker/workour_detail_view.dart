@@ -5,6 +5,7 @@ import 'package:exercies_app_vlm/kit/view/workout_tracker/exercises_stpe_details
 import 'package:exercies_app_vlm/kit/view/workout_tracker/workout_schedule_view.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/data/exercise.dart';
+import 'package:exercies_app_vlm/data/exercise_video_repository.dart';
 import 'package:exercies_app_vlm/data/workout_program.dart';
 import 'package:exercies_app_vlm/features/schedule/schedule_repository.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,6 +74,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                   "title": program.exercises[i].displayName,
                   "value": "${program.reps}x",
                   "exercise": program.exercises[i],
+                  "has_video": ExerciseVideoRepository.hasVideoFor(program.exercises[i]),
                 },
             ],
           },

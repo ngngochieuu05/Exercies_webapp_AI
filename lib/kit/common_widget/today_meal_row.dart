@@ -47,7 +47,7 @@ class TodayMealRow extends StatelessWidget {
                      "${getDayTitle(mObj["time"].toString())} | ${getStringDateToOtherFormate(mObj["time"].toString(), outFormatStr: "h:mm aa")}",
                     style: TextStyle(
                       color: TColor.gray,
-                      fontSize: 10,
+                      fontSize: 12,
                     ),
                   ),
                 ],

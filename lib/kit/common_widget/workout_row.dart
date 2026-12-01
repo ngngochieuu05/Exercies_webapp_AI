@@ -45,7 +45,7 @@ class WorkoutRow extends StatelessWidget {
                   context.l10n.kitCommonWorkoutMeta(wObj["kcal"].toString(), wObj["time"].toString()),
                   style: TextStyle(
                       color: TColor.gray,
-                      fontSize: 10,),
+                      fontSize: 12,),
                 ),
 
                const SizedBox(height: 4,),

@@ -13,6 +13,8 @@ import '../../common_widget/round_button.dart';
 import '../../common_widget/upcoming_workout_row.dart';
 import '../../common_widget/what_train_row.dart';
 import 'workout_schedule_view.dart';
+import 'video_library_view.dart';
+import 'video_exercise_list_view.dart';
 
 class WorkoutTrackerView extends StatefulWidget {
   const WorkoutTrackerView({super.key});
@@ -255,7 +257,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                               '${lineBarSpot.y.round()}%',
                               const TextStyle(
                                 color: Colors.white,
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
                             );
@@ -412,6 +414,27 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                             fontWeight: FontWeight.w700),
                       ),
                     ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => const VideoExerciseListView())),
+                          icon: const Icon(Icons.play_circle_outline),
+                          label: Text(Localizations.localeOf(context).languageCode == 'vi'
+                              ? 'Bài tập có video' : 'Exercises with videos'),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => const VideoLibraryView())),
+                          child: Text(Localizations.localeOf(context).languageCode == 'vi'
+                              ? 'Thư viện video' : 'Video library'),
+                        ),
+                      ],
+                    ),
                   ),
                   _programList(),
                   SizedBox(
