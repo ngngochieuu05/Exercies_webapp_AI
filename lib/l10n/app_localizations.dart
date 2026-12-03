@@ -3095,7 +3095,7 @@ abstract class AppLocalizations {
   /// No description provided for @authNotConfigured.
   ///
   /// In en, this message translates to:
-  /// **'Sign-in is not set up in this build (missing Supabase keys). You can try as a guest.'**
+  /// **'Sign-in is not set up in this build (missing API URL). You can try as a guest.'**
   String get authNotConfigured;
 
   /// No description provided for @authInvalidCredentials.
@@ -3143,7 +3143,7 @@ abstract class AppLocalizations {
   /// No description provided for @authPasswordShort.
   ///
   /// In en, this message translates to:
-  /// **'Password must be at least 6 characters'**
+  /// **'Password must be at least 8 characters'**
   String get authPasswordShort;
 
   /// No description provided for @authAcceptTerms.
@@ -3691,6 +3691,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Date taken'**
   String get ppDate;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get authResetTitle;
+
+  /// No description provided for @authResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was moved. Enter a new password to continue.'**
+  String get authResetHint;
+
+  /// No description provided for @authResetNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authResetNew;
+
+  /// No description provided for @authResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get authResetConfirm;
+
+  /// No description provided for @authResetMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords must match and contain at least 8 characters.'**
+  String get authResetMismatch;
+
+  /// No description provided for @authResetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get authResetSave;
+
+  /// No description provided for @authResetCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get authResetCancel;
 }
 
 class _AppLocalizationsDelegate

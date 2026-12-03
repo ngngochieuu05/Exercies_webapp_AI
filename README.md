@@ -1,29 +1,24 @@
 # Exercies App (VLM)
 
-Ứng dụng tập luyện: app Flutter (Android) nhận diện tư thế bằng YOLOv8n-pose (ONNX, chạy trên máy) để đếm rep và nhắc sửa động tác, kèm backend Java Spring Boot, cơ sở dữ liệu Supabase (PostgreSQL) và thông báo đẩy Firebase Cloud Messaging (FCM).
+Ứng dụng Flutter tập luyện và theo dõi sức khỏe. Model YOLOv8n-pose (ONNX) chạy trên thiết bị để đếm rep và nhắc sửa động tác. Java Spring Boot cung cấp API, lưu tài khoản và dữ liệu trong Microsoft SQL Server. Firebase Cloud Messaging dùng cho thông báo đẩy.
 
-## Cấu trúc thư mục
+## Cấu trúc
 
 | Thư mục | Nội dung |
 |---|---|
-| `lib/` | Mã nguồn app Flutter (`features/`, `data/`, `core/`, `l10n/`, `kit/`, `ui/`) |
-| `lib/kit/` | UI chép từ repo `codeforany/fitness_workout_app_flutter_3_ui` (xem `docs/UI_CREDITS.md`) |
-| `assets/` | Dữ liệu bài tập (`data/`), model ONNX (`models/`), hình ảnh |
-| `model/` | Model YOLOv8n-pose gốc (`.pt`) và script xuất ONNX |
-| `backend/` | Backend Java Spring Boot (Maven Wrapper, JDK 17) |
-| `supabase/` | Migration SQL, seed dữ liệu, hướng dẫn tạo project |
-| `tools/` | Script Python tạo/dịch/nạp dữ liệu seed |
-| `packages/calendar_agenda/` | Package Flutter cục bộ |
-| `docs/` | `SETUP.md` (cài đặt), `UI_CREDITS.md` |
-| `test/` | Test của app Flutter |
+| `lib/` | Flutter UI, logic, API client và bản dịch |
+| `assets/data/` | Catalog 1.324 bài tập, luật pose, thực phẩm |
+| `assets/models/` | Model ONNX trên máy |
+| `backend/` | Java Spring Boot API và công cụ chuyển dữ liệu |
+| `sqlserver/` | Schema SQL Server và hướng dẫn cài/chuyển dữ liệu |
+| `supabase/` | Migration/seed của hệ cũ, giữ để đối chiếu và chuyển dữ liệu |
+| `test/` | Test Flutter |
 
-## Cách chạy
+## Chạy
 
-1. Làm theo `docs/SETUP.md` (Supabase, Firebase, biến môi trường).
-2. Backend: sao chép `.env.example` thành `.env`, điền giá trị rồi chạy `run.bat` (Windows) hoặc xem `backend/README.md`.
-3. App: `flutter pub get` rồi `flutter run` (đổi địa chỉ backend bằng `--dart-define=API_BASE_URL=...`).
+1. Làm theo [hướng dẫn cài đặt](docs/SETUP.md): cài SQL Server Express Database Engine, tạo database và áp schema. LocalDB đơn thuần chưa chạy được backend JDBC.
+2. Nạp catalog và chuyển dữ liệu Supabase cũ theo [hướng dẫn SQL Server](sqlserver/README.md).
+3. Chạy backend theo [backend/README.md](backend/README.md), mặc định dùng cổng 8081 nếu 8080 bận.
+4. Chạy Flutter với `--dart-define-from-file=app_config.json` (emulator) hoặc `app_config.phone.json` (điện thoại thật).
 
-## Lưu ý
-
-- Repo không chứa khóa/bí mật. Bạn cần tự tạo project Supabase và Firebase của riêng mình, rồi điền `.env`, `android/app/google-services.json`, `lib/firebase_options.dart` và file service account (đặt trong `secrets/`); các file này đã nằm trong `.gitignore`.
-- `lib/kit/` là UI chép từ `codeforany/fitness_workout_app_flutter_3_ui`. Repo gốc không có license nên chưa rõ điều khoản tái sử dụng; xem `docs/UI_CREDITS.md`.
+Các file chứa mật khẩu/khóa đều được bỏ qua bởi Git. Không đặt mật khẩu SQL Server trong app Flutter. UI trong `lib/kit/` dựa trên repo `codeforany/fitness_workout_app_flutter_3_ui`; xem [ghi công UI](docs/UI_CREDITS.md).

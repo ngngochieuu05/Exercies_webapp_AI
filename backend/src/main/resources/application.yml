@@ -1,21 +1,22 @@
 server:
-  port: ${PORT:8080}
+  port: ${PORT:8081}
 spring:
   datasource:
-    url: ${SUPABASE_DB_URL:jdbc:postgresql://localhost:5432/postgres}
-    username: ${SUPABASE_DB_USER:postgres}
-    password: ${SUPABASE_DB_PASSWORD:}
+    url: ${SQLSERVER_JDBC_URL:jdbc:sqlserver://localhost:1433;databaseName=FinApp;encrypt=true;trustServerCertificate=true;integratedSecurity=true}
+    username: ${SQLSERVER_DB_USER:}
+    password: ${SQLSERVER_DB_PASSWORD:}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
     hikari:
-      initialization-fail-timeout: -1   # start even when the DB is down
+      initialization-fail-timeout: -1
       connection-timeout: 5000
       maximum-pool-size: 5
-supabase:
-  url: ${SUPABASE_URL:}                  # JWKS: ${url}/auth/v1/.well-known/jwks.json (ES256/RS256)
-  jwt-secret: ${SUPABASE_JWT_SECRET:}    # optional legacy HS256 secret
+seed:
+  enabled: ${SEED_ENABLED:false}
+  data-dir: ${SEED_DATA_DIR:../assets/data}
 firebase:
   credentials-path: ${FIREBASE_CREDENTIALS_PATH:}
 reminder:
-  cron: ${REMINDER_CRON:0 0 8 * * *}   # set REMINDER_CRON=- to disable
+  cron: ${REMINDER_CRON:0 0 8 * * *}
   zone: ${REMINDER_ZONE:Asia/Ho_Chi_Minh}
   topic: daily_reminder
   title: ${REMINDER_TITLE:Đến giờ tập luyện!}

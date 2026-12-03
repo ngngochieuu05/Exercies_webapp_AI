@@ -1620,7 +1620,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authNotConfigured =>
-      'Bản này chưa cấu hình đăng nhập (thiếu khóa Supabase). Bạn có thể dùng thử dạng khách.';
+      'Bản này chưa cấu hình địa chỉ máy chủ. Bạn có thể dùng thử dạng khách.';
 
   @override
   String get authInvalidCredentials => 'Sai email hoặc mật khẩu';
@@ -1645,7 +1645,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authInvalidEmail => 'Email không hợp lệ';
 
   @override
-  String get authPasswordShort => 'Mật khẩu cần ít nhất 6 ký tự';
+  String get authPasswordShort => 'Mật khẩu cần ít nhất 8 ký tự';
 
   @override
   String get authAcceptTerms => 'Vui lòng đồng ý điều khoản để tiếp tục';
@@ -1938,4 +1938,27 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ppDate => 'Ngày chụp';
+
+  @override
+  String get authResetTitle => 'Đặt mật khẩu mới';
+
+  @override
+  String get authResetHint =>
+      'Tài khoản của bạn đã được chuyển. Hãy đặt mật khẩu mới để tiếp tục.';
+
+  @override
+  String get authResetNew => 'Mật khẩu mới';
+
+  @override
+  String get authResetConfirm => 'Nhập lại mật khẩu mới';
+
+  @override
+  String get authResetMismatch =>
+      'Hai mật khẩu phải khớp và có ít nhất 8 ký tự.';
+
+  @override
+  String get authResetSave => 'Lưu mật khẩu';
+
+  @override
+  String get authResetCancel => 'Hủy';
 }

@@ -14,7 +14,7 @@ class HomeControllerTest {
     @Test
     void scopesToVerifiedSubjectAndValidatesMeasurements() throws Exception {
         var jdbc = mock(JdbcTemplate.class);
-        var auth = mock(SupabaseAuth.class);
+        var auth = mock(AppAuth.class);
         when(auth.resolve("Bearer valid", null, false)).thenReturn("verified-user");
         when(jdbc.queryForList(anyString(), eq("verified-user"), eq(LocalDate.of(2026, 11, 28))))
             .thenReturn(List.of(Map.of("water_ml", 800)));

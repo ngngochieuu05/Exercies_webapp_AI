@@ -34,7 +34,7 @@ class _SignUpViewState extends State<SignUpView> {
     final name = '${_first.text.trim()} ${_last.text.trim()}'.trim();
     if (name.isEmpty || _email.text.trim().isEmpty || _pass.text.isEmpty) return showSnack(context, l.authFillAll);
     if (!isValidEmail(_email.text)) return showSnack(context, l.authInvalidEmail);
-    if (_pass.text.length < 6) return showSnack(context, l.authPasswordShort);
+    if (_pass.text.length < 8) return showSnack(context, l.authPasswordShort);
     if (_pass.text != _confirm.text) return showSnack(context, l.authPasswordMismatch);
     if (!isCheck) return showSnack(context, l.authAcceptTerms);
     setState(() => _busy = true);

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
+import 'backend_data.dart';
 
 import 'session.dart';
 import 'user_profile.dart';
@@ -26,22 +26,14 @@ class WeightEntry {
 }
 
 /// Lịch sử cân nặng, mục tiêu số buổi/tuần và đồng bộ ảnh đại diện.
-/// Khách: chỉ lưu trên máy (shared_preferences). Tài khoản Supabase: lưu máy + đồng bộ bảng
-/// body_metrics / user_settings và bucket avatars (xem migration 0008); lỗi mạng thì giữ bản máy.
+/// Khách lưu trên máy; tài khoản đồng bộ qua Java API vào SQL Server.
 class ProfileExtras {
   static const defaultWeeklyGoal = 3;
   static final weeklyGoal = ValueNotifier<int>(defaultWeeklyGoal);
   static final weights = ValueNotifier<List<WeightEntry>>(const []); // cũ nhất trước
   static String? _uid;
 
-  static SupabaseClient? get _remote {
-    if (!Session.configured || Session.isGuest || Session.userId == null) return null;
-    try {
-      return Supabase.instance.client;
-    } catch (_) {
-      return null;
-    }
-  }
+  static bool get _remote => Session.configured && !Session.isGuest && Session.accessToken != null;
 
   static Future<SharedPreferences?> _prefs() async {
     try {
@@ -75,21 +67,18 @@ class ProfileExtras {
         ..sort((a, b) => a.day.compareTo(b.day));
 
   static Future<void> _pull(String uid) async {
-    final c = _remote;
-    if (c == null) return;
+    if (!_remote) return;
     try {
-      final rows = await c.from('body_metrics').select('recorded_on, weight_kg').order('recorded_on');
-      final s = await c.from('user_settings').select().maybeSingle();
+      final rows = await BackendData.list('/data/body-metrics');
+      final s = await BackendData.map('/data/settings');
       if (_uid != uid) return;
       if (rows.isNotEmpty) {
         weights.value = _parse(rows);
         await _saveWeights();
       }
-      if (s != null) {
-        weeklyGoal.value = (s['weekly_goal_days'] as num?)?.toInt() ?? weeklyGoal.value;
-        await (await _prefs())?.setInt('weekly_goal:$uid', weeklyGoal.value);
-        await _pullAvatar(c, s['avatar_path'] as String?);
-      }
+      weeklyGoal.value = (s['weekly_goal_days'] as num?)?.toInt() ?? weeklyGoal.value;
+      await (await _prefs())?.setInt('weekly_goal:$uid', weeklyGoal.value);
+      if (s['has_avatar'] == true) await _pullAvatar();
     } catch (e) {
       debugPrint('Không tải được dữ liệu hồ sơ mở rộng: $e');
     }
@@ -108,13 +97,12 @@ class ProfileExtras {
     final e = WeightEntry(DateTime(n.year, n.month, n.day), kg);
     weights.value = [...weights.value.where((w) => w.key != e.key), e]..sort((a, b) => a.day.compareTo(b.day));
     await _saveWeights();
-    final c = _remote;
-    if (c == null) return;
+    if (!_remote) return;
     try {
-      await c.from('body_metrics').upsert({
+      await BackendData.put('/data/body-metrics/${e.key}', {
         'recorded_on': e.key,
         'weight_kg': kg,
-        'height_cm': ?heightCm,
+        'height_cm': heightCm,
       });
     } catch (err) {
       debugPrint('Đồng bộ cân nặng thất bại (giữ bản máy): $err');
@@ -127,10 +115,9 @@ class ProfileExtras {
         if (w.key != e.key) w
     ];
     await _saveWeights();
-    final c = _remote;
-    if (c == null) return;
+    if (!_remote) return;
     try {
-      await c.from('body_metrics').delete().eq('recorded_on', e.key);
+      await BackendData.delete('/data/body-metrics/${e.key}');
     } catch (_) {}
   }
 
@@ -143,33 +130,23 @@ class ProfileExtras {
   }
 
   static Future<void> _upsertSettings(Map<String, dynamic> patch) async {
-    final c = _remote;
-    if (c == null) return;
+    if (!_remote) return;
     try {
-      await c.from('user_settings').upsert({...patch, 'updated_at': DateTime.now().toUtc().toIso8601String()});
+      await BackendData.put('/data/settings', patch);
     } catch (e) {
       debugPrint('Đồng bộ cài đặt thất bại (giữ bản máy): $e');
     }
   }
 
   // ---- Ảnh đại diện
-  static const _bucket = 'avatars';
-
   /// Đẩy ảnh đại diện (file cục bộ) lên storage; [localPath] null = xóa ảnh trên server.
   static Future<void> syncAvatar(String? localPath) async {
-    final c = _remote;
-    final uid = Session.userId;
-    if (c == null || uid == null) return;
+    if (!_remote) return;
     try {
-      final path = '$uid/avatar.jpg';
       if (localPath == null) {
-        await c.storage.from(_bucket).remove([path]);
-        await _upsertSettings({'avatar_path': null});
+        await BackendData.delete('/data/avatar');
       } else {
-        await c.storage
-            .from(_bucket)
-            .upload(path, File(localPath), fileOptions: const FileOptions(upsert: true, contentType: 'image/jpeg'));
-        await _upsertSettings({'avatar_path': path});
+        await BackendData.upload('/data/avatar', await File(localPath).readAsBytes());
       }
     } catch (e) {
       debugPrint('Đồng bộ ảnh đại diện thất bại (giữ bản máy): $e');
@@ -177,12 +154,11 @@ class ProfileExtras {
   }
 
   /// Máy mới / mất file: tải ảnh từ server về nếu cục bộ chưa có.
-  static Future<void> _pullAvatar(SupabaseClient c, String? remotePath) async {
-    if (remotePath == null) return;
+  static Future<void> _pullAvatar() async {
     final cur = ProfileStore.profile.value.avatarPath;
     if (cur != null && File(cur).existsSync()) return;
     try {
-      final bytes = await c.storage.from(_bucket).download(remotePath);
+      final bytes = await BackendData.download('/data/avatar');
       final dir = await getApplicationDocumentsDirectory();
       final dest = '${dir.path}/avatar_${Session.userId}_${DateTime.now().millisecondsSinceEpoch}.jpg';
       await File(dest).writeAsBytes(bytes);

@@ -62,7 +62,7 @@ dependencies:
   intl: any
   calendar_agenda:
     path: packages/calendar_agenda
-  supabase_flutter: ^2.18.3
+  flutter_secure_storage: ^11.2.0
   image_picker: ^1.2.4
   path_provider: ^2.1.6
 

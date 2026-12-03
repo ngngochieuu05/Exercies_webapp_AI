@@ -1646,7 +1646,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authNotConfigured =>
-      'Sign-in is not set up in this build (missing Supabase keys). You can try as a guest.';
+      'Sign-in is not set up in this build (missing API URL). You can try as a guest.';
 
   @override
   String get authInvalidCredentials => 'Wrong email or password';
@@ -1671,7 +1671,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authInvalidEmail => 'Email is not valid';
 
   @override
-  String get authPasswordShort => 'Password must be at least 6 characters';
+  String get authPasswordShort => 'Password must be at least 8 characters';
 
   @override
   String get authAcceptTerms => 'Please accept the terms to continue';
@@ -1964,4 +1964,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ppDate => 'Date taken';
+
+  @override
+  String get authResetTitle => 'Set a new password';
+
+  @override
+  String get authResetHint =>
+      'Your account was moved. Enter a new password to continue.';
+
+  @override
+  String get authResetNew => 'New password';
+
+  @override
+  String get authResetConfirm => 'Confirm new password';
+
+  @override
+  String get authResetMismatch =>
+      'Passwords must match and contain at least 8 characters.';
+
+  @override
+  String get authResetSave => 'Save password';
+
+  @override
+  String get authResetCancel => 'Cancel';
 }

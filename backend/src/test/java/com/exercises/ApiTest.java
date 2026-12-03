@@ -120,58 +120,35 @@ class ApiTest {
 
     @Test
     void profileValidation() throws Exception {
-        var m = MockMvcBuilders.standaloneSetup(new DeviceWorkoutController(null, null, new SupabaseAuth("", "")))
+        var auth = new AppAuth(null);
+        var m = MockMvcBuilders.standaloneSetup(new DeviceWorkoutController(null, null, auth))
                 .setControllerAdvice(new ApiExceptionHandler()).build();
         m.perform(put("/profile").contentType("application/json").content("{}"))
                 .andExpect(status().isUnauthorized());
-        m.perform(put("/profile").contentType("application/json").content("{\"user_id\":\"guest-u\",\"height_cm\":10}"))
+        m.perform(put("/profile").contentType("application/json")
+                .content("{\"user_id\":\"guest-0123456789abcdef\",\"height_cm\":10}"))
                 .andExpect(status().isUnprocessableEntity());
     }
 
-    private static final String SECRET = "test-secret-test-secret-test-secret-0123456789";
-
-    private static String hs256(String sub, String aud, long expInSec) throws Exception {
-        var claims = new com.nimbusds.jwt.JWTClaimsSet.Builder().subject(sub).audience(aud)
-                .expirationTime(new java.util.Date(System.currentTimeMillis() + expInSec * 1000)).build();
-        var jwt = new com.nimbusds.jwt.SignedJWT(new com.nimbusds.jose.JWSHeader(com.nimbusds.jose.JWSAlgorithm.HS256), claims);
-        jwt.sign(new com.nimbusds.jose.crypto.MACSigner(SECRET.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
-        return "Bearer " + jwt.serialize();
-    }
-
     @Test
-    void userIdFromTokenOrGuest() throws Exception {
-        // fake JDBC: echo the user_id the controller queried with
+    void userIdFromOpaqueSessionOrGuest() throws Exception {
         var jdbc = new org.springframework.jdbc.core.JdbcTemplate() {
             @Override public java.util.List<java.util.Map<String, Object>> queryForList(String sql, Object... args) {
                 return java.util.List.of(java.util.Map.of("user_id", args[0]));
             }
+            @Override public <T> java.util.List<T> queryForList(String sql, Class<T> type, Object... args) {
+                return java.util.List.of();
+            }
         };
-        var m = MockMvcBuilders.standaloneSetup(new DeviceWorkoutController(jdbc, null, new SupabaseAuth("", SECRET)))
+        var auth = new AppAuth(jdbc);
+        var m = MockMvcBuilders.standaloneSetup(new DeviceWorkoutController(jdbc, null, auth))
                 .setControllerAdvice(new ApiExceptionHandler()).build();
-        m.perform(get("/workouts").param("user_id", "guest-123")).andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].user_id").value("guest-123"));
-        m.perform(get("/profile").param("user_id", "local")).andExpect(status().isOk());
-        m.perform(get("/workouts").param("user_id", "someone-else")).andExpect(status().isUnauthorized());
+        m.perform(get("/workouts").param("user_id", "guest-0123456789abcdef"))
+                .andExpect(status().isOk());
+        m.perform(get("/workouts").param("user_id", "someone-else"))
+                .andExpect(status().isUnauthorized());
         m.perform(get("/workouts")).andExpect(status().isUnauthorized());
-        m.perform(get("/workouts").param("user_id", "guest-1").header("Authorization", "Bearer garbage"))
-                .andExpect(status().isUnauthorized());
-        m.perform(get("/workouts").header("Authorization", hs256("u-1", "authenticated", -60)))
-                .andExpect(status().isUnauthorized()); // expired
-        m.perform(get("/workouts").header("Authorization", hs256("u-1", "anon", 300)))
-                .andExpect(status().isUnauthorized()); // wrong audience
-        m.perform(get("/workouts").param("user_id", "guest-x").header("Authorization", hs256("u-1", "authenticated", 300)))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0].user_id").value("u-1"));
-        m.perform(get("/profile").header("Authorization", hs256("u-2", "authenticated", 300)))
-                .andExpect(jsonPath("$.user_id").value("u-2"));
-        m.perform(put("/profile").contentType("application/json").content("{\"user_id\":\"bob\"}"))
-                .andExpect(status().isUnauthorized());
-        m.perform(post("/devices/register").contentType("application/json").content("{\"fcm_token\":\"t\",\"platform\":\"android\",\"user_id\":\"bob\"}"))
-                .andExpect(status().isUnauthorized());
-
-        var unconfigured = MockMvcBuilders.standaloneSetup(new DeviceWorkoutController(jdbc, null, new SupabaseAuth("", "")))
-                .setControllerAdvice(new ApiExceptionHandler()).build();
-        unconfigured.perform(get("/workouts").header("Authorization", hs256("u-1", "authenticated", 300)))
-                .andExpect(status().isServiceUnavailable());
-        unconfigured.perform(get("/workouts").param("user_id", "guest-1")).andExpect(status().isOk());
+        m.perform(get("/workouts").param("user_id", "guest-0123456789abcdef")
+                .header("Authorization", "Bearer garbage")).andExpect(status().isUnauthorized());
     }
 }

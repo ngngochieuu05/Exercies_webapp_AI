@@ -9,7 +9,7 @@ void main() {
 
   test('luồng: giới thiệu -> khách nhập hồ sơ -> tạo kế hoạch -> trang chủ; đăng nhập lại giữ dữ liệu', () async {
     SharedPreferences.setMockInitialValues({});
-    expect(Session.configured, isFalse); // test không có khóa Supabase
+    expect(Session.configured, isTrue); // backend URL mặc định cho emulator
 
     await Session.init();
     expect(Session.stage.value, AppStage.intro);
@@ -43,10 +43,4 @@ void main() {
     expect(PersonalPlanStore.current?.weekdays, [1, 3, 5]);
   });
 
-  test('đăng ký/đăng nhập báo chưa cấu hình khi thiếu khóa Supabase', () async {
-    expect(
-      () => Session.signIn('a@b.co', '123456'),
-      throwsA(isA<AuthException2>().having((e) => e.code, 'code', AuthError.notConfigured)),
-    );
-  });
 }

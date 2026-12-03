@@ -499,7 +499,7 @@
   "homeBmiNone": "Nhập chiều cao và cân nặng",
   "poseSwitchCamera": "Đổi camera",
   "authGuest": "Dùng thử không cần tài khoản",
-  "authNotConfigured": "Bản này chưa cấu hình đăng nhập (thiếu khóa Supabase). Bạn có thể dùng thử dạng khách.",
+  "authNotConfigured": "Bản này chưa cấu hình địa chỉ máy chủ. Bạn có thể dùng thử dạng khách.",
   "authInvalidCredentials": "Sai email hoặc mật khẩu",
   "authEmailTaken": "Email này đã được đăng ký",
   "authConfirmEmail": "Hãy mở email để xác nhận tài khoản, sau đó đăng nhập",
@@ -507,7 +507,7 @@
   "authFailed": "Có lỗi xảy ra. Vui lòng thử lại.",
   "authFillAll": "Vui lòng nhập đủ thông tin",
   "authInvalidEmail": "Email không hợp lệ",
-  "authPasswordShort": "Mật khẩu cần ít nhất 6 ký tự",
+  "authPasswordShort": "Mật khẩu cần ít nhất 8 ký tự",
   "authAcceptTerms": "Vui lòng đồng ý điều khoản để tiếp tục",
   "authWelcomeName": "Chào mừng, {name}",
   "setAccount": "Tài khoản",
@@ -601,5 +601,12 @@
   "ppDifference": "Chênh lệch",
   "ppPhotoDetail": "Chi tiết ảnh",
   "ppSyncing": "Đang đồng bộ ảnh...",
-  "ppDate": "Ngày chụp"
+  "ppDate": "Ngày chụp",
+  "authResetTitle": "Đặt mật khẩu mới",
+  "authResetHint": "Tài khoản của bạn đã được chuyển. Hãy đặt mật khẩu mới để tiếp tục.",
+  "authResetNew": "Mật khẩu mới",
+  "authResetConfirm": "Nhập lại mật khẩu mới",
+  "authResetMismatch": "Hai mật khẩu phải khớp và có ít nhất 8 ký tự.",
+  "authResetSave": "Lưu mật khẩu",
+  "authResetCancel": "Hủy"
 }

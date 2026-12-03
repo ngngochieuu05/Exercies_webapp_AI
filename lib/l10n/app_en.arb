@@ -846,7 +846,7 @@
   "homeBmiNone": "Add your height and weight",
   "poseSwitchCamera": "Switch camera",
   "authGuest": "Try without an account",
-  "authNotConfigured": "Sign-in is not set up in this build (missing Supabase keys). You can try as a guest.",
+  "authNotConfigured": "Sign-in is not set up in this build (missing API URL). You can try as a guest.",
   "authInvalidCredentials": "Wrong email or password",
   "authEmailTaken": "This email is already registered",
   "authConfirmEmail": "Check your inbox to confirm your email, then sign in",
@@ -854,7 +854,7 @@
   "authFailed": "Something went wrong. Please try again.",
   "authFillAll": "Please fill in all fields",
   "authInvalidEmail": "Email is not valid",
-  "authPasswordShort": "Password must be at least 6 characters",
+  "authPasswordShort": "Password must be at least 8 characters",
   "authAcceptTerms": "Please accept the terms to continue",
   "authWelcomeName": "Welcome, {name}",
   "@authWelcomeName": {
@@ -969,5 +969,12 @@
   "ppDifference": "Difference",
   "ppPhotoDetail": "Photo detail",
   "ppSyncing": "Syncing photos...",
-  "ppDate": "Date taken"
+  "ppDate": "Date taken",
+  "authResetTitle": "Set a new password",
+  "authResetHint": "Your account was moved. Enter a new password to continue.",
+  "authResetNew": "New password",
+  "authResetConfirm": "Confirm new password",
+  "authResetMismatch": "Passwords must match and contain at least 8 characters.",
+  "authResetSave": "Save password",
+  "authResetCancel": "Cancel"
 }

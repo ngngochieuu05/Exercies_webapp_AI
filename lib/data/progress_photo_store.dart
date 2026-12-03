@@ -5,7 +5,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
+import 'backend_data.dart';
 
 import 'session.dart';
 
@@ -16,7 +16,7 @@ class ProgressPhoto {
   final String id, angle;
   final DateTime takenAt;
   final String? localPath; // file trong thư mục documents của máy
-  final bool synced; // đã tải lên Supabase Storage
+  final bool synced; // đã đồng bộ lên máy chủ
   final double? weightKg, heightCm, bodyFatPct;
 
   const ProgressPhoto({
@@ -69,16 +69,13 @@ class ProgressPhoto {
 }
 
 /// Kho ảnh tiến trình. Nguồn chính là máy (file + shared_preferences theo user id);
-/// tài khoản Supabase thì đồng bộ thêm lên bucket `progress-photos` + bảng `progress_photos`
-/// (migration 0007). Khách chỉ lưu trên máy.
+/// Tài khoản đồng bộ qua Java API vào SQL Server. Khách chỉ lưu trên máy.
 class ProgressPhotoStore {
-  static const bucket = 'progress-photos';
   static final photos = ValueNotifier<List<ProgressPhoto>>(const []);
   static String? _uid;
 
   static String _key(String uid) => 'progress_photos:$uid';
   static bool get _cloud => Session.configured && !Session.isGuest && Session.userId != null;
-  static SupabaseClient get _db => Supabase.instance.client;
 
   static String newId() {
     final r = Random.secure();
@@ -118,17 +115,24 @@ class ProgressPhotoStore {
     photos.value = List.unmodifiable(list);
     if (!_cloud) return;
     try {
-      final rows = await _db.from('progress_photos').select().eq('user_id', uid);
-      final remote = (rows as List).cast<Map<String, dynamic>>();
+      final rows = await BackendData.list('/data/progress-photos');
+      final remote = [for (final row in rows) Map<String, dynamic>.from(row as Map)];
       final remoteIds = {for (final r in remote) '${r['id']}'};
       // Ảnh đã đồng bộ nhưng bị xóa trên server (máy khác) -> bỏ khỏi máy này.
       list = list.where((p) => !p.synced || remoteIds.contains(p.id)).toList();
-      final have = {for (final p in list) p.id};
       for (final r in remote) {
-        if (have.contains('${r['id']}')) continue;
-        final p = ProgressPhoto.fromJson({...r, 'synced': true, 'local_path': null});
-        final path = await _download(uid, p.id, '${r['storage_path']}');
-        list.add(p.copyWith(localPath: path, synced: true));
+        final id = '${r['id']}';
+        final index = list.indexWhere((p) => p.id == id);
+        final current = index < 0 ? null : list[index];
+        if (current?.localPath != null && File(current!.localPath!).existsSync()) continue;
+        final p = current ?? ProgressPhoto.fromJson({...r, 'synced': true, 'local_path': null});
+        final path = await _download(id);
+        if (path == null) continue;
+        if (index < 0) {
+          list.add(p.copyWith(localPath: path, synced: true));
+        } else {
+          list[index] = p.copyWith(localPath: path, synced: true);
+        }
       }
       await _writeLocal(uid, list);
       for (final p in List.of(list)) {
@@ -139,9 +143,9 @@ class ProgressPhotoStore {
     }
   }
 
-  static Future<String?> _download(String uid, String id, String storagePath) async {
+  static Future<String?> _download(String id) async {
     try {
-      final bytes = await _db.storage.from(bucket).download(storagePath);
+      final bytes = await BackendData.download('/data/progress-photos/${Uri.encodeComponent(id)}/image');
       return await _writeFile(id, bytes);
     } catch (e) {
       debugPrint('Không tải được ảnh $id: $e');
@@ -158,28 +162,20 @@ class ProgressPhotoStore {
     return f.path;
   }
 
-  static String _remotePath(String uid, String id) => '$uid/$id.jpg';
-
   static Future<bool> _upload(String uid, ProgressPhoto p) async {
     final path = p.localPath;
     if (path == null || !File(path).existsSync()) return false;
     try {
-      await _db.storage.from(bucket).upload(
-            _remotePath(uid, p.id),
-            File(path),
-            fileOptions: const FileOptions(contentType: 'image/jpeg', upsert: true),
-          );
-      await _db.from('progress_photos').upsert({
+      await BackendData.put('/data/progress-photos/${Uri.encodeComponent(p.id)}', {
         'id': p.id,
-        'user_id': uid,
         'taken_at': p.takenAt.toUtc().toIso8601String(),
         'angle': p.angle,
-        'storage_path': _remotePath(uid, p.id),
         'weight_kg': p.weightKg,
         'height_cm': p.heightCm,
         'bmi': p.bmi,
         'body_fat_pct': p.bodyFatPct,
       });
+      await BackendData.upload('/data/progress-photos/${Uri.encodeComponent(p.id)}/image', await File(path).readAsBytes());
       final list = [for (final x in photos.value) x.id == p.id ? x.copyWith(synced: true) : x];
       await _writeLocal(uid, list);
       return true;
@@ -226,12 +222,7 @@ class ProgressPhotoStore {
     if (target == null) return;
     if (_cloud && target.synced) {
       // Xóa trên server trước: lỗi mạng thì giữ ảnh để khỏi "sống lại" ở lần đồng bộ sau.
-      await _db.from('progress_photos').delete().eq('id', id);
-      try {
-        await _db.storage.from(bucket).remove([_remotePath(uid, id)]);
-      } catch (e) {
-        debugPrint('Xóa file ảnh trên storage thất bại: $e');
-      }
+      await BackendData.delete('/data/progress-photos/${Uri.encodeComponent(id)}');
     }
     if (target.localPath != null) File(target.localPath!).delete().ignore();
     await _writeLocal(uid, photos.value.where((p) => p.id != id).toList());

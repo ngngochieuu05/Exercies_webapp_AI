@@ -4,6 +4,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -12,7 +14,7 @@ import org.springframework.stereotype.Repository;
 public class ExerciseRepository {
     private static final List<String> LANGS = List.of("en", "es", "it", "tr", "ru", "zh", "vi");
     private static final String COLS = "id, name, category, body_part, equipment, muscle_group, target, "
-            + "secondary_muscles::text AS secondary_muscles, instructions::text AS instructions, image, gif_url, created_at";
+            + "secondary_muscles, instructions, image, gif_url, created_at";
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper json;
@@ -22,23 +24,25 @@ public class ExerciseRepository {
         this.json = json;
     }
 
-    /** filters: column -> value; column names come from a fixed list in the controller, values are bound. */
+    /** Column names come only from the controller's fixed allowlist; values are bound parameters. */
     public Dto.Page page(int page, int limit, Map<String, String> filters) {
         StringBuilder where = new StringBuilder();
         List<Object> args = new ArrayList<>();
         filters.forEach((col, val) -> {
             if (val != null && !val.isEmpty()) {
-                where.append(where.length() == 0 ? " WHERE " : " AND ").append(col).append(" ILIKE ?");
+                where.append(where.length() == 0 ? " WHERE " : " AND ")
+                        .append("LOWER(").append(col).append(") LIKE LOWER(?)");
                 args.add("%" + val + "%");
             }
         });
-        Long total = jdbc.queryForObject("SELECT count(*) FROM exercises" + where, Long.class, args.toArray());
-        long t = total == null ? 0 : total;
-        args.add(limit);
+        Long total = jdbc.queryForObject("SELECT COUNT_BIG(*) FROM exercises" + where, Long.class, args.toArray());
+        long count = total == null ? 0 : total;
         args.add((long) (page - 1) * limit);
+        args.add(limit);
         List<Map<String, Object>> data = jdbc.query(
-                "SELECT " + COLS + " FROM exercises" + where + " ORDER BY id LIMIT ? OFFSET ?", this::map, args.toArray());
-        return new Dto.Page(data, t, page, limit, totalPages(t, limit));
+                "SELECT " + COLS + " FROM exercises" + where + " ORDER BY id OFFSET ? ROWS FETCH NEXT ? ROWS ONLY",
+                this::map, args.toArray());
+        return new Dto.Page(data, count, page, limit, totalPages(count, limit));
     }
 
     public static long totalPages(long total, int limit) {
@@ -50,33 +54,32 @@ public class ExerciseRepository {
     }
 
     public Optional<Object> rule(String id) {
-        return jdbc.query("SELECT rule::text FROM exercise_rules WHERE exercise_id = ?",
+        return jdbc.query("SELECT rule FROM exercise_rules WHERE exercise_id = ?",
                 (rs, i) -> parse(rs.getString(1), new TypeReference<Object>() {}, null), id).stream().findFirst();
     }
 
     public List<Object> rules() {
-        return jdbc.query("SELECT rule::text FROM exercise_rules ORDER BY exercise_id",
+        return jdbc.query("SELECT rule FROM exercise_rules ORDER BY exercise_id",
                 (rs, i) -> parse(rs.getString(1), new TypeReference<Object>() {}, null));
     }
 
     public Optional<Map<String, Object>> random() {
-        return jdbc.query("SELECT " + COLS + " FROM exercises ORDER BY random() LIMIT 1", this::map).stream().findFirst();
+        return jdbc.query("SELECT TOP (1) " + COLS + " FROM exercises ORDER BY NEWID()", this::map).stream().findFirst();
     }
 
     public List<Map<String, Object>> notifications(int limit) {
-        return jdbc.query("SELECT id::text AS id, title, body, target, status, sent_at FROM notification_log "
-                + "ORDER BY sent_at DESC LIMIT ?", (rs, i) -> {
+        return jdbc.query("SELECT TOP (?) CONVERT(NVARCHAR(36),id) AS id, title, body, target, status, sent_at "
+                + "FROM notification_log ORDER BY sent_at DESC", (rs, i) -> {
             Map<String, Object> m = new LinkedHashMap<>();
             for (String c : List.of("id", "title", "body", "target", "status")) m.put(c, rs.getString(c));
-            var ts = rs.getTimestamp("sent_at");
-            m.put("sent_at", ts == null ? null : ts.toInstant().toString());
+            m.put("sent_at", utc(rs, "sent_at"));
             return m;
         }, limit);
     }
 
-    public List<String> distinct(String column) { // column is a constant from the controller
+    public List<String> distinct(String column) {
         return jdbc.queryForList("SELECT DISTINCT " + column + " FROM exercises WHERE " + column
-                + " IS NOT NULL AND " + column + " <> '' ORDER BY " + column, String.class);
+                + " IS NOT NULL AND " + column + " <> N'' ORDER BY " + column, String.class);
     }
 
     private Map<String, Object> map(ResultSet rs, int i) throws SQLException {
@@ -91,16 +94,20 @@ public class ExerciseRepository {
         m.put("target", rs.getString("target"));
         m.put("image", rs.getString("image"));
         m.put("gif_url", rs.getString("gif_url"));
-        var ts = rs.getTimestamp("created_at");
-        m.put("created_at", ts == null ? null : ts.toInstant().toString());
+        m.put("created_at", utc(rs, "created_at"));
         return m;
+    }
+
+    static String utc(ResultSet rs, String column) throws SQLException {
+        LocalDateTime time = rs.getObject(column, LocalDateTime.class);
+        return time == null ? null : time.toInstant(ZoneOffset.UTC).toString();
     }
 
     private <T> T parse(String s, TypeReference<T> type, T fallback) {
         if (s == null) return fallback;
         try {
-            T v = json.readValue(s, type);
-            return v == null ? fallback : v;
+            T value = json.readValue(s, type);
+            return value == null ? fallback : value;
         } catch (Exception e) {
             return fallback;
         }

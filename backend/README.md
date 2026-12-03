@@ -1,56 +1,25 @@
-# Exercises API (Java 17 + Spring Boot 3)
+# Backend Java + SQL Server
 
-Rewrite of the FastAPI backend. Spring JDBC -> Supabase Postgres, Firebase Admin SDK for FCM.
+Flutter gọi Spring Boot API; chỉ backend kết nối SQL Server. Firebase vẫn dùng cho thông báo đẩy.
 
-## Run
+## Chạy trên Windows
 
-Needs JDK 17. Maven Wrapper is included (first run downloads Maven).
+Cần SQL Server Database Engine/Express có TCP, JDK 17 và Maven. LocalDB `(localdb)\\MSSQLLocalDB` không tương thích với Microsoft JDBC driver; xem [hướng dẫn SQL Server](../../sqlserver/README.md).
+
+Database `FinApp` đã được tạo trên instance `SQLEXPRESS` và áp [schema.sql](../../sqlserver/schema.sql). Backend mặc định dùng Windows Authentication của tài khoản đang chạy Java, không cần mật khẩu SQL. TCP/IP phải bật ở cổng 1433. Từ thư mục `backend` chạy:
 
 ```powershell
-# Windows PowerShell
-$env:SUPABASE_DB_URL="jdbc:postgresql://db.<project>.supabase.co:5432/postgres?sslmode=require"
-$env:SUPABASE_DB_USER="postgres"; $env:SUPABASE_DB_PASSWORD="..."
-.\mvnw.cmd spring-boot:run        # or: .\mvnw.cmd package; java -jar target\exercises-api-1.0.0.jar
-.\mvnw.cmd test                   # unit tests, no DB needed
+.\\mvnw.cmd spring-boot:run
 ```
 
-## Env (see `.env.example`, never commit `.env`)
+Maven tự tải `mssql-jdbc_auth-12.6.4.x64.dll` vào `target/native` và đặt `java.library.path` cho tiến trình Spring Boot. Nếu tài khoản Windows khác chạy backend, tài khoản đó cũng cần quyền đọc/ghi `FinApp`. `trustServerCertificate=true` chỉ dùng khi thử trên máy với chứng chỉ tự ký; máy chủ thật dùng chứng chỉ TLS hợp lệ. Kiểm tra: `Invoke-RestMethod "http://localhost:8081/exercises?page=1&limit=3"`. HTTP 503 nghĩa là kết nối DB lỗi.
 
-| Var | Meaning |
-|---|---|
-| `SUPABASE_DB_URL/USER/PASSWORD` | JDBC connection to Supabase Postgres |
-| `PORT` | default 8080 |
-| `FIREBASE_CREDENTIALS_PATH` | service-account JSON. Missing -> app still runs, push endpoints return 503 |
-| `REMINDER_CRON` | Spring cron (6 fields), default `0 0 8 * * *`; `-` disables. Sends to topic `daily_reminder` |
-| `REMINDER_ZONE` | default `Asia/Ho_Chi_Minh` |
+Nạp catalog sau khi áp schema: đặt `$env:SEED_ENABLED="true"`, khởi động backend một lần rồi bỏ biến đó. Seeder Java đọc `../assets/data/exercises.json`, `pose_rules.json` và `foods_usda_provenance.json`, chỉ thêm ID chưa có.
 
-The app starts even if the DB is down; DB endpoints then return 503 `{"detail": ...}`.
-Errors are `{"detail": "..."}` (404, 422, 409, 502, 503), like FastAPI.
+Chuyển tài khoản và dữ liệu người dùng từ Supabase: xem [sqlserver/README.md](../../sqlserver/README.md). Giữ project Supabase cũ cho đến khi đối chiếu xong.
 
-## Endpoints
+## API
 
-`GET /exercises` (page, limit<=100, category, body_part, equipment, target, muscle_group; ILIKE %x%),
-`/exercises/random`, `/exercises/{id}`, `/categories`, `/body-parts`, `/equipment`,
-`GET /a2ui/dashboard`, `POST /chat` (alias `/a2ui/chat`),
-`POST /devices/register`, `DELETE /devices/{token}`, `POST /workouts`, `GET /workouts?user_id=`, `POST /notifications/send`, `GET /notifications?limit=`.
+`/auth/*`: đăng ký, đăng nhập, đổi mật khẩu, đăng xuất. `/exercises`, `/pose-rules`, `/data/foods`: danh mục. `/profile`, `/home-daily`, `/workouts`: hồ sơ và tập luyện. `/data/*`: bữa ăn, giấc ngủ, số đo, cài đặt và ảnh (Bearer token). Chế độ khách lưu trên máy.
 
-```bash
-curl "localhost:8080/exercises?page=1&limit=5&category=strength"
-curl -XPOST localhost:8080/chat -H 'Content-Type: application/json' -d '{"message":"gợi ý bài tập"}'
-curl -XPOST localhost:8080/chat -H 'Content-Type: application/json' -d '{"message":"suggest a workout","lang":"en"}'
-curl "localhost:8080/a2ui/dashboard?lang=en"   # lang=en|vi, missing/unknown -> vi
-curl -XPOST localhost:8080/devices/register -H 'Content-Type: application/json' \
-  -d '{"fcm_token":"abc","platform":"android","user_id":"u1"}'
-curl -XDELETE localhost:8080/devices/abc
-curl -XPOST localhost:8080/workouts -H 'Content-Type: application/json' \
-  -d '{"user_id":"u1","exercise_id":"0001","reps":12,"sets":3,"duration_sec":300}'
-curl "localhost:8080/workouts?user_id=u1"
-curl -XPOST localhost:8080/notifications/send -H 'Content-Type: application/json' \
-  -d '{"title":"Hi","body":"Time to train","topic":"daily_reminder"}'   # or "token": "<fcm token>"
-curl "localhost:8080/notifications?limit=50"   # newest first; limit 1..200 (default 50), else 422
-```
-
-## Differences from the old backend
-
-- The background Google Translate of `instructions.vi` is dropped: the dataset already has `vi` (otherwise the client falls back to `en`).
-- `/exercises` is ordered by `id` (stable pagination); `/exercises/random` picks in SQL.
+Chạy test: `.\\mvnw.cmd test`.

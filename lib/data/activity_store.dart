@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'session.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
+import 'backend_data.dart';
 
 /// Khóa shared_preferences theo user hiện tại (chưa đăng nhập -> 'local').
 String _key(String name) => '$name:${Session.userId ?? 'local'}';
@@ -119,7 +119,6 @@ class SleepStore {
   static final alarms = ValueNotifier<List<SleepAlarm>>(const []);
   static final error = ValueNotifier<String?>(null);
   static bool get remote => Session.configured && !Session.isGuest && Session.accessToken != null;
-  static SupabaseClient get _db => Supabase.instance.client;
   static final entries = ValueNotifier<List<SleepEntry>>(const []);
 
   static Future<void> load() async {
@@ -128,11 +127,11 @@ class SleepStore {
     if (remote) {
       final uid = Session.userId!;
       try {
-        final a = await _db.from('sleep_alarms').select().eq('user_id', uid);
-        final e = await _db.from('sleep_entries').select().eq('user_id', uid);
+        final a = await BackendData.list('/data/sleep-alarms');
+        final e = await BackendData.list('/data/sleep-entries');
         if (Session.userId != uid) return;
-        alarms.value = a.map(SleepAlarm.fromJson).toList();
-        entries.value = e.map(SleepEntry.fromJson).toList();
+        alarms.value = [for (final j in a) SleepAlarm.fromJson(Map<String, dynamic>.from(j as Map))];
+        entries.value = [for (final j in e) SleepEntry.fromJson(Map<String, dynamic>.from(j as Map))];
         error.value = null;
       } catch (_) { error.value = 'Không tải được dữ liệu giấc ngủ từ máy chủ.'; }
     }
@@ -140,14 +139,14 @@ class SleepStore {
 
   /// Thêm mới hoặc thay alarm cùng id.
   static Future<void> saveAlarm(SleepAlarm a) async {
-    if (remote) await _db.from('sleep_alarms').upsert({'user_id': Session.userId!, ...a.toJson()}, onConflict: 'user_id,id');
+    if (remote) await BackendData.put('/data/sleep-alarms/${Uri.encodeComponent(a.id)}', a.toJson());
     final l = [for (final x in alarms.value) if (x.id != a.id) x, a];
     alarms.value = l;
     await _writeList('sleep_alarms', [for (final x in l) x.toJson()]);
   }
 
   static Future<void> removeAlarm(String id) async {
-    if (remote) await _db.from('sleep_alarms').delete().eq('user_id', Session.userId!).eq('id', id);
+    if (remote) await BackendData.delete('/data/sleep-alarms/${Uri.encodeComponent(id)}');
     final l = [for (final x in alarms.value) if (x.id != id) x];
     alarms.value = l;
     await _writeList('sleep_alarms', [for (final x in l) x.toJson()]);
@@ -156,7 +155,7 @@ class SleepStore {
   /// Ghi một đêm ngủ; cùng ngày thì ghi đè.
   static Future<void> logSleep(SleepEntry e) async {
     if (e.minutes <= 0 || e.minutes >= 1440) throw ArgumentError('Invalid sleep duration');
-    if (remote) await _db.from('sleep_entries').upsert({'user_id': Session.userId!, 'date': e.date.toIso8601String().substring(0, 10), 'min': e.minutes}, onConflict: 'user_id,date');
+    if (remote) await BackendData.put('/data/sleep-entries/${e.date.toIso8601String().substring(0, 10)}', {'date': e.date.toIso8601String().substring(0, 10), 'min': e.minutes});
     final l = [for (final x in entries.value) if (dayOf(x.date) != dayOf(e.date)) x, e]
       ..sort((a, b) => a.date.compareTo(b.date));
     entries.value = l;
@@ -272,7 +271,7 @@ class MealStore {
     error.value = null;
     try {
       final rows = _remote
-          ? await Supabase.instance.client.from('meal_entries').select().eq('user_id', uid!).order('at')
+          ? await BackendData.list('/data/meals')
           : await _readList('meal_entries');
       if (Session.userId == uid) meals.value = [for (final j in rows) MealEntry.fromJson(j)];
     } catch (_) {
@@ -283,7 +282,7 @@ class MealStore {
   static Future<void> save(MealEntry e) async {
     final uid = Session.userId;
     if (_remote) {
-      await Supabase.instance.client.from('meal_entries').upsert({...e.toJson(), 'at': e.at.toUtc().toIso8601String(), 'user_id': uid});
+      await BackendData.put('/data/meals/${Uri.encodeComponent(e.id)}', {...e.toJson(), 'at': e.at.toUtc().toIso8601String()});
     }
     if (Session.userId != uid) return;
     final l = [for (final x in meals.value) if (x.id != e.id) x, e];
@@ -293,7 +292,7 @@ class MealStore {
 
   static Future<void> remove(String id) async {
     final uid = Session.userId;
-    if (_remote) await Supabase.instance.client.from('meal_entries').delete().eq('user_id', uid!).eq('id', id);
+    if (_remote) await BackendData.delete('/data/meals/${Uri.encodeComponent(id)}');
     if (Session.userId != uid) return;
     final l = [for (final x in meals.value) if (x.id != id) x];
     if (!_remote) await _writeList('meal_entries', [for (final x in l) x.toJson()]);
