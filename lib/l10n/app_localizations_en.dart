@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'FitApp';
+  String get appTitle => 'FitAPP';
 
   @override
   String get retry => 'Try again';

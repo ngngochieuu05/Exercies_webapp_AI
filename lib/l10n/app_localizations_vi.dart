@@ -10,7 +10,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle => 'FitApp';
+  String get appTitle => 'FitAPP';
 
   @override
   String get retry => 'Thử lại';
