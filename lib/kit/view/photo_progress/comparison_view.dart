@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/data/progress_photo_store.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
@@ -111,7 +112,7 @@ class _ComparisonViewState extends State<ComparisonView> {
             onPressed: () {
               final a = _a, b = _b;
               if (a == null || b == null) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.ppPickBoth)));
+                AppPopup.show(context, l.ppPickBoth);
                 return;
               }
               // Ảnh cũ hơn bên trái.

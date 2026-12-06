@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ScheduleItem {
@@ -63,6 +64,7 @@ bool sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month &
 /// Lưu lịch tập cục bộ (JSON trong shared_preferences). Đổi sang backend: giữ nguyên các hàm công khai.
 class ScheduleRepository {
   static const _key = 'schedule_items';
+  static final changed = ValueNotifier<int>(0);
 
   Future<List<ScheduleItem>> all() async {
     final raw = (await SharedPreferences.getInstance()).getString(_key);
@@ -77,8 +79,12 @@ class ScheduleRepository {
   Future<List<ScheduleItem>> forDay(DateTime day) async =>
       [for (final i in await all()) if (sameDay(i.at, day)) i]..sort((a, b) => a.at.compareTo(b.at));
 
-  Future<void> _save(List<ScheduleItem> l) async => (await SharedPreferences.getInstance())
-      .setString(_key, jsonEncode([for (final i in l) i.toJson()]));
+  Future<void> _save(List<ScheduleItem> l) async {
+    final saved = await (await SharedPreferences.getInstance())
+        .setString(_key, jsonEncode([for (final i in l) i.toJson()]));
+    if (!saved) throw StateError('Could not save workout schedule');
+    changed.value++;
+  }
 
   Future<void> add(ScheduleItem item) async => _save([...await all(), item]);
 

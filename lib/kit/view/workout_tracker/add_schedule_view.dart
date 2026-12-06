@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,9 +57,7 @@ class _AddScheduleViewState extends State<AddScheduleView> {
       _all ??= await (widget.exercisesLoader ?? ExerciseRepository.instance.all)();
     } catch (_) {
       if (mounted)
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(context.l10n.schedLoadFailed)));
+        AppPopup.show(context, context.l10n.schedLoadFailed);
       return;
     }
     if (!mounted) return;
@@ -141,8 +140,7 @@ class _AddScheduleViewState extends State<AddScheduleView> {
   Future<void> _save() async {
     final e = _exercise, old = widget.item;
     if (e == null && old == null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l10n.schedPickFirst)));
+      AppPopup.show(context, context.l10n.schedPickFirst);
       return;
     }
     final d = widget.date;
@@ -161,8 +159,7 @@ class _AddScheduleViewState extends State<AddScheduleView> {
     if (!mounted) return;
     await syncWorkoutReminder(context, item);
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(context.l10n.schedSaved)));
+    AppPopup.show(context, context.l10n.schedSaved);
     Navigator.pop(context, true);
   }
 

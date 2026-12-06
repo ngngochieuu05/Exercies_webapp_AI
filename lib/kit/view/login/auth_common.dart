@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/locale_mode.dart';
@@ -9,7 +10,7 @@ import '../../common/colo_extension.dart';
 void goRoot(BuildContext context) => Navigator.of(context).popUntil((r) => r.isFirst);
 
 void showSnack(BuildContext context, String msg) =>
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    AppPopup.show(context, msg);
 
 String authErrorText(AppLocalizations l, Object e) => switch (e) {
       AuthException2(code: AuthError.notConfigured) => l.authNotConfigured,

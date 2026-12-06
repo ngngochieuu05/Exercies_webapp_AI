@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/data/activity_store.dart';
@@ -91,10 +92,10 @@ class _SleepAddAlarmViewState extends State<SleepAddAlarmView> {
     if (!mounted) return;
     await syncSleepReminders(context, a);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.schedSaved)));
+    AppPopup.show(context, context.l10n.schedSaved);
     Navigator.pop(context, true);
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Không lưu được lịch ngủ. Kiểm tra kết nối rồi thử lại.")));
+      if (mounted) AppPopup.show(context, "Không lưu được lịch ngủ. Kiểm tra kết nối rồi thử lại.");
     }
   }
 

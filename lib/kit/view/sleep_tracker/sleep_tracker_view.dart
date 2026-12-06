@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:exercies_app_vlm/kit/view/sleep_tracker/sleep_schedule_view.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
@@ -37,7 +38,7 @@ class _SleepTrackerViewState extends State<SleepTrackerView> {
     try {
       await SleepStore.logSleep(SleepEntry(_today, min));
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Không lưu được giấc ngủ. Kiểm tra giờ và kết nối.')));
+      if (mounted) AppPopup.show(context, 'Không lưu được giấc ngủ. Kiểm tra giờ và kết nối.');
     }
   }
 

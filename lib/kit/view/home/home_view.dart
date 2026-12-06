@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:fl_chart/fl_chart.dart';
 
@@ -12,7 +14,6 @@ import '../../../data/workout_log.dart';
 import '../../common/colo_extension.dart';
 import '../../common_widget/profile_avatar.dart';
 import 'activity_tracker_view.dart';
-import 'finished_workout_view.dart';
 import 'notification_view.dart';
 import '../personal_plan/personal_plan_view.dart';
 
@@ -27,9 +28,11 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> {
   List<WorkoutLog> _logs = [];
-  Map<String, String> _names = {};
+  Map<String, String> _exerciseNames = {};
   HomeDaily _daily = const HomeDaily();
+  List<HomeDaily?> _history = List.filled(7, null);
   bool _loading = true, _failed = false, _dailyFailed = false;
+  bool _showDemoMetrics = false;
   DateTime _day = DateTime.now();
   String tr(String vi, String en) =>
       Localizations.localeOf(context).languageCode == 'vi' ? vi : en;
@@ -39,6 +42,7 @@ class _HomeViewState extends State<HomeView> {
     super.initState();
     ProfileStore.profile.addListener(_onProfile);
     SleepStore.entries.addListener(_onProfile);
+    ApiService.workoutsChanged.addListener(_refreshWorkouts);
     _load();
   }
 
@@ -50,6 +54,7 @@ class _HomeViewState extends State<HomeView> {
   void dispose() {
     ProfileStore.profile.removeListener(_onProfile);
     SleepStore.entries.removeListener(_onProfile);
+    ApiService.workoutsChanged.removeListener(_refreshWorkouts);
     super.dispose();
   }
 
@@ -74,16 +79,16 @@ class _HomeViewState extends State<HomeView> {
         }),
       () async {
         try {
-          names = await (widget.loadNames ?? loadExerciseNames)();
-        } catch (_) {}
+          logs = newestFirst(await (widget.loadLogs ?? ApiService.getWorkouts)());
+        } catch (_) {
+          failed = true;
+        }
       }(),
       () async {
         try {
-          logs = newestFirst(
-            await (widget.loadLogs ?? ApiService.getWorkouts)(),
-          );
+          names = await (widget.loadNames ?? loadExerciseNames)();
         } catch (_) {
-          failed = true;
+          // IDs remain available when the catalog cannot be read.
         }
       }(),
       () async {
@@ -98,27 +103,84 @@ class _HomeViewState extends State<HomeView> {
     if (!mounted || Session.userId != uid) return;
     setState(() {
       _logs = logs;
-      _names = names;
+      _exerciseNames = names;
       _daily = daily;
       _day = day;
+      _history[6] = daily;
       _loading = false;
       _failed = failed;
       _dailyFailed = dailyFailed;
     });
+    unawaited(_loadHistory(day, uid));
   }
 
-  Future<void> _edit() async {
+  Future<void> _refreshWorkouts() async {
+    try {
+      final logs = newestFirst(await (widget.loadLogs ?? ApiService.getWorkouts)());
+      if (mounted) setState(() => _logs = logs);
+    } catch (_) {
+      // Keep the last chart values while the backend is unavailable.
+    }
+  }
+
+  Future<void> _loadHistory(DateTime day, String? uid) async {
+    if (widget.loadDaily != null) return;
+    final history = await Future.wait<HomeDaily?>([
+      for (var i = 6; i > 0; i--)
+        () async {
+          try {
+            return await HomeRepository.load(DateTime(day.year, day.month, day.day - i));
+          } catch (_) {
+            return null;
+          }
+        }(),
+    ]);
+    if (!mounted || Session.userId != uid || !dayOf(_day).isAtSameMomentAs(dayOf(day))) return;
+    setState(() {
+      _history = [...history, _daily];
+    });
+  }
+
+  Future<void> _edit({bool chooseDate = false}) async {
     if (_dailyFailed) {
       await _load();
+      if (_dailyFailed || !mounted) return;
+    }
+    final today = dayOf(DateTime.now());
+    final picked = chooseDate
+        ? await showDatePicker(
+            context: context,
+            initialDate: today,
+            firstDate: today.subtract(const Duration(days: 30)),
+            lastDate: today,
+          )
+        : today;
+    if (picked == null || !mounted) return;
+    final day = dayOf(picked);
+    HomeDaily existing;
+    try {
+      existing = day == dayOf(_day) ? _daily : await HomeRepository.load(day);
+    } catch (_) {
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          content: Text(tr('Không tải được số liệu ngày này. Kiểm tra kết nối và thử lại.',
+              'Could not load this day’s data. Check connection and retry.')),
+          actions: [TextButton(onPressed: () => Navigator.pop(context),
+              child: Text(tr('Đóng', 'Close')))],
+        ),
+      );
       return;
     }
+    if (!mounted) return;
     final values = [
-      _daily.waterMl,
-      _daily.sleepMinutes,
-      _daily.heartRate,
-      _daily.caloriesBurned,
-      _daily.waterTargetMl,
-      _daily.workoutTargetMinutes,
+      existing.waterMl,
+      existing.sleepMinutes,
+      existing.heartRate,
+      existing.caloriesBurned,
+      existing.waterTargetMl,
+      existing.workoutTargetMinutes,
     ];
     final controllers = [
       for (final v in values) TextEditingController(text: v?.toString() ?? ''),
@@ -143,13 +205,13 @@ class _HomeViewState extends State<HomeView> {
     bool saving = false;
     String? error;
     final uid = Session.userId;
-    final day = _day;
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, update) => AlertDialog(
-          title: Text(tr('Ghi số liệu hôm nay', 'Record today’s measurements')),
+          title: Text(tr('Ghi số liệu ngày ${day.day}/${day.month}/${day.year}',
+              'Record data for ${day.day}/${day.month}/${day.year}')),
           content: SizedBox(
             width: 360,
             child: SingleChildScrollView(
@@ -218,7 +280,13 @@ class _HomeViewState extends State<HomeView> {
                         }
                         await HomeRepository.save(day, data);
                         if (!mounted || Session.userId != uid) return;
-                        setState(() => _daily = data);
+                        setState(() {
+                          if (day == dayOf(_day)) _daily = data;
+                          final index = day.difference(dayOf(_day)).inDays + 6;
+                          if (index >= 0 && index < _history.length) {
+                            _history[index] = data;
+                          }
+                        });
                         if (context.mounted) Navigator.pop(context);
                       } catch (_) {
                         if (context.mounted) {
@@ -247,55 +315,25 @@ class _HomeViewState extends State<HomeView> {
     }
   }
 
-  Widget _card(String title, String value, {String? subtitle}) => Container(
-    width: double.infinity,
-    margin: const EdgeInsets.only(bottom: 12),
-    padding: const EdgeInsets.all(18),
-    decoration: BoxDecoration(
-      color: TColor.primaryColor2.withValues(alpha: .15),
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: TextStyle(color: TColor.gray)),
-        const SizedBox(height: 6),
-        Text(
-          value,
-          style: TextStyle(
-            color: TColor.black,
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        if (subtitle != null)
-          Text(subtitle, style: TextStyle(color: TColor.gray)),
-      ],
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final profile = ProfileStore.profile.value;
-    final todayLogs = _logs.where(
-      (l) =>
-          HomeRepository.dayKey(l.completedAt!) == HomeRepository.dayKey(_day),
-    );
-    final minutes = todayLogs.fold<int>(0, (n, l) => n + l.durationSec) ~/ 60;
+    final sleepWeek = SleepStore.lastWeek(SleepStore.entries.value, _day);
+    const demoSleepWeek = [420, 450, 435, 465, 440, 455, 445];
+    final displayDaily = _showDemoMetrics
+        ? HomeDaily(
+            waterMl: 1800,
+            sleepMinutes: demoSleepWeek.last,
+            caloriesBurned: 320,
+            waterTargetMl: _daily.waterTargetMl,
+            workoutTargetMinutes: _daily.workoutTargetMinutes,
+          )
+        : _daily;
+    final sleepMinutes = displayDaily.sleepMinutes ?? sleepWeek.last;
+    final bmi = profile.bmi;
+    final heart = _daily.heartRate;
     final reps = dailyReps(_logs, _day);
-    // Trục Y chia theo bước "tròn" (<= 5 khoảng) và trần là bội của bước, để nhãn không chồng nhau.
-    final repsPeak = reps.fold<int>(0, (m, v) => v > m ? v : m);
-    final repsStep = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000]
-        .firstWhere((s) => repsPeak <= s * 5, orElse: () => 2000)
-        .toDouble();
-    final repsTop = ((repsPeak / repsStep).ceil() * repsStep).clamp(repsStep * 4, double.infinity).toDouble();
-    final sleep =
-        SleepStore.entries.value
-            .where((e) => dayOf(e.date) == dayOf(_day))
-            .firstOrNull
-            ?.minutes ??
-        _daily.sleepMinutes;
-    final missing = tr('Chưa ghi nhận', 'Not recorded');
+    final maxReps = reps.fold<int>(0, (a, b) => a > b ? a : b);
     return Scaffold(
       backgroundColor: TColor.white,
       body: SafeArea(
@@ -303,294 +341,467 @@ class _HomeViewState extends State<HomeView> {
           onRefresh: _load,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+            padding: const EdgeInsets.fromLTRB(15, 12, 15, 24),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 540),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ProfileAvatar(path: profile.avatarPath, size: 45),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
+                    Row(children: [
+                      ProfileAvatar(path: profile.avatarPath, size: 42),
+                      const SizedBox(width: 10),
+                      Expanded(child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            context.l10n.kitHomeWelcomeBack,
-                            style: TextStyle(color: TColor.gray),
-                          ),
-                          Text(
-                            profile.name.isEmpty
-                                ? context.l10n.profNoName
-                                : profile.name,
-                            style: TextStyle(
-                              color: TColor.black,
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          Text(tr('Chào mừng trở lại,', 'Welcome back,'),
+                              style: TextStyle(color: TColor.gray, fontSize: 12)),
+                          Text(profile.name.isEmpty ? context.l10n.profNoName : profile.name,
+                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: TColor.black, fontSize: 20,
+                                  fontWeight: FontWeight.w700)),
                         ],
+                      )),
+                      IconButton(
+                        tooltip: tr('Thông báo', 'Notifications'),
+                        onPressed: () => Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => const NotificationView())),
+                        icon: const Icon(Icons.notifications_outlined),
                       ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const NotificationView(),
-                        ),
+                      IconButton(
+                        tooltip: tr('Tải lại', 'Refresh'),
+                        onPressed: _loading ? null : _load,
+                        icon: const Icon(Icons.refresh),
                       ),
-                      icon: const Icon(Icons.notifications_outlined),
-                    ),
-                    IconButton(
-                      onPressed: _loading ? null : _load,
-                      icon: const Icon(Icons.refresh),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                if (_loading) const LinearProgressIndicator(),
-                if (Session.isGuest)
-                  Text(
-                    tr(
-                      'Chế độ khách: số liệu hôm nay chỉ lưu trên máy.',
-                      'Guest mode: daily measurements are stored on this device.',
-                    ),
-                  ),
-                if (_failed)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      tr(
-                        'Không tải được một phần dữ liệu. Kéo xuống để thử lại.',
-                        'Some data could not be loaded. Pull down to retry.',
+                    ]),
+                    if (_loading) const LinearProgressIndicator(),
+                    if (_failed)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(tr('Không tải được một phần dữ liệu. Kéo xuống để thử lại.',
+                            'Some data could not be loaded. Pull down to retry.'),
+                            style: const TextStyle(color: Colors.red)),
                       ),
-                      style: const TextStyle(color: Colors.red),
-                    ),
-                  ),
-                Card(
-                  color: TColor.card,
-                  margin: const EdgeInsets.only(bottom: 12),
-                  child: ListTile(
-                    leading: Icon(Icons.calendar_month_outlined, color: TColor.primaryColor1),
-                    title: Text(tr('Kế hoạch của tôi', 'My plan'),
-                        style: TextStyle(color: TColor.black, fontWeight: FontWeight.w700)),
-                    subtitle: Text(PersonalPlanStore.current == null
-                        ? tr('Tạo gợi ý tập luyện, bữa ăn và giấc ngủ', 'Create workout, meal and sleep suggestions')
-                        : tr('${PersonalPlanStore.current!.weekdays.length} ngày tập/tuần · ${PersonalPlanStore.current!.minutesPerSession} phút/buổi',
-                            '${PersonalPlanStore.current!.weekdays.length} workout days/week · ${PersonalPlanStore.current!.minutesPerSession} min/session')),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () async {
-                      await Navigator.push(context, MaterialPageRoute(builder: (_) => const PersonalPlanView()));
-                      if (mounted) setState(() {});
-                    },
-                  ),
-                ),
-                _card(
-                  context.l10n.kitHomeBmi,
-                  profile.bmi?.toStringAsFixed(1) ?? missing,
-                  subtitle:
-                      '${profile.heightCm?.toStringAsFixed(1) ?? "—"} cm · ${profile.weightKg?.toStringAsFixed(1) ?? "—"} kg',
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        context.l10n.kitHomeTodayTarget,
-                        style: TextStyle(
-                          color: TColor.black,
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    if (Session.isGuest)
+                      Text(tr('Dữ liệu khách chỉ lưu trên máy.',
+                          'Guest data is stored on this device.'),
+                          style: TextStyle(color: TColor.gray, fontSize: 11)),
+                    const SizedBox(height: 16),
+                    Container(
+                      height: 150,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: TColor.primaryG),
+                        borderRadius: BorderRadius.circular(28),
                       ),
-                    ),
-                    TextButton(
-                      onPressed: _loading ? null : _edit,
-                      child: Text(tr('Ghi số liệu', 'Record data')),
-                    ),
-                  ],
-                ),
-                _card(
-                  tr('Tập luyện hôm nay', 'Today’s workout'),
-                  '$minutes / ${_daily.workoutTargetMinutes} ${tr("phút", "min")}',
-                  subtitle: tr(
-                    'Mục tiêu có thể chỉnh trong Ghi số liệu',
-                    'Edit your target in Record data',
-                  ),
-                ),
-                _card(
-                  tr('Nước uống', 'Water'),
-                  _daily.waterMl == null
-                      ? missing
-                      : '${_daily.waterMl} / ${_daily.waterTargetMl} ml',
-                ),
-                _card(
-                  tr(
-                    'Nhịp tim đã đo (nhập tay)',
-                    'Measured heart rate (manual)',
-                  ),
-                  _daily.heartRate == null
-                      ? missing
-                      : '${_daily.heartRate} BPM',
-                ),
-                _card(
-                  tr('Giấc ngủ đã ghi', 'Recorded sleep'),
-                  sleep == null ? missing : '${sleep ~/ 60}h ${sleep % 60}m',
-                ),
-                _card(
-                  tr('Calo tiêu hao đã ghi', 'Recorded burned calories'),
-                  _daily.caloriesBurned == null
-                      ? missing
-                      : '${_daily.caloriesBurned} kcal',
-                ),
-                Text(
-                  tr('Số rep trong 7 ngày gần nhất', 'Reps in the last 7 days'),
-                  style: TextStyle(
-                    color: TColor.black,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  height: 160,
-                  child: BarChart(
-                    BarChartData(
-                      minY: 0,
-                      maxY: repsTop,
-                      alignment: BarChartAlignment.spaceAround,
-                      borderData: FlBorderData(show: false),
-                      gridData: FlGridData(
-                        drawVerticalLine: false,
-                        horizontalInterval: repsStep,
-                        getDrawingHorizontalLine: (_) =>
-                            FlLine(color: TColor.lightGray, strokeWidth: 1),
-                      ),
-                      titlesData: FlTitlesData(
-                        topTitles: const AxisTitles(
-                          sideTitles: SideTitles(showTitles: false),
-                        ),
-                        rightTitles: const AxisTitles(
-                          sideTitles: SideTitles(showTitles: false),
-                        ),
-                        leftTitles: AxisTitles(
-                          sideTitles: SideTitles(
-                            showTitles: true,
-                            reservedSize: 40,
-                            interval: repsStep,
-                            getTitlesWidget: (value, meta) => Padding(
-                              padding: const EdgeInsets.only(right: 6),
-                              child: Text(
-                                '${value.toInt()}',
-                                textAlign: TextAlign.right,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: TColor.gray,
+                      child: Stack(children: [
+                        Positioned.fill(child: ClipRRect(
+                          borderRadius: BorderRadius.circular(28),
+                          child: Image.asset('assets/kit/img/bg_dots.png',
+                              fit: BoxFit.cover, opacity: const AlwaysStoppedAnimation(.35)),
+                        )),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Row(children: [
+                            Expanded(child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const Text('BMI (Body Mass Index)',
+                                    style: TextStyle(color: Colors.white,
+                                        fontSize: 14, fontWeight: FontWeight.w700)),
+                                const SizedBox(height: 4),
+                                Text(bmi == null
+                                    ? tr('Chưa có số đo', 'Measurements unavailable')
+                                    : tr('Chỉ số cơ thể của bạn', 'Your body mass index'),
+                                    style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                                const SizedBox(height: 16),
+                                TextButton(
+                                  style: TextButton.styleFrom(
+                                    backgroundColor: TColor.secondaryColor1,
+                                    foregroundColor: Colors.white,
+                                    shape: const StadiumBorder(),
+                                  ),
+                                  onPressed: () => Navigator.push(context,
+                                      MaterialPageRoute(builder: (_) => const PersonalPlanView())),
+                                  child: Text(tr('Xem thêm', 'View more')),
                                 ),
-                              ),
+                              ],
+                            )),
+                            SizedBox(width: 105, height: 105,
+                              child: PieChart(PieChartData(
+                                startDegreeOffset: 250,
+                                sectionsSpace: 1,
+                                centerSpaceRadius: 0,
+                                sections: [
+                                  PieChartSectionData(
+                                    color: TColor.secondaryColor1,
+                                    value: bmi == null ? 0 : bmi.clamp(0, 40),
+                                    radius: 50, title: '',
+                                    badgeWidget: Text(bmi?.toStringAsFixed(1) ?? '—',
+                                        style: const TextStyle(color: Colors.white,
+                                            fontSize: 12, fontWeight: FontWeight.w700)),
+                                  ),
+                                  PieChartSectionData(color: Colors.white,
+                                      value: bmi == null ? 40 : (40 - bmi).clamp(0, 40),
+                                      radius: 42, title: ''),
+                                ],
+                              )),
                             ),
-                          ),
+                          ]),
                         ),
-                        bottomTitles: AxisTitles(
-                          sideTitles: SideTitles(
-                            showTitles: true,
-                            reservedSize: 28,
-                            getTitlesWidget: (value, meta) {
-                              final d = DateTime(
-                                _day.year,
-                                _day.month,
-                                _day.day - 6 + value.toInt(),
-                              );
-                              return Text(
-                                '${d.day}/${d.month}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: TColor.gray,
-                                ),
-                              );
-                            },
-                          ),
+                      ]),
+                    ),
+                    const SizedBox(height: 16),
+                    Material(
+                      color: TColor.primaryColor2.withValues(alpha: .22),
+                      borderRadius: BorderRadius.circular(16),
+                      clipBehavior: Clip.antiAlias,
+                      child: ListTile(
+                        title: Text(tr('Mục tiêu hôm nay', 'Today target'),
+                            style: TextStyle(color: TColor.black,
+                                fontSize: 14, fontWeight: FontWeight.w700)),
+                        subtitle: Text(PersonalPlanStore.current == null
+                            ? tr('Tạo kế hoạch tập, ăn và ngủ',
+                                'Create your workout, meal and sleep plan')
+                            : tr('${PersonalPlanStore.current!.weekdays.length} ngày tập/tuần · ${PersonalPlanStore.current!.minutesPerSession} phút/buổi',
+                                '${PersonalPlanStore.current!.weekdays.length} workout days/week · ${PersonalPlanStore.current!.minutesPerSession} min/session')),
+                        trailing: Icon(Icons.chevron_right, color: TColor.primaryColor1),
+                        onTap: () async {
+                          await Navigator.push(context,
+                              MaterialPageRoute(builder: (_) => const PersonalPlanView()));
+                          if (mounted) setState(() {});
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Text(tr('Tình trạng hoạt động', 'Activity status'),
+                        style: TextStyle(color: TColor.black,
+                            fontSize: 17, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 10),
+                    Container(
+                      height: 155,
+                      decoration: BoxDecoration(
+                        color: TColor.primaryColor2.withValues(alpha: .25),
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      child: Stack(children: [
+                        Positioned.fill(child: Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 48, 8, 4),
+                          child: LineChart(LineChartData(
+                            minX: 0, maxX: 6, minY: 0, maxY: 140,
+                            titlesData: const FlTitlesData(show: false),
+                            borderData: FlBorderData(show: false),
+                            gridData: const FlGridData(show: false),
+                            lineBarsData: [LineChartBarData(
+                              spots: [
+                                for (var i = 0; i < 7; i++)
+                                  FlSpot(i.toDouble(),
+                                      (_history[i]?.heartRate ?? 0).toDouble()),
+                              ],
+                              isCurved: false, barWidth: 3,
+                              dotData: const FlDotData(show: false),
+                              gradient: LinearGradient(colors: TColor.primaryG),
+                              belowBarData: BarAreaData(show: true,
+                                gradient: LinearGradient(
+                                  colors: [
+                                    TColor.primaryColor2.withValues(alpha: .4),
+                                    TColor.primaryColor1.withValues(alpha: .03),
+                                  ],
+                                  begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                                )),
+                            )],
+                          )),
+                        )),
+                        Positioned(top: 18, left: 20, child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(tr('Nhịp tim', 'Heart rate'),
+                                style: TextStyle(color: TColor.black,
+                                    fontWeight: FontWeight.w700)),
+                            Text(heart == null ? tr('Chưa ghi nhận', 'No record') : '$heart BPM',
+                                style: TextStyle(color: TColor.primaryColor1,
+                                    fontSize: 20, fontWeight: FontWeight.w700)),
+                          ],
+                        )),
+                      ]),
+                    ),
+                    const SizedBox(height: 18),
+                    Row(children: [
+                      Expanded(child: Text(tr('Chỉ số của tôi', 'My metrics'),
+                          style: TextStyle(color: TColor.black, fontSize: 17,
+                              fontWeight: FontWeight.w700))),
+                      TextButton(
+                        onPressed: _loading ? null : () => _edit(chooseDate: true),
+                        child: Text(tr('Chọn ngày', 'Choose day')),
+                      ),
+                      TextButton(
+                        onPressed: _loading ? null : _edit,
+                        child: Text(tr('Ghi hôm nay', 'Record today')),
+                      ),
+                    ]),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        onPressed: () => setState(() => _showDemoMetrics = !_showDemoMetrics),
+                        icon: Icon(_showDemoMetrics ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                            size: 18),
+                        label: Text(_showDemoMetrics
+                            ? tr('Ẩn dữ liệu thử', 'Hide sample data')
+                            : tr('Xem dữ liệu thử', 'Preview sample data')),
+                      ),
+                    ),
+                    if (_showDemoMetrics)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(
+                          tr('Số liệu minh họa để thử giao diện; chưa lưu vào tài khoản.',
+                              'Sample values for testing the UI; not saved to your account.'),
+                          style: TextStyle(color: TColor.gray, fontSize: 11),
                         ),
                       ),
-                      barGroups: [
-                        for (var i = 0; i < reps.length; i++)
-                          BarChartGroupData(
-                            x: i,
-                            barRods: [
+                    SizedBox(
+                      height: 330,
+                      child: Row(children: [
+                        Expanded(child: Container(
+                          padding: const EdgeInsets.fromLTRB(15, 20, 15, 20),
+                          decoration: BoxDecoration(
+                            color: TColor.card,
+                            borderRadius: BorderRadius.circular(24),
+                            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 3)],
+                          ),
+                          child: Row(children: [
+                            SizedBox(width: 22, height: double.infinity,
+                              child: RotatedBox(quarterTurns: 3,
+                                child: LinearProgressIndicator(
+                                  value: ((displayDaily.waterMl ?? 0) /
+                                      displayDaily.waterTargetMl.clamp(1, 20000)).clamp(0.0, 1.0),
+                                  backgroundColor: TColor.lightGray,
+                                  color: TColor.primaryColor1,
+                                  borderRadius: BorderRadius.circular(12),
+                                )),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(tr('Nước uống', 'Water intake'),
+                                    style: TextStyle(color: TColor.black,
+                                        fontSize: 12, fontWeight: FontWeight.w700)),
+                                Text(displayDaily.waterMl == null ? '—' :
+                                    '${(displayDaily.waterMl! / 1000).toStringAsFixed(1)} L',
+                                    style: TextStyle(color: TColor.primaryColor1,
+                                        fontSize: 18, fontWeight: FontWeight.w700)),
+                                const SizedBox(height: 10),
+                                Text(tr('Mục tiêu', 'Target'),
+                                    style: TextStyle(color: TColor.gray, fontSize: 11)),
+                                Text('${displayDaily.waterTargetMl} ml',
+                                    style: TextStyle(color: TColor.black,
+                                        fontWeight: FontWeight.w600)),
+                                const Spacer(),
+                                Text(_showDemoMetrics
+                                    ? tr('Dữ liệu thử', 'Sample data')
+                                    : tr('Đã ghi hôm nay', 'Recorded today'),
+                                    style: TextStyle(color: TColor.gray, fontSize: 11)),
+                                Text(displayDaily.waterMl == null
+                                    ? tr('Chưa ghi nhận', 'No record')
+                                    : '${displayDaily.waterMl} ml',
+                                    style: TextStyle(color: TColor.secondaryColor1,
+                                        fontSize: 12, fontWeight: FontWeight.w600)),
+                              ],
+                            )),
+                          ]),
+                        )),
+                        const SizedBox(width: 12),
+                        Expanded(child: Column(children: [
+                          Expanded(child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: TColor.card,
+                              borderRadius: BorderRadius.circular(24),
+                              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 3)],
+                            ),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(tr('Giấc ngủ', 'Sleep'),
+                                    style: TextStyle(color: TColor.black,
+                                        fontSize: 12, fontWeight: FontWeight.w700)),
+                                Text(sleepMinutes == null ? '—' :
+                                    '${sleepMinutes ~/ 60}h ${sleepMinutes % 60}m',
+                                    style: TextStyle(color: TColor.primaryColor1,
+                                        fontSize: 16, fontWeight: FontWeight.w700)),
+                                const Spacer(),
+                                SizedBox(height: 45, child: LineChart(LineChartData(
+                                  minX: 0, maxX: 6, minY: 0, maxY: 12,
+                                  titlesData: const FlTitlesData(show: false),
+                                  gridData: const FlGridData(show: false),
+                                  borderData: FlBorderData(show: false),
+                                  lineBarsData: [LineChartBarData(
+                                    spots: _showDemoMetrics
+                                        ? [for (var i = 0; i < 7; i++)
+                                            FlSpot(i.toDouble(), demoSleepWeek[i] / 60)]
+                                        : [for (var i = 0; i < 7; i++)
+                                            if (_history[i]?.sleepMinutes != null || sleepWeek[i] != null)
+                                              FlSpot(i.toDouble(),
+                                                ((_history[i]?.sleepMinutes ?? sleepWeek[i]!) / 60)
+                                                    .toDouble())],
+                                    isCurved: true, barWidth: 2,
+                                    dotData: const FlDotData(show: false),
+                                    gradient: LinearGradient(colors: TColor.primaryG),
+                                  )],
+                                ))),
+                              ],
+                            ),
+                          )),
+                          const SizedBox(height: 12),
+                          Expanded(child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: TColor.card,
+                              borderRadius: BorderRadius.circular(24),
+                              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 3)],
+                            ),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(tr('Calo', 'Calories'),
+                                    style: TextStyle(color: TColor.black,
+                                        fontSize: 12, fontWeight: FontWeight.w700)),
+                                Text(displayDaily.caloriesBurned == null ? '—' :
+                                    '${displayDaily.caloriesBurned} kcal',
+                                    style: TextStyle(color: TColor.primaryColor1,
+                                        fontSize: 16, fontWeight: FontWeight.w700)),
+                                const Spacer(),
+                                Align(alignment: Alignment.center, child: SizedBox(
+                                  width: 65, height: 65,
+                                  child: Stack(alignment: Alignment.center, children: [
+                                    SizedBox.expand(child: CircularProgressIndicator(
+                                      value: ((displayDaily.caloriesBurned ?? 0) / 500).clamp(0, 1),
+                                      strokeWidth: 8,
+                                      backgroundColor: TColor.lightGray,
+                                      color: TColor.secondaryColor1,
+                                    )),
+                                    const Icon(Icons.local_fire_department,
+                                        color: Color(0xffC58BF2), size: 22),
+                                  ]),
+                                )),
+                              ],
+                            ),
+                          )),
+                        ])),
+                      ]),
+                    ),
+                    const SizedBox(height: 18),
+                    Text(tr('Tiến độ tập luyện', 'Workout progress'),
+                        style: TextStyle(color: TColor.black, fontSize: 17,
+                            fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 10),
+                    Container(
+                      height: 185,
+                      padding: const EdgeInsets.fromLTRB(8, 12, 8, 4),
+                      decoration: BoxDecoration(
+                        color: TColor.card,
+                        borderRadius: BorderRadius.circular(22),
+                      ),
+                      child: BarChart(BarChartData(
+                        minY: 0,
+                        maxY: (maxReps == 0 ? 1 : maxReps * 1.2).toDouble(),
+                        alignment: BarChartAlignment.spaceAround,
+                        gridData: FlGridData(
+                          show: true, drawVerticalLine: false,
+                          getDrawingHorizontalLine: (_) => FlLine(
+                            color: TColor.gray.withValues(alpha: .12),
+                            strokeWidth: 1,
+                          ),
+                        ),
+                        borderData: FlBorderData(show: false),
+                        titlesData: FlTitlesData(
+                          leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                          bottomTitles: AxisTitles(sideTitles: SideTitles(
+                            showTitles: true, reservedSize: 28,
+                            getTitlesWidget: (value, meta) {
+                              final index = value.toInt();
+                              if (index < 0 || index > 6) return const SizedBox.shrink();
+                              return SideTitleWidget(meta: meta, child: Text(
+                                '${DateTime(_day.year, _day.month, _day.day - 6 + index).day}',
+                                style: TextStyle(color: TColor.gray, fontSize: 11),
+                              ));
+                            },
+                          )),
+                        ),
+                        barGroups: [
+                          for (var i = 0; i < 7; i++)
+                            BarChartGroupData(x: i, barRods: [
                               BarChartRodData(
                                 toY: reps[i].toDouble(),
-                                gradient: LinearGradient(
-                                  colors: TColor.primaryG,
-                                  begin: Alignment.bottomCenter,
-                                  end: Alignment.topCenter,
-                                ),
-                                width: 16,
+                                width: 18,
                                 borderRadius: const BorderRadius.vertical(
                                   top: Radius.circular(6),
                                 ),
-                                // Thanh nền mờ để ngày chưa tập vẫn thấy cột trống.
-                                backDrawRodData: BackgroundBarChartRodData(
-                                  show: true,
-                                  toY: repsTop,
-                                  color: TColor.lightGray,
+                                gradient: LinearGradient(
+                                  colors: i.isEven ? TColor.primaryG : TColor.secondaryG,
+                                  begin: Alignment.bottomCenter,
+                                  end: Alignment.topCenter,
                                 ),
                               ),
+                            ]),
+                        ],
+                      )),
+                    ),
+                    const SizedBox(height: 20),
+                    Row(children: [
+                      Expanded(child: Text(tr('Bài tập gần đây', 'Latest workout'),
+                          style: TextStyle(color: TColor.black, fontSize: 17,
+                              fontWeight: FontWeight.w700))),
+                      TextButton(
+                        onPressed: () => Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => const ActivityTrackerView())),
+                        child: Text(tr('Xem thêm', 'See more')),
+                      ),
+                    ]),
+                    if (_logs.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        child: Text(tr('Chưa có buổi tập', 'No workouts yet'),
+                            style: TextStyle(color: TColor.gray)),
+                      ),
+                    for (final log in _logs.take(3))
+                      Container(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: TColor.card,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Row(children: [
+                          Container(
+                            width: 54, height: 54,
+                            decoration: BoxDecoration(
+                              color: TColor.primaryColor2.withValues(alpha: .20),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Image.asset('assets/kit/img/Workout1.png',
+                                fit: BoxFit.contain),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(_exerciseNames[log.exerciseId] ?? log.exerciseId,
+                                  maxLines: 2, overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(color: TColor.black,
+                                      fontSize: 13, fontWeight: FontWeight.w700)),
+                              Text('${log.totalReps} reps · ${log.durationSec ~/ 60} ${tr('phút', 'min')}',
+                                  style: TextStyle(color: TColor.gray, fontSize: 11)),
                             ],
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        context.l10n.kitHomeLatestWorkout,
-                        style: TextStyle(
-                          color: TColor.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                        ),
+                          )),
+                        ]),
                       ),
-                    ),
-                    TextButton(
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ActivityTrackerView(
-                            loadLogs: widget.loadLogs,
-                            loadNames: widget.loadNames,
-                          ),
-                        ),
-                      ),
-                      child: Text(context.l10n.kitHomeSeeMore),
-                    ),
                   ],
                 ),
-                if (_logs.isEmpty && !_loading)
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Text(context.l10n.actNoWorkout),
-                  ),
-                for (final log in _logs.take(3))
-                  ListTile(
-                    title: Text(_names[log.exerciseId] ?? log.exerciseId),
-                    subtitle: Text(
-                      '${context.l10n.actSetsReps(log.sets, log.reps)} | ${agoText(context.l10n, log.completedAt!, DateTime.now())}',
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => FinishedWorkoutView(
-                          log: log,
-                          loadNames: widget.loadNames,
-                        ),
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: 24),
-              ],
+              ),
             ),
           ),
         ),

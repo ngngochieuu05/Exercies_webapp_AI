@@ -1,3 +1,4 @@
+import '../../kit/common/app_popup.dart';
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -151,12 +152,10 @@ class _PoseScreenState extends State<PoseScreen> {
       if (!mounted) return;
       setState(() => _sets = _doneReps = 0);
       _start = DateTime.now();
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l10n.submitted)));
+      AppPopup.show(context, context.l10n.submitted);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(context.l10n.submitFailed('$e'))));
+        AppPopup.show(context, context.l10n.submitFailed('$e'));
       }
     }
   }

@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:readmore/readmore.dart';
@@ -61,15 +62,14 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
     if (_saving) return;
     setState(() => _saving = true);
     final l = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
     final nav = Navigator.of(context);
     try {
       await ApiService.postWorkout(ex.id,
           reps: _reps, sets: _sets, durationSec: DateTime.now().difference(_opened).inSeconds);
-      messenger.showSnackBar(SnackBar(content: Text(l.progSaved)));
+      AppPopup.show(context, l.progSaved);
       nav.pop();
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l.progSaveFailed)));
+      AppPopup.show(context, l.progSaveFailed);
       if (mounted) setState(() => _saving = false);
     }
   }

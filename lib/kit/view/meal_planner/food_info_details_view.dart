@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:exercies_app_vlm/data/activity_store.dart';
 import 'package:exercies_app_vlm/data/food_repository.dart';
@@ -32,10 +33,10 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
         foodId: food.id, grams: portion['grams'], kcal: portion['kcal_n'],
         protein: portion['protein'], fat: portion['fat'], carbs: portion['carbs']));
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(vi ? 'Đã lưu bữa ăn' : 'Meal saved')));
+      AppPopup.show(context, vi ? 'Đã lưu bữa ăn' : 'Meal saved');
       Navigator.of(context)..pop()..pop();
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(vi ? 'Chưa lưu được. Kiểm tra kết nối và thử lại.' : 'Save failed. Check connection and retry.')));
+      if (mounted) AppPopup.show(context, vi ? 'Chưa lưu được. Kiểm tra kết nối và thử lại.' : 'Save failed. Check connection and retry.');
     } finally { if (mounted) setState(() => _saving = false); }
   }
   @override

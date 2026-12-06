@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:calendar_agenda/calendar_agenda.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/data/activity_store.dart';
@@ -30,29 +31,27 @@ Future<void> openAddFood(BuildContext context, String slot, DateTime date) => Na
 Future<void> toggleMealReminder(BuildContext context, MealEntry e) async {
   final l = context.l10n;
   final id = Reminders.idFor(e.id, 2);
-  final messenger = ScaffoldMessenger.of(context);
   if (e.remind) {
-    try { await MealStore.save(e.copyWith(remind: false)); } catch (_) { messenger.showSnackBar(const SnackBar(content: Text("Không lưu được / Save failed"))); return; }
+    try { await MealStore.save(e.copyWith(remind: false)); } catch (_) { AppPopup.show(context, "Không lưu được / Save failed"); return; }
     await Reminders.cancel([id]);
-    messenger.showSnackBar(SnackBar(content: Text(l.kitActReminderOff)));
+    AppPopup.show(context, l.kitActReminderOff);
     return;
   }
   final t = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(e.at));
   if (t == null) return;
   final n = e.copyWith(at: DateTime(e.at.year, e.at.month, e.at.day, t.hour, t.minute), remind: true);
-  try { await MealStore.save(n); } catch (_) { messenger.showSnackBar(const SnackBar(content: Text("Không lưu được / Save failed"))); return; }
+  try { await MealStore.save(n); } catch (_) { AppPopup.show(context, "Không lưu được / Save failed"); return; }
   await Reminders.once(id, l.kitActMealReminder, '${slotLabel(l, n.slot)}: ${n.name}', n.at);
-  messenger.showSnackBar(SnackBar(content: Text(l.kitActReminderSet(_hhmm(n.at)))));
+  AppPopup.show(context, l.kitActReminderSet(_hhmm(n.at)));
 }
 
 Future<bool> deleteMeal(BuildContext context, MealEntry e) async {
-  final messenger = ScaffoldMessenger.of(context);
   try {
     await MealStore.remove(e.id);
     await Reminders.cancel([Reminders.idFor(e.id, 2)]);
     return true;
   } catch (_) {
-    messenger.showSnackBar(const SnackBar(content: Text('Không xóa được / Delete failed')));
+    AppPopup.show(context, 'Không xóa được / Delete failed');
     return false;
   }
 }

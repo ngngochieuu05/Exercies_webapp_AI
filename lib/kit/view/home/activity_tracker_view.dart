@@ -26,7 +26,14 @@ class _ActivityTrackerViewState extends State<ActivityTrackerView> {
   @override
   void initState() {
     super.initState();
+    ApiService.workoutsChanged.addListener(_load);
     _load();
+  }
+
+  @override
+  void dispose() {
+    ApiService.workoutsChanged.removeListener(_load);
+    super.dispose();
   }
 
   Future<void> _load() async {

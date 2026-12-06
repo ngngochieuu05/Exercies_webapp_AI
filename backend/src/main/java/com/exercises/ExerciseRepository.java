@@ -54,12 +54,12 @@ public class ExerciseRepository {
     }
 
     public Optional<Object> rule(String id) {
-        return jdbc.query("SELECT rule FROM exercise_rules WHERE exercise_id = ?",
+        return jdbc.query("SELECT [rule] FROM exercise_rules WHERE exercise_id = ?",
                 (rs, i) -> parse(rs.getString(1), new TypeReference<Object>() {}, null), id).stream().findFirst();
     }
 
     public List<Object> rules() {
-        return jdbc.query("SELECT rule FROM exercise_rules ORDER BY exercise_id",
+        return jdbc.query("SELECT [rule] FROM exercise_rules ORDER BY exercise_id",
                 (rs, i) -> parse(rs.getString(1), new TypeReference<Object>() {}, null));
     }
 

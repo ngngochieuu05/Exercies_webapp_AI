@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'dart:io';
 
 import 'package:exercies_app_vlm/core/locale_mode.dart';
@@ -71,7 +72,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
     });
   }
 
-  void _snack(String msg) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  void _snack(String msg) => AppPopup.show(context, msg);
 
   Future<void> _capture() async {
     final l = context.l10n;
@@ -336,7 +337,7 @@ class _CaptureSheetState extends State<_CaptureSheet> {
       err = l.ppInvalidBodyFat;
     }
     if (err != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+      AppPopup.show(context, err);
       return;
     }
     Navigator.pop(context, _CaptureResult(_angle, w, h, bf));
@@ -406,7 +407,6 @@ class PhotoDetailView extends StatelessWidget {
   Future<void> _delete(BuildContext context) async {
     final l = context.l10n;
     final nav = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
@@ -421,11 +421,12 @@ class PhotoDetailView extends StatelessWidget {
     if (ok != true) return;
     try {
       await ProgressPhotoStore.delete(photo.id);
+      if (!context.mounted) return;
+      AppPopup.show(context, l.ppDeleted);
       nav.pop();
-      messenger.showSnackBar(SnackBar(content: Text(l.ppDeleted)));
     } catch (e) {
       debugPrint('Xóa ảnh thất bại: $e');
-      messenger.showSnackBar(SnackBar(content: Text(l.ppDeleteFailed)));
+      AppPopup.show(context, l.ppDeleteFailed);
     }
   }
 
