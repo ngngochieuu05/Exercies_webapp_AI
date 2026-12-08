@@ -1,15 +1,30 @@
 @echo off
-rem Chay backend Java (Spring Boot) voi bien moi truong tu .env o thu muc goc.
-setlocal
-cd /d "%~dp0"
-rem Uu tien JDK 17 neu co (JAVA_HOME cua may co the tro toi thu muc khong ton tai).
-if exist "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.9-hotspot\bin\java.exe" set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.9-hotspot"
+rem Start the Java backend from the project root, loading backend\.env.
+setlocal DisableDelayedExpansion
+set "PROJECT_ROOT=%~dp0"
+
+if not exist "%PROJECT_ROOT%backend\mvnw.cmd" (
+    echo Cannot find backend\mvnw.cmd.
+    exit /b 1
+)
 if not exist "%JAVA_HOME%\bin\java.exe" (
-  echo JAVA_HOME khong hop le: "%JAVA_HOME%". Cai JDK 17 hoac sua JAVA_HOME.
-  exit /b 1
+    where java >nul 2>&1
+    if errorlevel 1 (
+        echo Java 17 is required. Install a JDK and set JAVA_HOME.
+        exit /b 1
+    )
 )
-if not exist ".env" (
-  echo Thieu file .env o %cd% - xem .env.example
-  exit /b 1
+
+if exist "%PROJECT_ROOT%backend\.env" (
+    for /f "usebackq eol=# tokens=1,* delims==" %%A in ("%PROJECT_ROOT%backend\.env") do (
+        if not "%%A"=="" set "%%A=%%B"
+    )
+) else (
+    echo backend\.env not found. Using defaults from application.yml.
 )
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Content .env | ForEach-Object { if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2].Trim().Trim([char]34), 'Process') } }; Set-Location backend; & .\mvnw.cmd spring-boot:run; exit $LASTEXITCODE"
+
+if not defined PORT set "PORT=8081"
+echo Starting backend on port %PORT%...
+cd /d "%PROJECT_ROOT%backend" || exit /b 1
+call "%PROJECT_ROOT%backend\mvnw.cmd" spring-boot:run
+exit /b %errorlevel%

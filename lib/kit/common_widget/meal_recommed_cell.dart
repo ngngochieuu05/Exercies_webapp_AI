@@ -21,12 +21,12 @@ class MealRecommendCell extends StatelessWidget {
           gradient: LinearGradient(
             colors: isEvent
                 ? [
-                    TColor.primaryColor2.withOpacity(0.5),
-                    TColor.primaryColor1.withOpacity(0.5)
+                    TColor.primaryColor2.withValues(alpha: 0.5),
+                    TColor.primaryColor1.withValues(alpha: 0.5)
                   ]
                 : [
-                    TColor.secondaryColor2.withOpacity(0.5),
-                    TColor.secondaryColor1.withOpacity(0.5)
+                    TColor.secondaryColor2.withValues(alpha: 0.5),
+                    TColor.secondaryColor1.withValues(alpha: 0.5)
                   ],
           ),
           borderRadius:  BorderRadius.circular(25)),
@@ -53,7 +53,7 @@ class MealRecommendCell extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Text(
-              "${fObj["size"]} | ${fObj["time"]} | ${fObj["kcal"]}",
+              "${fObj["kcal"]} / 100 g",
               style: TextStyle(color: TColor.gray, fontSize: 12),
             ),
           ),

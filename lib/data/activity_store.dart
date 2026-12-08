@@ -183,7 +183,7 @@ class MealEntry {
   final String id, name, image, slot;
   final DateTime at;
   final int kcal, protein, fat, carbs;
-  final bool remind;
+  final bool remind, completed;
   final int? foodId;
   final double? grams;
 
@@ -198,10 +198,11 @@ class MealEntry {
     this.fat = 0,
     this.carbs = 0,
     this.remind = false,
+    this.completed = false,
     this.foodId, this.grams,
   });
 
-  MealEntry copyWith({DateTime? at, bool? remind}) => MealEntry(
+  MealEntry copyWith({DateTime? at, bool? remind, bool? completed}) => MealEntry(
         id: id,
         foodId: foodId, grams: grams,
         name: name,
@@ -213,6 +214,7 @@ class MealEntry {
         fat: fat,
         carbs: carbs,
         remind: remind ?? this.remind,
+        completed: completed ?? this.completed,
       );
 
   Map<String, dynamic> toJson() => {
@@ -227,6 +229,7 @@ class MealEntry {
         'fat': fat,
         'carbs': carbs,
         'remind': remind,
+        'completed': completed,
       };
 
   factory MealEntry.fromJson(Map<String, dynamic> j) => MealEntry(
@@ -241,6 +244,7 @@ class MealEntry {
         fat: (j['fat'] as num?)?.toInt() ?? 0,
         carbs: (j['carbs'] as num?)?.toInt() ?? 0,
         remind: j['remind'] == true,
+        completed: j['completed'] == true,
       );
 }
 

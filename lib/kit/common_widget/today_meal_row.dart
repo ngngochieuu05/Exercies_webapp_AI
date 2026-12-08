@@ -6,8 +6,10 @@ import '../common/common.dart';
 class TodayMealRow extends StatelessWidget {
   final Map mObj;
   final bool remind; // đang bật nhắc
+  final bool completed;
   final VoidCallback onBell;
-  const TodayMealRow({super.key, required this.mObj, required this.remind, required this.onBell});
+  final VoidCallback? onComplete;
+  const TodayMealRow({super.key, required this.mObj, required this.remind, required this.completed, required this.onBell, required this.onComplete});
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +54,14 @@ class TodayMealRow extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+            IconButton(
+              tooltip: Localizations.localeOf(context).languageCode == 'vi'
+                  ? (completed ? 'Đã hoàn thành' : 'Đánh dấu hoàn thành')
+                  : (completed ? 'Completed' : 'Mark as completed'),
+              onPressed: onComplete,
+              icon: Icon(completed ? Icons.check_circle : Icons.radio_button_unchecked,
+                  color: completed ? Colors.green : TColor.gray),
             ),
             IconButton(
               onPressed: onBell,

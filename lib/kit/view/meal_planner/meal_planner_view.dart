@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:exercies_app_vlm/data/food_repository.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
@@ -22,6 +23,7 @@ class MealPlannerView extends StatefulWidget {
 class _MealPlannerViewState extends State<MealPlannerView> {
   int _days = 7; // biểu đồ: 7 (tuần) hoặc 30 (tháng) ngày gần nhất
   String? _slot; // lọc bữa hôm nay; null = tất cả
+  final Set<String> _savingCompletion = {};
   final _today = dayOf(DateTime.now());
 
   @override
@@ -29,6 +31,22 @@ class _MealPlannerViewState extends State<MealPlannerView> {
     super.initState();
     MealStore.load();
     FoodRepository.load().then((_) { if (mounted) setState(() {}); }).catchError((Object _) {});
+  }
+
+  Future<void> _toggleCompletion(MealEntry meal) async {
+    if (_savingCompletion.contains(meal.id)) return;
+    setState(() { _savingCompletion.add(meal.id); });
+    try {
+      await MealStore.save(meal.copyWith(completed: !meal.completed));
+    } catch (_) {
+      if (mounted) {
+        AppPopup.show(context, Localizations.localeOf(context).languageCode == 'vi'
+            ? 'Không lưu được trạng thái bữa ăn. Hãy thử lại.'
+            : 'Could not save meal status. Please retry.');
+      }
+    } finally {
+      if (mounted) setState(() { _savingCompletion.remove(meal.id); });
+    }
   }
 
   List get findEatArr => [
@@ -358,6 +376,8 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                       child: TodayMealRow(
                         mObj: {"name": "${e.name} | ${e.kcal} kCal", "image": e.image, "time": dateToString(e.at)},
                         remind: e.remind,
+                        completed: e.completed,
+                        onComplete: _savingCompletion.contains(e.id) ? null : () => _toggleCompletion(e),
                         onBell: () => toggleMealReminder(context, e),
                       ),
                     ),

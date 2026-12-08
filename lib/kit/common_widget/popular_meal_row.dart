@@ -39,7 +39,7 @@ class PopularMealRow extends StatelessWidget {
                         fontWeight: FontWeight.w500),
                   ),
                   Text(
-                    "${mObj["size"]} | ${mObj["time"]} | ${mObj["kcal"]}",
+                    "${mObj["kcal"]} / 100 g",
                     style: TextStyle(color: TColor.gray, fontSize: 12),
                   )
                 ],

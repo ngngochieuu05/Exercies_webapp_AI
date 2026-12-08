@@ -41,11 +41,11 @@ public class UserDataController {
 
     public record Meal(String id, Long food_id, Double grams, String name, String image,
                        String slot, String at, Integer kcal, Integer protein, Integer fat,
-                       Integer carbs, Boolean remind) {}
+                       Integer carbs, Boolean remind, Boolean completed) {}
     @GetMapping("/meals")
     public List<Map<String,Object>> meals(@RequestHeader("Authorization") String bearer) {
         return jdbc.queryForList("SELECT id,food_id,grams,name,image,slot,CONCAT(CONVERT(varchar(33),at,126),'Z') AS at,"
-                + "kcal,protein,fat,carbs,remind FROM meal_entries WHERE user_id=? ORDER BY at", uid(bearer));
+                + "kcal,protein,fat,carbs,remind,completed FROM meal_entries WHERE user_id=? ORDER BY at", uid(bearer));
     }
     @PutMapping("/meals/{id}")
     @Transactional
@@ -54,12 +54,12 @@ public class UserDataController {
         if (!id.equals(m.id()) || !List.of("breakfast","lunch","snack","dinner").contains(m.slot()))
             throw new IllegalArgumentException("Invalid meal");
         int n = jdbc.update("UPDATE meal_entries SET food_id=?,grams=?,name=?,image=?,slot=?,at=?,"
-                + "kcal=?,protein=?,fat=?,carbs=?,remind=? WHERE user_id=? AND id=?",
+                + "kcal=?,protein=?,fat=?,carbs=?,remind=?,completed=? WHERE user_id=? AND id=?",
                 m.food_id(),m.grams(),m.name(),m.image(),m.slot(),dateTime(m.at()),
-                m.kcal(),m.protein(),m.fat(),m.carbs(),m.remind(),user,id);
-        if (n == 0) jdbc.update("INSERT INTO meal_entries(user_id,id,food_id,grams,name,image,slot,at,kcal,protein,fat,carbs,remind)"
-                + " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",user,id,m.food_id(),m.grams(),m.name(),m.image(),
-                m.slot(),dateTime(m.at()),m.kcal(),m.protein(),m.fat(),m.carbs(),m.remind());
+                m.kcal(),m.protein(),m.fat(),m.carbs(),m.remind(),Boolean.TRUE.equals(m.completed()),user,id);
+        if (n == 0) jdbc.update("INSERT INTO meal_entries(user_id,id,food_id,grams,name,image,slot,at,kcal,protein,fat,carbs,remind,completed)"
+                + " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",user,id,m.food_id(),m.grams(),m.name(),m.image(),
+                m.slot(),dateTime(m.at()),m.kcal(),m.protein(),m.fat(),m.carbs(),m.remind(),Boolean.TRUE.equals(m.completed()));
     }
     @DeleteMapping("/meals/{id}")
     public void deleteMeal(@RequestHeader("Authorization") String bearer,@PathVariable String id) {

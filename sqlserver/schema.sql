@@ -122,10 +122,13 @@ CREATE TABLE dbo.meal_entries (
   fat INT NOT NULL CHECK (fat >= 0),
   carbs INT NOT NULL CHECK (carbs >= 0),
   remind BIT NOT NULL DEFAULT 0,
+  completed BIT NOT NULL DEFAULT 0,
   food_id BIGINT NULL REFERENCES dbo.foods(id),
   grams DECIMAL(10,2) NULL CHECK (grams > 0 AND grams <= 5000),
   CONSTRAINT PK_meal_entries PRIMARY KEY (user_id,id)
 );
+IF COL_LENGTH(N'dbo.meal_entries', N'completed') IS NULL
+ALTER TABLE dbo.meal_entries ADD completed BIT NOT NULL CONSTRAINT DF_meal_entries_completed DEFAULT 0;
 IF OBJECT_ID(N'dbo.sleep_alarms', N'U') IS NULL
 CREATE TABLE dbo.sleep_alarms (
   user_id NVARCHAR(64) NOT NULL,
