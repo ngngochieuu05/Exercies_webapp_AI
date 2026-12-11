@@ -1,28 +1,19 @@
 # Cài đặt dự án
 
-## 1. SQL Server
+Thứ tự lệnh chạy hằng ngày nằm ở [README gốc](../README.md). Tài liệu này ghi các cấu hình cần làm khi cài trên máy Windows mới.
 
-Làm theo [sqlserver/README.md](../sqlserver/README.md): cài SQL Server Express Database Engine, bật TCP, tạo database `Exercises`, chạy [schema.sql](../sqlserver/schema.sql). `(localdb)\\MSSQLLocalDB` không kết nối được bằng driver JDBC hiện tại.
+## SQL Server
 
-Backend Java đọc `SQLSERVER_JDBC_URL`, `SQLSERVER_DB_USER`, `SQLSERVER_DB_PASSWORD`, `PORT` từ biến môi trường. Sao chép mẫu [backend/.env.example](../backend/.env.example) để tham khảo; tuyệt đối không commit mật khẩu. Nếu muốn giữ dữ liệu cũ, chạy Java `LegacyMigration` theo hướng dẫn SQL Server trước khi ngừng Supabase.
+Cài SQL Server Express Database Engine, bật TCP/IP cổng 1433, tạo database `FinApp` rồi áp [schema.sql](../sqlserver/schema.sql). Xem [hướng dẫn từng bước](../sqlserver/SETUP_OTHER_WINDOWS_PC.md). Backend Java hiện dùng Windows Authentication; tài khoản chạy Java cần quyền đọc/ghi `FinApp`. LocalDB `(localdb)\MSSQLLocalDB` không dùng được với cấu hình JDBC này.
 
-## 2. Firebase (nếu cần push)
+Sao chép `backend/.env.example` thành `backend/.env`, kiểm tra `SQLSERVER_JDBC_URL`, `PORT` và `SEED_ENABLED`. File `.env` không được commit. Nếu cần giữ dữ liệu Supabase cũ, làm theo [hướng dẫn chuyển dữ liệu](../sqlserver/README.md) trước khi ngừng project cũ.
 
-Tạo project Firebase, thêm Android app theo package trong `android/app/build.gradle.kts`, đặt `google-services.json` vào `android/app/`. Tạo service account và đặt đường dẫn ở `FIREBASE_CREDENTIALS_PATH` của backend. Không có service account thì app vẫn chạy, nhưng endpoint push trả 503.
+## Backend và Flutter
 
-## 3. Chạy backend
+Từ thư mục gốc, chạy `.\run.bat` để nạp `backend/.env` rồi mở Spring Boot. Kiểm tra `http://localhost:<PORT>/exercises?page=1&limit=3`. HTTP 503 thường báo SQL Server chưa kết nối được.
 
-Từ `backend/`, đặt biến môi trường SQL Server trong PowerShell rồi chạy `.\\mvnw.cmd spring-boot:run`. Xem lệnh đầy đủ trong [backend/README.md](../backend/README.md). Thường dùng `PORT=8081` nếu 8080 đang bận. Thử `Invoke-RestMethod "http://localhost:8081/exercises?page=1&limit=3"`.
+Sau khi `flutter pub get`, chạy `.\run_app.emulator.ps1` cho máy ảo hoặc `.\run_app.phone.ps1` cho điện thoại cắm USB. Các script tự tìm cổng API và truyền `API_BASE_URL` cho Flutter. Điện thoại USB dùng `adb reverse`, không cần chung Wi-Fi. Nếu dùng LAN, truyền `-HostIp <IP LAN máy backend>`. Chạy lại script khi backend đổi cổng hoặc cắm lại USB.
 
-## 4. Chạy Flutter
+## Firebase (tùy chọn)
 
-```powershell
-& 'C:\\flutter\\bin\\flutter.bat' pub get
-& 'C:\\flutter\\bin\\flutter.bat' run -d <device-id> --dart-define-from-file=app_config.json
-```
-
-`app_config.json` cho emulator: `API_BASE_URL=http://10.0.2.2:8081`. Điện thoại thật dùng `app_config.phone.json` với IP LAN của máy backend và cùng Wi-Fi. App không cần khóa Supabase. Lấy ID bằng `flutter devices`.
-
-## 5. Dữ liệu và ngôn ngữ
-
-Catalog bài tập, pose và thực phẩm nằm trong `assets/data/`; chạy `SEED_ENABLED=true` một lần để nạp vào SQL Server. Chuỗi giao diện nằm ở `lib/l10n/app_en.arb`, `app_vi.arb`; cập nhật cả hai khi thêm tính năng.
+Để bật thông báo đẩy, đặt `google-services.json` vào `android/app/` và cấu hình `FIREBASE_CREDENTIALS_PATH` cho backend. Không có service account, app vẫn chạy nhưng endpoint push trả 503. Không commit các file khóa.

@@ -1,5 +1,6 @@
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:material_ui/material_ui.dart';
+import 'food_photo.dart';
 
 import '../common/common.dart';
 
@@ -22,14 +23,11 @@ class TodayMealRow extends StatelessWidget {
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(30),
-              child: Image.asset(
-                mObj["image"].toString(),
-                width: 40,
-                height: 40,
-                fit: BoxFit.cover,
-              ),
+            FoodPhoto.fromMeal(
+              foodId: mObj['food_id'] as int?,
+              image: mObj['image'].toString(),
+              width: 40,
+              height: 40,
             ),
             const SizedBox(
               width: 15,

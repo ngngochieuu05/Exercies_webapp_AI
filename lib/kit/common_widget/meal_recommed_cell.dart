@@ -1,6 +1,8 @@
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common_widget/round_button.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../data/food_repository.dart';
+import 'food_photo.dart';
 
 import '../common/colo_extension.dart';
 
@@ -34,11 +36,10 @@ class MealRecommendCell extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset(
-                fObj["image"].toString(),
-                width: media.width * 0.3,
+          FoodPhoto(
+                food: fObj['food'] as Food,
+                width: media.width * 0.25,
                 height: media.width * 0.25,
-                fit: BoxFit.contain,
               ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),

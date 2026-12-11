@@ -6,7 +6,7 @@ import '../../../data/exercise_video_repository.dart';
 import '../../common/colo_extension.dart';
 import 'exercises_stpe_details.dart';
 
-/// Shows only catalog exercises with a reviewed, playable video mapping.
+/// Shows catalog exercises that have an MP4 or an animation GIF.
 class VideoExerciseListView extends StatefulWidget {
   const VideoExerciseListView({super.key});
 
@@ -26,7 +26,7 @@ class _VideoExerciseListViewState extends State<VideoExerciseListView> {
         backgroundColor: TColor.white,
         appBar: AppBar(
           backgroundColor: TColor.white,
-          title: Text(_text('Bài tập có video', 'Exercises with videos')),
+          title: Text(_text('Bài tập có minh họa', 'Illustrated exercises')),
         ),
         body: FutureBuilder<List<Exercise>>(
           future: _exercises,
@@ -41,7 +41,8 @@ class _VideoExerciseListViewState extends State<VideoExerciseListView> {
             }
             if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
             final all = snapshot.data!;
-            final available = all.where(ExerciseVideoRepository.hasVideoFor).toList();
+            final available = all.where((exercise) =>
+                ExerciseVideoRepository.hasVideoFor(exercise) || exercise.animationUrl != null).toList();
             final query = _query.trim().toLowerCase();
             final shown = available.where((exercise) =>
                 query.isEmpty ||
@@ -54,8 +55,8 @@ class _VideoExerciseListViewState extends State<VideoExerciseListView> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_text('${available.length}/${all.length} bài có video minh họa',
-                          '${available.length}/${all.length} exercises have videos'),
+                      Text(_text('${available.length}/${all.length} bài có video hoặc GIF',
+                          '${available.length}/${all.length} exercises have MP4 or GIF'),
                           style: TextStyle(color: TColor.gray)),
                       const SizedBox(height: 12),
                       TextField(
@@ -71,13 +72,14 @@ class _VideoExerciseListViewState extends State<VideoExerciseListView> {
                 ),
                 Expanded(
                   child: shown.isEmpty
-                      ? Center(child: Text(_text('Không tìm thấy bài có video.', 'No matching video exercises.')))
+                      ? Center(child: Text(_text('Không tìm thấy bài có minh họa.', 'No matching illustrated exercises.')))
                       : ListView.builder(
                           itemCount: shown.length,
                           itemBuilder: (context, index) {
                             final exercise = shown[index];
                             return ListTile(
-                              leading: const Icon(Icons.play_circle_outline),
+                              leading: Icon(ExerciseVideoRepository.hasVideoFor(exercise)
+                                  ? Icons.play_circle_outline : Icons.gif_box_outlined),
                               title: Text(exercise.displayName),
                               subtitle: Text('${exercise.displayTarget} · ${exercise.displayEquipment}'),
                               onTap: () => Navigator.push(context, MaterialPageRoute(

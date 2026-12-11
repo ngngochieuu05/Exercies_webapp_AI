@@ -1,6 +1,7 @@
 import 'package:exercies_app_vlm/core/locale_mode.dart';
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:material_ui/material_ui.dart';
+import 'food_photo.dart';
 
 class MealFoodScheduleRow extends StatelessWidget {
   final Map mObj;
@@ -15,22 +16,11 @@ class MealFoodScheduleRow extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                height: 55,
-                width: 55,
-                decoration: BoxDecoration(
-                    color: index % 2 == 0 ? TColor.primaryColor2.withOpacity(0.4) : TColor.secondaryColor2.withOpacity(0.4) ,
-                    borderRadius: BorderRadius.circular(10)),
-                  alignment: Alignment.center,
-                child: Image.asset(
-                  mObj["image"].toString(),
-                  width: 40,
-                  height: 40,
-                  fit: BoxFit.contain,
-                ),
-              ),
+            FoodPhoto.fromMeal(
+              foodId: mObj['food_id'] as int?,
+              image: mObj['image'].toString(),
+              width: 55,
+              height: 55,
             ),
             const SizedBox(
               width: 15,

@@ -1,5 +1,7 @@
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../data/food_repository.dart';
+import 'food_photo.dart';
 
 
 class PopularMealRow extends StatelessWidget {
@@ -18,11 +20,10 @@ class PopularMealRow extends StatelessWidget {
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
         child: Row(
           children: [
-            Image.asset(
-              mObj["image"].toString(),
+            FoodPhoto(
+              food: mObj['food'] as Food,
               width: 50,
               height: 50,
-              fit: BoxFit.contain,
             ),
             const SizedBox(
               width: 15,

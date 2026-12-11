@@ -374,7 +374,7 @@ class _MealPlannerViewState extends State<MealPlannerView> {
                         child: Icon(Icons.delete_outline, color: TColor.gray),
                       ),
                       child: TodayMealRow(
-                        mObj: {"name": "${e.name} | ${e.kcal} kCal", "image": e.image, "time": dateToString(e.at)},
+                        mObj: {"name": "${e.name} | ${e.kcal} kCal", "image": e.image, "food_id": e.foodId, "time": dateToString(e.at)},
                         remind: e.remind,
                         completed: e.completed,
                         onComplete: _savingCompletion.contains(e.id) ? null : () => _toggleCompletion(e),

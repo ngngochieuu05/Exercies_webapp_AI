@@ -43,13 +43,15 @@ class ExercisesRow extends StatelessWidget {
                     eObj["value"].toString(),
                     style: TextStyle(color: TColor.gray, fontSize: 12),
                   ),
-                  if (eObj["has_video"] == true)
-                    const Row(
+                  if (eObj["has_video"] == true || eObj["has_gif"] == true)
+                    Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.play_circle_outline, size: 15),
-                        SizedBox(width: 3),
-                        Text('Video', style: TextStyle(fontSize: 12)),
+                        Icon(eObj["has_video"] == true ? Icons.play_circle_outline : Icons.gif_box_outlined,
+                            size: 15),
+                        const SizedBox(width: 3),
+                        Text(eObj["has_video"] == true ? 'Video' : 'GIF',
+                            style: const TextStyle(fontSize: 12)),
                       ],
                     ),
                 ],

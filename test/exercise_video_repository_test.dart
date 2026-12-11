@@ -71,6 +71,17 @@ void main() {
     expect(video.cuesFor('en'), ['Keep control']);
   });
 
+  test('exercise media ID resolves to its matching GIF', () {
+    final exercise = Exercise.fromJson({
+      'id': '0001',
+      'name': '3/4 sit-up',
+      'gif_url': null,
+      'media_id': '2gPfomN',
+    });
+    expect(exercise.animationUrl?.toString(),
+        'https://static.exercisedb.dev/media/2gPfomN.gif');
+  });
+
   test('bundled catalog loads without HTTP', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final repo = ExerciseVideoRepository();

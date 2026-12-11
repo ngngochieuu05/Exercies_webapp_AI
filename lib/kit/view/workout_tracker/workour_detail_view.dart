@@ -75,6 +75,7 @@ class _WorkoutDetailViewState extends State<WorkoutDetailView> {
                   "value": "${program.reps}x",
                   "exercise": program.exercises[i],
                   "has_video": ExerciseVideoRepository.hasVideoFor(program.exercises[i]),
+                  "has_gif": program.exercises[i].animationUrl != null,
                 },
             ],
           },

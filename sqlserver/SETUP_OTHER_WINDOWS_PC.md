@@ -58,10 +58,10 @@ SQLSERVER_DB_PASSWORD=
 PORT=8081
 ```
 
-`trustServerCertificate=true` dành cho máy phát triển dùng chứng chỉ tự ký. Sao chép `run_backend.other-machine.example.ps1` thành `run_backend.other-machine.ps1`, rồi chạy từ thư mục gốc dự án:
+`trustServerCertificate=true` dành cho máy phát triển dùng chứng chỉ tự ký. Từ thư mục gốc dự án, chạy script backend hiện có:
 
 ```powershell
-.\run_backend.other-machine.ps1
+.\run.bat
 ```
 
 Script đọc `backend/.env` và chạy Maven. Maven tự tải DLL xác thực Windows của Microsoft vào `backend/target/native`. Giữ cửa sổ backend mở và kiểm tra bằng PowerShell khác:
@@ -74,6 +74,6 @@ Trả về HTTP 200 với danh sách rỗng vẫn cho thấy backend kết nối
 
 ## 6. Chạy Flutter
 
-Máy ảo Android: sao chép `app_config.example.json` thành `app_config.json`; giữ `API_BASE_URL=http://10.0.2.2:8081`. Điện thoại thật: đặt `API_BASE_URL=http://<IP LAN máy chạy backend>:8081` trong `app_config.phone.json`; cho phép cổng **8081 của backend** qua Windows Firewall nếu cần. App không kết nối trực tiếp đến SQL Server.
+Máy ảo Android chạy `.\run_app.emulator.ps1`; điện thoại cắm USB chạy `.\run_app.phone.ps1`. Các script tự tìm cổng backend và truyền `API_BASE_URL`; điện thoại USB dùng `adb reverse` nên không cần cùng Wi-Fi. Nếu chạy điện thoại qua LAN, dùng `.\run_app.phone.ps1 -HostIp <IP LAN máy backend>` và cho phép cổng API qua Windows Firewall nếu cần. Xem [README gốc](../README.md) để biết thứ tự lệnh. App không kết nối trực tiếp đến SQL Server.
 
 Nếu SQL Server đặt trên **máy riêng**, Windows Authentication cần cấu hình quyền cho tài khoản chạy backend ở cả hai máy (thường qua domain). Khi đó đổi `localhost` trong JDBC URL thành địa chỉ máy DB và mở cổng DB chỉ cho máy backend.

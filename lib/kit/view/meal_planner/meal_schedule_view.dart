@@ -129,7 +129,7 @@ class _MealScheduleViewState extends State<MealScheduleView> {
         itemBuilder: (context, index) {
           final e = items[index];
           return MealFoodScheduleRow(
-            mObj: {"name": e.name, "image": e.image, "time": "${_hhmm(e.at)} | ${e.kcal} kCal"},
+            mObj: {"name": e.name, "image": e.image, "food_id": e.foodId, "time": "${_hhmm(e.at)} | ${e.kcal} kCal"},
             index: index,
             onRemind: () => toggleMealReminder(context, e),
             onDelete: () => deleteMeal(context, e),

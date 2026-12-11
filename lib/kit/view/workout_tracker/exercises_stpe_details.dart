@@ -133,6 +133,28 @@ class _ExercisesStepDetailsState extends State<ExercisesStepDetails> {
                   if (snapshot.hasData && snapshot.data != null) {
                     return ExerciseVideoPlayer(video: snapshot.data!);
                   }
+                  final animationUrl = ex.animationUrl;
+                  if (snapshot.connectionState == ConnectionState.done && animationUrl != null) {
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: ColoredBox(
+                          color: TColor.lightGray,
+                          child: Image.network(
+                            animationUrl.toString(),
+                            fit: BoxFit.contain,
+                            loadingBuilder: (context, child, progress) => progress == null
+                                ? child
+                                : const Center(child: CircularProgressIndicator()),
+                            errorBuilder: (context, error, stackTrace) => Center(
+                              child: Text(l.progNoVideo, style: TextStyle(color: TColor.gray)),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }
                   return Container(
                     width: media.width,
                     height: media.width * 0.43,

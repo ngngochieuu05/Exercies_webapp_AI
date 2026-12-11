@@ -3,6 +3,8 @@ import '../../common/colo_extension.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:exercies_app_vlm/data/activity_store.dart';
 import 'package:exercies_app_vlm/data/food_repository.dart';
+import '../../common_widget/food_photo.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class FoodInfoDetailsView extends StatefulWidget {
   final Map mObj, dObj;
@@ -111,9 +113,7 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
                   height: media.width * 0.52,
                   decoration: const BoxDecoration(color: Colors.white24, shape: BoxShape.circle),
                 ),
-                Image.asset(food.image, width: media.width * 0.50, height: media.width * 0.50,
-                  fit: BoxFit.contain,
-                  errorBuilder: (_, _, _) => const Icon(Icons.restaurant, size: 90, color: Colors.white)),
+                FoodPhoto(food: food, width: media.width * 0.50, height: media.width * 0.50),
               ])),
             ),
           ),
@@ -128,6 +128,11 @@ class _FoodInfoDetailsViewState extends State<FoodInfoDetailsView> {
             Text(p['name'], style: TextStyle(color: TColor.black, fontSize: 22, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             Text(vi ? 'Ảnh minh họa' : 'Illustration', style: TextStyle(color: TColor.gray, fontSize: 12)),
+            if (foodPhotoCredits.containsKey(food.id))
+              TextButton(
+                onPressed: () => launchUrl(Uri.parse(foodPhotoCredits[food.id]!.page)),
+                child: Text('${vi ? 'Ảnh' : 'Photo'}: ${foodPhotoCredits[food.id]!.author} · CC BY-SA 4.0'),
+              ),
             const SizedBox(height: 24),
             Text(vi ? 'Dinh dưỡng' : 'Nutrition',
               style: TextStyle(color: TColor.black, fontSize: 16, fontWeight: FontWeight.w700)),
