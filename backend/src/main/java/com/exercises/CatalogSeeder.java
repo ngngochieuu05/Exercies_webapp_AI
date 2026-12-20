@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
-/** Explicit, repeatable import of bundled public catalog data into SQL Server. */
+/** Explicit, repeatable import of bundled public catalog data into PostgreSQL. */
 @Component
 @ConditionalOnProperty(name="seed.enabled",havingValue="true")
 public class CatalogSeeder implements CommandLineRunner {
@@ -35,7 +35,7 @@ public class CatalogSeeder implements CommandLineRunner {
         for(JsonNode e:json.readTree(dir.resolve("pose_rules.json").toFile()).path("rules")) {
             String id=e.path("exercise_id").asText();
             if(jdbc.queryForObject("SELECT COUNT(*) FROM exercise_rules WHERE exercise_id=?",Integer.class,id)>0) continue;
-            jdbc.update("INSERT INTO exercise_rules(exercise_id,[rule],verified) VALUES (?,?,?)",
+            jdbc.update("INSERT INTO exercise_rules(exercise_id,\"rule\",verified) VALUES (?,?,?)",
                     id,json.writeValueAsString(e),e.path("verified").asBoolean(false));
             rules++;
         }

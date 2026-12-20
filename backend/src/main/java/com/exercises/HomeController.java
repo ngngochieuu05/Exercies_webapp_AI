@@ -40,7 +40,7 @@ public class HomeController {
         String uid = auth.resolve(authorization, null, false);
         int updated = jdbc.update("""
             UPDATE user_home_daily SET water_ml=?,sleep_minutes=?,heart_rate=?,calories_burned=?,
-              water_target_ml=?,workout_target_minutes=?,updated_at=SYSUTCDATETIME()
+              water_target_ml=?,workout_target_minutes=?,updated_at=(NOW() AT TIME ZONE 'UTC')
             WHERE user_id=? AND day=?
             """, data.water_ml(), data.sleep_minutes(), data.heart_rate(), data.calories_burned(),
                 data.water_target_ml(), data.workout_target_minutes(), uid, day);

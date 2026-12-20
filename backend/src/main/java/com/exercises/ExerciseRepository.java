@@ -35,12 +35,12 @@ public class ExerciseRepository {
                 args.add("%" + val + "%");
             }
         });
-        Long total = jdbc.queryForObject("SELECT COUNT_BIG(*) FROM exercises" + where, Long.class, args.toArray());
+        Long total = jdbc.queryForObject("SELECT COUNT(*) FROM exercises" + where, Long.class, args.toArray());
         long count = total == null ? 0 : total;
-        args.add((long) (page - 1) * limit);
         args.add(limit);
+        args.add((long) (page - 1) * limit);
         List<Map<String, Object>> data = jdbc.query(
-                "SELECT " + COLS + " FROM exercises" + where + " ORDER BY id OFFSET ? ROWS FETCH NEXT ? ROWS ONLY",
+                "SELECT " + COLS + " FROM exercises" + where + " ORDER BY id LIMIT ? OFFSET ?",
                 this::map, args.toArray());
         return new Dto.Page(data, count, page, limit, totalPages(count, limit));
     }
@@ -54,22 +54,22 @@ public class ExerciseRepository {
     }
 
     public Optional<Object> rule(String id) {
-        return jdbc.query("SELECT [rule] FROM exercise_rules WHERE exercise_id = ?",
+        return jdbc.query("SELECT \"rule\" FROM exercise_rules WHERE exercise_id = ?",
                 (rs, i) -> parse(rs.getString(1), new TypeReference<Object>() {}, null), id).stream().findFirst();
     }
 
     public List<Object> rules() {
-        return jdbc.query("SELECT [rule] FROM exercise_rules ORDER BY exercise_id",
+        return jdbc.query("SELECT \"rule\" FROM exercise_rules ORDER BY exercise_id",
                 (rs, i) -> parse(rs.getString(1), new TypeReference<Object>() {}, null));
     }
 
     public Optional<Map<String, Object>> random() {
-        return jdbc.query("SELECT TOP (1) " + COLS + " FROM exercises ORDER BY NEWID()", this::map).stream().findFirst();
+        return jdbc.query("SELECT " + COLS + " FROM exercises ORDER BY RANDOM() LIMIT 1", this::map).stream().findFirst();
     }
 
     public List<Map<String, Object>> notifications(int limit) {
-        return jdbc.query("SELECT TOP (?) CONVERT(NVARCHAR(36),id) AS id, title, body, target, status, sent_at "
-                + "FROM notification_log ORDER BY sent_at DESC", (rs, i) -> {
+        return jdbc.query("SELECT CAST(id AS TEXT) AS id, title, body, target, status, sent_at "
+                + "FROM notification_log ORDER BY sent_at DESC LIMIT ?", (rs, i) -> {
             Map<String, Object> m = new LinkedHashMap<>();
             for (String c : List.of("id", "title", "body", "target", "status")) m.put(c, rs.getString(c));
             m.put("sent_at", utc(rs, "sent_at"));
@@ -79,7 +79,7 @@ public class ExerciseRepository {
 
     public List<String> distinct(String column) {
         return jdbc.queryForList("SELECT DISTINCT " + column + " FROM exercises WHERE " + column
-                + " IS NOT NULL AND " + column + " <> N'' ORDER BY " + column, String.class);
+                + " IS NOT NULL AND " + column + " <> '' ORDER BY " + column, String.class);
     }
 
     private Map<String, Object> map(ResultSet rs, int i) throws SQLException {

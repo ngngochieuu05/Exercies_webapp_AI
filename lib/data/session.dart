@@ -23,14 +23,16 @@ class AuthException2 implements Exception {
 class Session {
   static const _storage = FlutterSecureStorage();
   static const _kIntro = 'intro_seen', _kGuest = 'guest_id', _kGuestOn = 'guest_active';
-  static const _kToken = 'api_access_token', _kUser = 'api_user_id', _kEmail = 'api_email', _kReset = 'api_reset_required';
+  static const _kToken = 'api_access_token', _kUser = 'api_user_id', _kEmail = 'api_email', _kReset = 'api_reset_required', _kRole = 'api_role';
   static bool get configured => apiBaseUrl.isNotEmpty;
   static final stage = ValueNotifier<AppStage>(AppStage.intro);
 
   static bool _introSeen = false;
   static String? _guestId;
   static bool _guestOn = false;
-  static String? _token, _userId, _email;
+  static String? _token, _userId, _email, _role;
+  static String get role => _role ?? 'USER';
+  static bool get isAdmin => _role == 'ADMIN';
   static bool _resetRequired = false;
   static bool get resetRequired => _resetRequired;
   static String? get email => _email;
@@ -47,9 +49,10 @@ class Session {
       _token = await _storage.read(key: _kToken);
       _userId = await _storage.read(key: _kUser);
       _email = await _storage.read(key: _kEmail);
+      _role = await _storage.read(key: _kRole) ?? 'USER';
       _resetRequired = await _storage.read(key: _kReset) == 'true';
       if (_token == null || _userId == null) {
-        _token = null; _userId = null; _email = null; _resetRequired = false;
+        _token = null; _userId = null; _email = null; _role = null; _resetRequired = false;
       }
     } catch (e) {
       debugPrint('Không đọc được phiên đăng nhập: $e');
@@ -76,9 +79,11 @@ class Session {
         ? AppStage.intro
         : userId == null || _resetRequired
             ? AppStage.signedOut
-            : !ProfileStore.profile.value.isComplete
-                ? AppStage.needsProfile
-                : PersonalPlanStore.setupDone ? AppStage.ready : AppStage.needsPlan;
+            : isAdmin
+                ? AppStage.ready
+                : !ProfileStore.profile.value.isComplete
+                    ? AppStage.needsProfile
+                    : PersonalPlanStore.setupDone ? AppStage.ready : AppStage.needsPlan;
   }
 
   static Future<void> finishIntro() async {
@@ -121,11 +126,13 @@ class Session {
     _token = data['access_token'] as String;
     _userId = data['user_id'] as String;
     _email = data['email'] as String;
+    _role = (data['role'] as String? ?? 'USER').toUpperCase();
     _resetRequired = data['reset_required'] == true;
     _guestOn = false;
     await _storage.write(key: _kToken, value: _token);
     await _storage.write(key: _kUser, value: _userId);
     await _storage.write(key: _kEmail, value: _email);
+    await _storage.write(key: _kRole, value: _role);
     await _storage.write(key: _kReset, value: '$_resetRequired');
     await _onUserChanged();
   }
@@ -162,11 +169,12 @@ class Session {
             headers: {'Authorization': 'Bearer $token'}).timeout(const Duration(seconds: 5));
       } catch (_) {}
     }
-    _token = null; _userId = null; _email = null; _guestOn = false; _resetRequired = false;
+    _token = null; _userId = null; _email = null; _role = null; _guestOn = false; _resetRequired = false;
     if (token != null) {
       await _storage.delete(key: _kToken);
       await _storage.delete(key: _kUser);
       await _storage.delete(key: _kEmail);
+      await _storage.delete(key: _kRole);
       await _storage.delete(key: _kReset);
     }
     try { await (await SharedPreferences.getInstance()).setBool(_kGuestOn, false); } catch (_) {}

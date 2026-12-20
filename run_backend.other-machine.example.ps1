@@ -1,9 +1,9 @@
-# Copy this file to run_backend.other-machine.ps1. Put machine-specific values in backend/.env.
-# Run while signed in as a Windows account with read/write access to FinApp.
+﻿# Copy this file to run_backend.other-machine.ps1. Put machine-specific values in backend/.env.
+# Requires PostgreSQL running locally (default database: fitapp).
 $env:PORT = '8081'
-$env:SQLSERVER_JDBC_URL = 'jdbc:sqlserver://localhost:1433;databaseName=FinApp;encrypt=true;trustServerCertificate=true;integratedSecurity=true'
-$env:SQLSERVER_DB_USER = ''
-$env:SQLSERVER_DB_PASSWORD = ''
+$env:POSTGRES_JDBC_URL = 'jdbc:postgresql://localhost:5432/fitapp'
+$env:POSTGRES_DB_USER = 'postgres'
+$env:POSTGRES_DB_PASSWORD = 'postgres'
 $env:SEED_ENABLED = 'false'
 $env:SEED_DATA_DIR = '../assets/data'
 $env:FIREBASE_CREDENTIALS_PATH = ''
@@ -14,7 +14,7 @@ $env:REMINDER_BODY = 'Dành vài phút tập luyện hôm nay nhé.'
 
 # Parse only backend settings. Legacy SUPABASE_* variables stay in .env for migration.
 $allowedSettings = @(
-    'PORT', 'SQLSERVER_JDBC_URL', 'SQLSERVER_DB_USER', 'SQLSERVER_DB_PASSWORD',
+    'PORT', 'POSTGRES_JDBC_URL', 'POSTGRES_DB_USER', 'POSTGRES_DB_PASSWORD',
     'SEED_ENABLED', 'SEED_DATA_DIR', 'FIREBASE_CREDENTIALS_PATH',
     'REMINDER_CRON', 'REMINDER_ZONE', 'REMINDER_TITLE', 'REMINDER_BODY'
 )
