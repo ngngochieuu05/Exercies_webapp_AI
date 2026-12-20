@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -124,11 +125,11 @@ class _EditProfileViewState extends State<EditProfileView> {
       if (mounted) setState(() => _avatar = dest);
     } catch (e) {
       debugPrint('Chọn ảnh đại diện thất bại: $e');
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.profAvatarFailed)));
+      if (mounted) AppPopup.show(context, l.profAvatarFailed);
     }
   }
 
-  void _snack(String msg) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  void _snack(String msg) => AppPopup.show(context, msg);
 
   Future<void> _save() async {
     final l = context.l10n;
@@ -335,7 +336,7 @@ class WeightProgressView extends StatelessWidget {
     c.dispose();
     if (ok != true) return;
     if (kg == null || kg < 20 || kg > 400) {
-      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.profErrWeight)));
+      if (context.mounted) AppPopup.show(context, l.profErrWeight);
       return;
     }
     await ProfileExtras.logWeight(kg);
@@ -567,7 +568,7 @@ class ContactView extends StatelessWidget {
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: value));
               if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.profCopied)));
+                AppPopup.show(context, l.profCopied);
               }
             },
           ),
@@ -633,7 +634,7 @@ class SettingsView extends StatelessWidget {
     );
     if (ok != true) return;
     await action();
-    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
+    if (context.mounted) AppPopup.show(context, done);
   }
 
   @override

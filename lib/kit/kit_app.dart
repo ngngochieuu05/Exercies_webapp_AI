@@ -7,6 +7,7 @@ import 'common/colo_extension.dart';
 import '../data/session.dart';
 import 'view/login/complete_profile_view.dart';
 import 'view/login/signup_view.dart';
+import 'view/personal_plan/personal_plan_view.dart';
 import 'view/main_tab/main_tab_view.dart';
 import 'view/on_boarding/started_view.dart';
 
@@ -65,6 +66,9 @@ class _KitAppState extends State<KitApp> with WidgetsBindingObserver {
           surfaceContainer: Colors.white,
         ),
         canvasColor: Colors.white,
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(foregroundColor: const Color(0xff4B5BB5)),
+        ),
         popupMenuTheme: PopupMenuThemeData(
           color: Colors.white,
           surfaceTintColor: Colors.transparent,
@@ -137,6 +141,7 @@ class AuthGate extends StatelessWidget {
           AppStage.intro => const StartedView(),
           AppStage.signedOut => const SignUpView(),
           AppStage.needsProfile => const CompleteProfileView(),
+          AppStage.needsPlan => const PersonalPlanView(onboarding: true),
           AppStage.ready => const MainTabView(),
         },
       );

@@ -1,7 +1,9 @@
 import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
 import 'package:exercies_app_vlm/kit/view/workout_tracker/workour_detail_view.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
+import 'package:exercies_app_vlm/data/api_service.dart';
 import 'package:exercies_app_vlm/data/exercise_repository.dart';
+import 'package:exercies_app_vlm/data/workout_log.dart';
 import 'package:exercies_app_vlm/data/workout_program.dart';
 import 'package:exercies_app_vlm/features/schedule/schedule_repository.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -13,6 +15,8 @@ import '../../common_widget/round_button.dart';
 import '../../common_widget/upcoming_workout_row.dart';
 import '../../common_widget/what_train_row.dart';
 import 'workout_schedule_view.dart';
+import 'video_library_view.dart';
+import 'video_exercise_list_view.dart';
 
 class WorkoutTrackerView extends StatefulWidget {
   const WorkoutTrackerView({super.key});
@@ -24,16 +28,36 @@ class WorkoutTrackerView extends StatefulWidget {
 class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
   final _repo = ScheduleRepository();
   List<ScheduleItem> _sched = [];
+  List<WorkoutLog> _logs = [];
 
   @override
   void initState() {
     super.initState();
+    ScheduleRepository.changed.addListener(_loadSched);
+    ApiService.workoutsChanged.addListener(_loadLogs);
     _loadSched();
+    _loadLogs();
+  }
+
+  @override
+  void dispose() {
+    ScheduleRepository.changed.removeListener(_loadSched);
+    ApiService.workoutsChanged.removeListener(_loadLogs);
+    super.dispose();
   }
 
   Future<void> _loadSched() async {
     final l = await _repo.all();
     if (mounted) setState(() => _sched = l);
+  }
+
+  Future<void> _loadLogs() async {
+    try {
+      final logs = await ApiService.getWorkouts();
+      if (mounted) setState(() => _logs = logs);
+    } catch (_) {
+      // Keep the last known chart data if the backend is temporarily unavailable.
+    }
   }
 
   Future<void> _openSchedule() async {
@@ -49,16 +73,25 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
         .toList();
   }
 
-  /// % lịch đã xong theo từng ngày tuần này (CN..T7 -> x = 1..7); ngày không có lịch = 0.
+  /// Tiến độ lịch tập theo ngày; buổi tập đã lưu cũng tính là hoàn thành.
+  /// Ngày không có lịch nhưng có buổi tập được ghi nhận là 100%.
   List<FlSpot> get _weekSpots {
     final now = DateTime.now();
     final sun = DateTime(now.year, now.month, now.day - now.weekday % 7);
     return [
       for (var i = 0; i < 7; i++)
         () {
-          final day = [for (final s in _sched) if (sameDay(s.at, sun.add(Duration(days: i)))) s];
-          final done = day.where((s) => s.done).length;
-          return FlSpot(i + 1.0, day.isEmpty ? 0 : done * 100 / day.length);
+          final date = sun.add(Duration(days: i));
+          final planned = [for (final s in _sched) if (sameDay(s.at, date)) s];
+          final completedIds = {
+            for (final log in _logs)
+              if (log.completedAt != null && sameDay(log.completedAt!, date)) log.exerciseId,
+          };
+          final done = planned.where((s) => s.done || completedIds.contains(s.exerciseId)).length;
+          final progress = planned.isEmpty
+              ? (completedIds.isEmpty ? 0.0 : 100.0)
+              : done * 100.0 / planned.length;
+          return FlSpot(i + 1.0, progress);
         }(),
     ];
   }
@@ -255,7 +288,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                               '${lineBarSpot.y.round()}%',
                               const TextStyle(
                                 color: Colors.white,
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
                             );
@@ -413,6 +446,27 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
                       ),
                     ],
                   ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => const VideoExerciseListView())),
+                          icon: const Icon(Icons.play_circle_outline),
+                          label: Text(Localizations.localeOf(context).languageCode == 'vi'
+                              ? 'Bài tập có video' : 'Exercises with videos'),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.push(context,
+                            MaterialPageRoute(builder: (_) => const VideoLibraryView())),
+                          child: Text(Localizations.localeOf(context).languageCode == 'vi'
+                              ? 'Thư viện video' : 'Video library'),
+                        ),
+                      ],
+                    ),
+                  ),
                   _programList(),
                   SizedBox(
                     height: media.width * 0.1,
@@ -438,7 +492,7 @@ class _WorkoutTrackerViewState extends State<WorkoutTrackerView> {
       ];
 
   LineChartBarData get lineChartBarData1_1 => LineChartBarData(
-        isCurved: true,
+        isCurved: false,
         color: TColor.white,
         barWidth: 4,
         isStrokeCapRound: true,

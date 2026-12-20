@@ -25,6 +25,64 @@ class _LoginViewState extends State<LoginView> {
     super.dispose();
   }
 
+  Future<bool> _resetPassword(String oldPassword) async {
+    final l = context.l10n;
+    String t(String vi, String en) => appLang == 'vi' ? vi : en;
+    final next = TextEditingController(), confirm = TextEditingController();
+    String? error;
+    bool saving = false;
+    try {
+      return await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (dialogContext, update) => AlertDialog(
+            title: Text(t('Đặt mật khẩu mới', 'Set a new password')),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(t('Tài khoản đã được chuyển. Hãy đặt mật khẩu mới để tiếp tục.', 'Your account was moved. Enter a new password to continue.')),
+                TextField(controller: next, obscureText: true,
+                    decoration: InputDecoration(labelText: t('Mật khẩu mới', 'New password'))),
+                TextField(controller: confirm, obscureText: true,
+                    decoration: InputDecoration(labelText: t('Nhập lại mật khẩu mới', 'Confirm new password'))),
+                if (error != null) Text(error!, style: const TextStyle(color: Colors.red)),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: saving ? null : () => Navigator.pop(dialogContext, false),
+                child: Text(t('Hủy', 'Cancel')),
+              ),
+              TextButton(
+                onPressed: saving ? null : () async {
+                  if (next.text.length < 8 || next.text != confirm.text) {
+                    update(() => error = t('Hai mật khẩu phải khớp và có ít nhất 8 ký tự.', 'Passwords must match and contain at least 8 characters.'));
+                    return;
+                  }
+                  update(() { saving = true; error = null; });
+                  try {
+                    await Session.changePassword(oldPassword, next.text);
+                    if (dialogContext.mounted) Navigator.pop(dialogContext, true);
+                  } catch (e) {
+                    if (dialogContext.mounted) update(() {
+                      saving = false;
+                      error = authErrorText(l, e);
+                    });
+                  }
+                },
+                child: Text(t('Lưu mật khẩu', 'Save password')),
+              ),
+            ],
+          ),
+        ),
+      ) ?? false;
+    } finally {
+      next.dispose();
+      confirm.dispose();
+    }
+  }
+
   Future<void> _login() async {
     final l = context.l10n;
     if (_email.text.trim().isEmpty || _pass.text.isEmpty) return showSnack(context, l.authFillAll);
@@ -32,6 +90,12 @@ class _LoginViewState extends State<LoginView> {
     setState(() => _busy = true);
     try {
       await Session.signIn(_email.text.trim(), _pass.text);
+      if (Session.resetRequired) {
+        if (!mounted || !await _resetPassword(_pass.text)) {
+          await Session.signOut();
+          return;
+        }
+      }
       if (mounted) goRoot(context); // AuthGate: thiếu hồ sơ -> nhập số đo, đủ rồi -> trang chủ
     } on AuthException2 catch (e) {
       if (mounted) showSnack(context, authErrorText(l, e));

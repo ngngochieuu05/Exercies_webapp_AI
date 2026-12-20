@@ -39,7 +39,7 @@ class LatestActivityRow extends StatelessWidget {
                  wObj["time"].toString(),
                   style: TextStyle(
                       color: TColor.gray,
-                      fontSize: 10,),
+                      fontSize: 12,),
                 ),
 
                

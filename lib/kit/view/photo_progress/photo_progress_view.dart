@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'dart:io';
 
 import 'package:exercies_app_vlm/core/locale_mode.dart';
@@ -71,7 +72,7 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
     });
   }
 
-  void _snack(String msg) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  void _snack(String msg) => AppPopup.show(context, msg);
 
   Future<void> _capture() async {
     final l = context.l10n;
@@ -202,8 +203,12 @@ class _PhotoProgressViewState extends State<PhotoProgressView> {
                 margin: const EdgeInsets.symmetric(horizontal: 20),
                 padding: const EdgeInsets.all(15),
                 decoration: BoxDecoration(color: TColor.primaryColor2.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(15)),
-                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(l.kitPhotoCompareMy, style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500)),
+                child: Row(children: [
+                  Expanded(
+                    child: Text(l.kitPhotoCompareMy,
+                        style: TextStyle(color: TColor.black, fontSize: 14, fontWeight: FontWeight.w500)),
+                  ),
+                  const SizedBox(width: 8),
                   SizedBox(
                     width: 100,
                     height: 25,
@@ -332,7 +337,7 @@ class _CaptureSheetState extends State<_CaptureSheet> {
       err = l.ppInvalidBodyFat;
     }
     if (err != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+      AppPopup.show(context, err);
       return;
     }
     Navigator.pop(context, _CaptureResult(_angle, w, h, bf));
@@ -402,7 +407,6 @@ class PhotoDetailView extends StatelessWidget {
   Future<void> _delete(BuildContext context) async {
     final l = context.l10n;
     final nav = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
@@ -417,11 +421,12 @@ class PhotoDetailView extends StatelessWidget {
     if (ok != true) return;
     try {
       await ProgressPhotoStore.delete(photo.id);
+      if (!context.mounted) return;
+      AppPopup.show(context, l.ppDeleted);
       nav.pop();
-      messenger.showSnackBar(SnackBar(content: Text(l.ppDeleted)));
     } catch (e) {
       debugPrint('Xóa ảnh thất bại: $e');
-      messenger.showSnackBar(SnackBar(content: Text(l.ppDeleteFailed)));
+      AppPopup.show(context, l.ppDeleteFailed);
     }
   }
 

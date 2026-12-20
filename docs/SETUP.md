@@ -1,39 +1,19 @@
-# Huong dan cai dat
+# Cài đặt dự án
 
-## 1. Supabase
-Xem `supabase/README.md`: tao project, chay `migrations/0001_init.sql`, import `seed_*.sql`, lay Session pooler connection string.
+Thứ tự lệnh chạy hằng ngày nằm ở [README gốc](../README.md). Tài liệu này ghi các cấu hình cần làm khi cài trên máy Windows mới.
 
-## 2. Firebase
-1. https://console.firebase.google.com -> Add project.
-2. Project settings -> Cloud Messaging: dam bao Firebase Cloud Messaging API (V1) da bat.
-3. Them app Android (package name trong `android/app/build.gradle.kts`), tai `google-services.json` dat vao `android/app/`.
-4. Cai FlutterFire CLI va chay trong thu muc goc: `dart pub global activate flutterfire_cli` roi `flutterfire configure` (sinh `lib/firebase_options.dart`).
-5. Backend: Project settings -> Service accounts -> Generate new private key -> luu thanh `secrets/firebase-service-account.json` (khong commit).
+## SQL Server
 
-## 3. Bien moi truong backend
-Sao chep `.env.example` thanh `.env` va dien gia tri:
+Cài SQL Server Express Database Engine, bật TCP/IP cổng 1433, tạo database `FinApp` rồi áp [schema.sql](../sqlserver/schema.sql). Xem [hướng dẫn từng bước](../sqlserver/SETUP_OTHER_WINDOWS_PC.md). Backend Java hiện dùng Windows Authentication; tài khoản chạy Java cần quyền đọc/ghi `FinApp`. LocalDB `(localdb)\MSSQLLocalDB` không dùng được với cấu hình JDBC này.
 
-| Bien | Y nghia |
-|---|---|
-| SUPABASE_DB_URL | JDBC URL Session pooler |
-| SUPABASE_DB_USER | `postgres.<project-ref>` |
-| SUPABASE_DB_PASSWORD | mat khau database |
-| SUPABASE_URL | `https://<project-ref>.supabase.co` - backend xac thuc access token Supabase Auth qua JWKS (`/auth/v1/.well-known/jwks.json`) |
-| SUPABASE_JWT_SECRET | (tuy chon) JWT secret cu (HS256) cho project Supabase dung legacy key |
-| FIREBASE_CREDENTIALS_PATH | duong dan service account JSON |
-| PORT | 8080 |
+Sao chép `backend/.env.example` thành `backend/.env`, kiểm tra `SQLSERVER_JDBC_URL`, `PORT` và `SEED_ENABLED`. File `.env` không được commit. Nếu cần giữ dữ liệu Supabase cũ, làm theo [hướng dẫn chuyển dữ liệu](../sqlserver/README.md) trước khi ngừng project cũ.
 
-## 4. Chay
-- Backend: vao `backend/`, nap bien moi truong, dung Maven Wrapper (JDK 17, khong can cai Maven): `.\mvnw.cmd spring-boot:run` (Windows) hoac `./mvnw spring-boot:run`. Build jar: `.\mvnw.cmd package`. Chi tiet xem `backend/README.md`.
-- App: `flutter pub get` roi `flutter run`. Emulator Android goi backend qua `http://10.0.2.2:8080`; may that dung IP LAN cua may chay backend.
+## Backend và Flutter
 
-## 5. Assets trong app
-`pubspec.yaml` can khai bao `assets/data/` va `assets/models/` (do model YOLOv8n-pose ONNX va exercises.json).
+Từ thư mục gốc, chạy `.\run.bat` để nạp `backend/.env` rồi mở Spring Boot. Kiểm tra `http://localhost:<PORT>/exercises?page=1&limit=3`. HTTP 503 thường báo SQL Server chưa kết nối được.
 
-## Đa ngôn ngữ (vi / en)
+Sau khi `flutter pub get`, chạy `.\run_app.emulator.ps1` cho máy ảo hoặc `.\run_app.phone.ps1` cho điện thoại cắm USB. Các script tự tìm cổng API và truyền `API_BASE_URL` cho Flutter. Điện thoại USB dùng `adb reverse`, không cần chung Wi-Fi. Nếu dùng LAN, truyền `-HostIp <IP LAN máy backend>`. Chạy lại script khi backend đổi cổng hoặc cắm lại USB.
 
-- Chuỗi giao diện nằm trong `lib/l10n/app_en.arb` (mẫu) và `app_vi.arb`; sau khi sửa chạy `flutter gen-l10n` (sinh `lib/l10n/app_localizations*.dart`). Dùng trong code: `context.l10n.tenKhoa` (extension ở `lib/core/locale_mode.dart`). Chuỗi có tham số dùng placeholder ICU, số nhiều dùng `{n, plural, =1{...} other{...}}`.
-- Thêm chuỗi mới: thêm khóa camelCase vào CẢ HAI file arb (kèm `@khoa` có `placeholders` ở file en nếu có tham số).
-- Thêm ngôn ngữ mới: tạo `app_<ma>.arb` (vd `app_fr.arb`); nó tự vào `supportedLocales`. Cần thêm tùy chọn trong `LanguageButton` (`lib/ui/settings_buttons.dart`) và nhánh trong `appLang` (`lib/core/locale_mode.dart`, hiện chỉ vi/en), cùng các trường `*_<ma>` cho dữ liệu bài tập/luật pose nếu muốn.
-- Dùng AI dịch cho phần mới thêm (tùy chọn): `dart pub global activate arb_translate`, rồi `arb_translate` (cần khóa API Gemini/OpenAI, theo hướng dẫn của gói) — nó chỉ điền các khóa còn thiếu trong file arb đích; nên đọc lại bản dịch.
-- Dữ liệu luật pose: `steps_en`/`tips_en`/`message_en`/`label_en` trong `assets/data/pose_rules.json`; sau khi sửa chạy `python -I tools/validate_rules.py` và `python -I tools/gen_rules_seed.py`.
+## Firebase (tùy chọn)
+
+Để bật thông báo đẩy, đặt `google-services.json` vào `android/app/` và cấu hình `FIREBASE_CREDENTIALS_PATH` cho backend. Không có service account, app vẫn chạy nhưng endpoint push trả 503. Không commit các file khóa.

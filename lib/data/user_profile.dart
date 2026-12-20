@@ -121,6 +121,7 @@ class ProfileStore {
     profile.value = p;
     if (uid == null) return;
     await _writeLocal(uid, p);
+    if (uid.startsWith('guest-')) return;
     // Sao lưu chạy nền: không bắt UI chờ mạng (server chậm/tắt vẫn dùng được bản cục bộ).
     ApiService.putProfile(p.toJson()).catchError((Object e) {
       debugPrint('Sao lưu hồ sơ lên server thất bại (giữ bản cục bộ): $e');

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 
@@ -11,6 +12,8 @@ import 'session.dart';
 import 'workout_log.dart';
 
 class ApiService {
+  static final workoutsChanged = ValueNotifier<int>(0);
+
   /// Header chung; có token Supabase thì gửi kèm để backend lấy user id từ token.
   static Map<String, String> get _h {
     final t = Session.accessToken;
@@ -66,8 +69,10 @@ class ApiService {
   static Future<void> registerDevice(String token) =>
       _post('/devices/register', {'fcm_token': token, 'platform': 'android', 'user_id': Session.userId});
 
-  static Future<void> postWorkout(String exerciseId, {int reps = 12, int sets = 3, int durationSec = 0}) =>
-      _post('/workouts', {'user_id': _uid, 'exercise_id': exerciseId, 'reps': reps, 'sets': sets, 'duration_sec': durationSec});
+  static Future<void> postWorkout(String exerciseId, {int reps = 12, int sets = 3, int durationSec = 0}) async {
+    await _post('/workouts', {'user_id': _uid, 'exercise_id': exerciseId, 'reps': reps, 'sets': sets, 'duration_sec': durationSec});
+    workoutsChanged.value++;
+  }
 
   /// Lịch sử tập của một user_id (backend bắt buộc tham số này).
   static Future<List<WorkoutLog>> getWorkouts() async => [

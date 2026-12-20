@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
+import 'backend_data.dart';
 import 'session.dart';
 
 class Food {
@@ -27,8 +27,8 @@ class Food {
 class FoodRepository {
   static final foods = ValueNotifier<List<Food>>([]);
   static Future<void> load() async {
-    if (!Session.configured) throw StateError('Supabase is not configured');
-    final rows = await Supabase.instance.client.from('foods').select().order('id');
-    foods.value = rows.map(Food.fromJson).toList();
+    if (!Session.configured) throw StateError('Backend is not configured');
+    final rows = await BackendData.list('/data/foods');
+    foods.value = [for (final row in rows) Food.fromJson(Map<String, dynamic>.from(row as Map))];
   }
 }

@@ -14,7 +14,9 @@ Future<void> main() async {
   await loadLocaleMode();
   await Session.init(); // nạp phiên đăng nhập + hồ sơ của user hiện tại
   runApp(const FitApp());
-  PushService.init(); // không chặn khởi động; tự bỏ qua nếu chưa cấu hình Firebase
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    PushService.init(); // khởi tạo thông báo sau khung hình đầu tiên
+  });
 }
 
 class FitApp extends StatelessWidget {

@@ -1,3 +1,4 @@
+import '../../common/app_popup.dart';
 import 'package:calendar_agenda/calendar_agenda.dart';
 import 'package:exercies_app_vlm/kit/view/sleep_tracker/sleep_add_alarm_view.dart';
 
@@ -48,7 +49,7 @@ Future<void> _setEnabled(BuildContext context, SleepAlarm a, bool on) async {
     await SleepStore.saveAlarm(n);
     if (context.mounted) await syncSleepReminders(context, n);
   } catch (_) {
-    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Không cập nhật được lịch ngủ. Vui lòng thử lại.')));
+    if (context.mounted) AppPopup.show(context, 'Không cập nhật được lịch ngủ. Vui lòng thử lại.');
   }
 }
 
@@ -69,7 +70,7 @@ Future<void> _delete(BuildContext context, SleepAlarm a) async {
     await SleepStore.removeAlarm(a.id);
     if (context.mounted) await syncSleepReminders(context, a.copyWith(enabled: false));
   } catch (_) {
-    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Không xóa được lịch ngủ. Vui lòng thử lại.')));
+    if (context.mounted) AppPopup.show(context, 'Không xóa được lịch ngủ. Vui lòng thử lại.');
   }
 }
 

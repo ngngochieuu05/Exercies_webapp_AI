@@ -4,7 +4,7 @@ class Exercise {
   final String id, name, category, bodyPart, equipment, muscleGroup, target;
   final Map<String, String> instructions;
   final List<String> secondaryMuscles;
-  final String? image, gifUrl;
+  final String? image, gifUrl, mediaId;
   final String? nameVi, categoryVi, bodyPartVi, equipmentVi, targetVi, muscleGroupVi;
   final List<String> secondaryMusclesVi;
 
@@ -21,6 +21,17 @@ class Exercise {
   /// Hướng dẫn dạng đoạn văn theo ngôn ngữ hiện tại.
   String? get displayInstructions => appLang == 'vi' ? instructions['vi'] ?? instructions['en'] : instructions['en'];
 
+  /// Prefer a supplied GIF URL; the bundled catalog keeps only ExerciseDB media IDs.
+  Uri? get animationUrl {
+    final supplied = Uri.tryParse(gifUrl ?? '');
+    if (supplied != null && supplied.scheme == 'https' && supplied.host.isNotEmpty) {
+      return supplied;
+    }
+    final id = mediaId;
+    if (id == null || !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(id)) return null;
+    return Uri.https('static.exercisedb.dev', '/media/$id.gif');
+  }
+
   Exercise.fromJson(Map<String, dynamic> j)
       : id = '${j['id'] ?? ''}',
         name = j['name'] ?? '',
@@ -35,6 +46,7 @@ class Exercise {
         secondaryMuscles = [for (final s in (j['secondary_muscles'] as List?) ?? []) '$s'],
         image = j['image'],
         gifUrl = j['gif_url'],
+        mediaId = j['media_id'],
         nameVi = j['name_vi'],
         categoryVi = j['category_vi'],
         bodyPartVi = j['body_part_vi'],
