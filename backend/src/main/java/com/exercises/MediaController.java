@@ -33,21 +33,21 @@ public class MediaController {
     public void saveAvatar(@RequestHeader("Authorization") String bearer,@RequestBody byte[] bytes) {
         size(bytes);
         String user=uid(bearer);
-        int n=jdbc.update("UPDATE user_settings SET avatar_bytes=?,updated_at=SYSUTCDATETIME() WHERE user_id=?",bytes,user);
+        int n=jdbc.update("UPDATE user_settings SET avatar_bytes=?,updated_at=(NOW() AT TIME ZONE 'UTC') WHERE user_id=?",bytes,user);
         if(n==0) jdbc.update("INSERT INTO user_settings(user_id,avatar_bytes) VALUES (?,?)",user,bytes);
     }
     @DeleteMapping("/avatar")
     public void deleteAvatar(@RequestHeader("Authorization") String bearer) {
-        jdbc.update("UPDATE user_settings SET avatar_bytes=NULL,updated_at=SYSUTCDATETIME() WHERE user_id=?",uid(bearer));
+        jdbc.update("UPDATE user_settings SET avatar_bytes=NULL,updated_at=(NOW() AT TIME ZONE 'UTC') WHERE user_id=?",uid(bearer));
     }
 
     public record Photo(String id,String taken_at,String angle,Double weight_kg,
                         Double height_cm,Double bmi,Double body_fat_pct) {}
     @GetMapping("/progress-photos")
     public List<Map<String,Object>> photos(@RequestHeader("Authorization") String bearer) {
-        return jdbc.queryForList("SELECT id,CONCAT(CONVERT(varchar(33),taken_at,126),'Z') AS taken_at,angle,"
-                +"weight_kg,height_cm,bmi,body_fat_pct,CASE WHEN photo_bytes IS NULL THEN CAST(0 AS bit)"
-                +" ELSE CAST(1 AS bit) END AS has_image FROM progress_photos WHERE user_id=? ORDER BY taken_at DESC",uid(bearer));
+        return jdbc.queryForList("SELECT id,TO_CHAR(taken_at, 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS taken_at,angle,"
+                +"weight_kg,height_cm,bmi,body_fat_pct,(photo_bytes IS NOT NULL) AS has_image "
+                +"FROM progress_photos WHERE user_id=? ORDER BY taken_at DESC",uid(bearer));
     }
     @PutMapping("/progress-photos/{id}")
     @Transactional

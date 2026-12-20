@@ -16,6 +16,7 @@ import '../../../data/user_profile.dart';
 import '../../../features/notifications/push_service.dart';
 import '../home/activity_tracker_view.dart';
 import 'profile_pages.dart';
+import '../admin/admin_area_view.dart';
 
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key});
@@ -308,6 +309,19 @@ class _ProfileViewState extends State<ProfileView> {
                 height: 25,
               ),
               _goalCard(),
+              if (Session.isAdmin) ...[
+                const SizedBox(height: 14),
+                Container(
+                  decoration: BoxDecoration(color: TColor.card, borderRadius: BorderRadius.circular(15)),
+                  child: ListTile(
+                    leading: Icon(Icons.admin_panel_settings, color: TColor.primaryColor1),
+                    title: Text('Admin workspace', style: TextStyle(color: TColor.black, fontWeight: FontWeight.w600)),
+                    subtitle: Text('Quản lý và tùy chỉnh khu vực quản trị', style: TextStyle(color: TColor.gray, fontSize: 12)),
+                    trailing: Icon(Icons.chevron_right, color: TColor.gray),
+                    onTap: () => _go(const AdminAreaView()),
+                  ),
+                ),
+              ],
               const SizedBox(
                 height: 25,
               ),

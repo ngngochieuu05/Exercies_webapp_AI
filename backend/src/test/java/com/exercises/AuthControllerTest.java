@@ -37,7 +37,7 @@ class AuthControllerTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.reset_required").value(false))
             .andExpect(jsonPath("$.access_token").isNotEmpty());
-        verify(jdbc).update(contains("reset_required=0"),any(),eq("old-user-id"));
+        verify(jdbc).update(contains("reset_required=FALSE"),any(),eq("old-user-id"));
         verify(jdbc).update(contains("DELETE FROM app_sessions"),eq("old-user-id"));
     }
 }

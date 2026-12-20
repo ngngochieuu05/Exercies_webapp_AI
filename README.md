@@ -1,97 +1,151 @@
 # FitAPP
 
-Ứng dụng Flutter tập luyện và theo dõi sức khỏe. Model YOLOv8n-pose (ONNX) chạy trên thiết bị để đếm rep và nhắc sửa động tác. Backend Java Spring Boot lưu tài khoản và dữ liệu trong Microsoft SQL Server. Firebase Cloud Messaging dùng cho thông báo đẩy khi đã cấu hình.
+FitAPP là ứng dụng Flutter theo dõi luyện tập và sức khỏe. App gồm nhật ký tập, bài tập, kế hoạch cá nhân, bữa ăn, giấc ngủ, số đo cơ thể và ảnh tiến độ. Model pose ONNX chạy trực tiếp trên thiết bị. Backend Spring Boot cung cấp API và lưu dữ liệu trong PostgreSQL.
 
-## Cấu trúc
+## Thành phần
 
-| Thư mục | Nội dung |
-|---|---|
-| `lib/` | Giao diện Flutter, logic, API client và bản dịch |
-| `assets/data/` | Danh mục bài tập, luật pose, thực phẩm và ảnh món ăn |
-| `assets/models/` | Model ONNX chạy trên thiết bị |
-| `backend/` | Java Spring Boot API |
-| `sqlserver/` | Schema và hướng dẫn cài SQL Server |
-| `supabase/` | Migration/seed hệ cũ để đối chiếu khi chuyển dữ liệu |
-| `test/` | Test Flutter |
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `lib/` | Giao diện Flutter, quản lý phiên, dữ liệu và API client |
+| `assets/` | Model ONNX, danh mục bài tập, quy tắc pose, thực phẩm và ảnh |
+| `backend/` | Java 17, Spring Boot API |
+| `postgres/` | Schema, migration PostgreSQL và seed dữ liệu demo |
+| `android/`, `ios/` | Cấu hình ứng dụng di động |
+| `docs/` | Ghi công và ghi chú dự án |
 
-## Chạy trên Windows
+## Yêu cầu
 
-Chạy các lệnh PowerShell sau từ **thư mục gốc dự án**. Cần Flutter, Android SDK và JDK 17; điện thoại USB phải bật USB debugging. Với máy mới, làm [hướng dẫn cài SQL Server](sqlserver/SETUP_OTHER_WINDOWS_PC.md) trước: cài SQL Server Express Database Engine, bật TCP/IP cổng 1433, tạo database `FinApp` và chạy [schema.sql](sqlserver/schema.sql). `(localdb)\MSSQLLocalDB` không dùng được với cấu hình JDBC hiện tại.
+- Flutter SDK và Android SDK (để chạy Android).
+- JDK 17; backend dùng Maven Wrapper đi kèm.
+- PostgreSQL 18, mặc định nghe ở `localhost:5432`.
+- ADB và cáp USB nếu chạy trên điện thoại Android.
 
-### 1. Cấu hình backend
+## Cài đặt lần đầu
 
-Nếu chưa có `backend/.env`, sao chép mẫu rồi kiểm tra `SQLSERVER_JDBC_URL` và `PORT`:
+### 1. Tạo database PostgreSQL
 
-```powershell
-Copy-Item .\backend\.env.example .\backend\.env
+Tạo database `fitapp`, sau đó áp schema từ thư mục gốc dự án:
+
+```bash
+createdb -U postgres fitapp
+psql -U postgres -d fitapp -f postgres/schema.sql
 ```
 
-Mẫu dùng Windows Authentication của tài khoản chạy backend, database `FinApp`, cổng API 8081. Chỉ sửa `backend/.env` trên máy của anh; file này không được commit. Xem thêm [backend/README.md](backend/README.md).
+Nếu database đã tồn tại từ phiên bản cũ, chạy migration role:
 
-Nếu database vừa tạo và chưa có danh mục, đặt `SEED_ENABLED=true` trong `backend/.env`, chạy backend **một lần**, sau đó đổi lại `false` và chạy lại. Seeder bổ sung bài tập, luật pose và thực phẩm còn thiếu; dữ liệu người dùng cũ cần chuyển riêng theo [hướng dẫn migration](sqlserver/README.md).
+```bash
+psql -U postgres -d fitapp -f postgres/migrations/002_app_user_roles.sql
+```
 
-### 2. Khởi động backend
+### 2. Cấu hình backend
 
-Mở cửa sổ PowerShell thứ nhất:
+Tạo file môi trường riêng từ mẫu và chỉnh thông tin kết nối PostgreSQL:
 
-```powershell
+```bash
+cp backend/.env.example backend/.env
+```
+
+Các biến chính:
+
+- `POSTGRES_JDBC_URL`: mặc định `jdbc:postgresql://localhost:5432/fitapp`.
+- `POSTGRES_DB_USER`, `POSTGRES_DB_PASSWORD`: tài khoản PostgreSQL.
+- `PORT`: cổng API, mặc định `8081`.
+- `SEED_ENABLED`: bật nạp catalog bài tập/thực phẩm khi khởi tạo database mới.
+- `FIREBASE_CREDENTIALS_PATH`: đường dẫn JSON service account nếu cần gửi push notification.
+
+`backend/.env` chứa cấu hình riêng của máy và không được commit. Nếu cần nạp catalog ban đầu, đặt `SEED_ENABLED=true`, khởi động backend một lần, rồi đổi lại `false`.
+
+### 3. Khởi động backend
+
+Chạy từ thư mục gốc:
+
+```bash
+# macOS / Linux
+./run.sh
+
+# Windows
 .\run.bat
 ```
 
-Giữ cửa sổ này mở. Script đọc `backend/.env` và chạy Spring Boot. Mở PowerShell thứ hai để kiểm tra, thay 8081 nếu `PORT` khác:
+Kiểm tra API từ terminal khác:
 
-```powershell
-Invoke-RestMethod 'http://localhost:8081/exercises?page=1&limit=3'
+```bash
+curl "http://localhost:8081/exercises?page=1&limit=3"
 ```
 
-HTTP 200 với `total: 0` nghĩa là API kết nối được nhưng danh mục chưa được nạp. HTTP 503 thường là backend chưa kết nối được SQL Server; kiểm tra dịch vụ SQL, TCP 1433, tên database và quyền Windows của tài khoản chạy Java.
+Nếu không kết nối được, kiểm tra PostgreSQL, tên database, thông tin trong `backend/.env` và cổng `8081`.
 
-### 3. Chuẩn bị Flutter
+### 4. Cài dependency Flutter
 
-```powershell
-& 'C:\flutter\bin\flutter.bat' pub get
-& 'C:\flutter\bin\flutter.bat' devices
+```bash
+flutter pub get
+flutter devices
 ```
 
-Nếu Flutter nằm trong `PATH`, có thể dùng `flutter` thay cho đường dẫn trên. Các script chạy app đọc `app_config.json` hoặc `app_config.phone.json` nếu có, nhưng **tự đặt `API_BASE_URL`** theo backend vừa tìm được. Các file cấu hình riêng này không được commit. Có thể sao chép [app_config.example.json](app_config.example.json) nếu cần thêm cấu hình Flutter.
+## Chạy ứng dụng
 
-### 4. Chạy trên máy ảo Android
+### Android Emulator
 
-Mở máy ảo, sau đó ở PowerShell thứ hai chạy:
+Mở emulator rồi chạy:
 
-```powershell
-.\run_app.emulator.ps1
+```bash
+flutter run -d emulator-5554 --dart-define=API_BASE_URL=http://10.0.2.2:8081
 ```
 
-Script tự chọn máy ảo, tìm cổng của backend đang trả dữ liệu hợp lệ và truyền địa chỉ `10.0.2.2:<cổng>` cho Flutter. Nếu có nhiều máy ảo, chỉ rõ ID từ `flutter devices`:
+Thay `emulator-5554` bằng ID hiện trong `flutter devices`.
 
-```powershell
-.\run_app.emulator.ps1 -DeviceId emulator-5554
+### Điện thoại Android qua USB
+
+Bật **Developer options** và **USB debugging**, cắm điện thoại, chấp nhận hộp thoại cho phép debugging rồi chạy:
+
+```bash
+adb devices
+adb reverse tcp:8081 tcp:8081
+flutter run -d <device-id> --dart-define=API_BASE_URL=http://127.0.0.1:8081
 ```
 
-### 5. Chạy trên điện thoại thật
+Thay `<device-id>` bằng ID từ `adb devices` hoặc `flutter devices`. Với Windows, có thể dùng `run_app.phone.ps1`; emulator có script `run_app.emulator.ps1`. Chạy backend trước khi mở app.
 
-Cắm USB, chấp nhận hộp thoại USB debugging trên điện thoại, rồi chạy:
+### Build APK debug
 
-```powershell
-.\run_app.phone.ps1
+```bash
+flutter build apk --debug --dart-define=API_BASE_URL=http://127.0.0.1:8081
 ```
 
-Script tự chọn điện thoại Android, dò cổng backend, thiết lập `adb reverse` và cho app gọi `127.0.0.1:<cổng>` qua USB. **Không cần chung Wi-Fi** khi dùng cách này. Nếu có nhiều điện thoại, thêm `-DeviceId <id>`.
+APK nằm tại `build/app/outputs/flutter-apk/app-debug.apk`.
 
-Nếu không dùng USB, điện thoại và máy chạy backend cần cùng mạng; chỉ rõ IP LAN của máy backend:
+## Tài khoản và role
 
-```powershell
-.\run_app.phone.ps1 -HostIp 192.168.1.10
+Backend lưu role `ADMIN` hoặc `USER` trong `app_users`. Đăng ký qua app luôn tạo tài khoản `USER`; không thể tự chọn `ADMIN` trong request đăng ký. Admin dùng đầy đủ giao diện user và có mục **Admin workspace** trong tab **Hồ sơ** để mở khu vực quản trị riêng.
+
+Có thể tạo user bằng luồng đăng ký trong app. Để cấp quyền admin cho tài khoản đáng tin cậy, cập nhật role trực tiếp trong PostgreSQL:
+
+```sql
+UPDATE app_users SET role = 'ADMIN' WHERE email = 'admin@example.com';
 ```
 
-Chế độ LAN có thể cần cho phép cổng API qua Windows Firewall. Các script **dò cổng khi khởi động app**; khi đổi cổng backend hoặc cắm lại USB, chạy lại script tương ứng để cập nhật kết nối.
+Sau khi đổi role, đăng xuất rồi đăng nhập lại trong app để tải role mới. Không lưu mật khẩu hoặc file cấu hình riêng trong Git.
 
-## Kiểm tra và ghi chú
+### Dữ liệu demo cho user cục bộ
 
-```powershell
-& 'C:\flutter\bin\flutter.bat' test
-& 'C:\flutter\bin\flutter.bat' analyze
+Sau khi đã tạo tài khoản `user@fitapp.local` và có hồ sơ, có thể nạp dữ liệu màn hình mẫu:
+
+```bash
+psql -U postgres -d fitapp -f postgres/seed_demo_user.sql
 ```
 
-Ảnh minh họa của 10 thực phẩm danh mục được đóng gói trong app và hiển thị offline; xem [nguồn ảnh](docs/FOOD_IMAGE_CREDITS.md). GIF bài tập lấy từ URL/ID media tương ứng và cần Internet. Giao diện trong `lib/kit/` dựa trên repo mẫu; xem [ghi công UI](docs/UI_CREDITS.md). [Nhật ký công việc](docs/WORK_LOG.md) ghi các mốc đã làm và giới hạn hiện tại.
+Script có thể chạy lại mà không nhân đôi các bản ghi mẫu. Script không tạo ảnh tiến độ hoặc token thiết bị giả.
+
+## Kiểm tra và ghi công
+
+```bash
+flutter analyze
+flutter test
+```
+
+```bash
+cd backend
+./mvnw test
+```
+
+Ảnh thực phẩm xem [docs/FOOD_IMAGE_CREDITS.md](docs/FOOD_IMAGE_CREDITS.md); ghi công giao diện xem [docs/UI_CREDITS.md](docs/UI_CREDITS.md).
