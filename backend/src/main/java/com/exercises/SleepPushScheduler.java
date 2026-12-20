@@ -40,7 +40,7 @@ public class SleepPushScheduler {
                 SELECT a.*,d.id AS device_id,d.fcm_token FROM sleep_alarms a
                 JOIN device_tokens d ON d.user_id=a.user_id
                 LEFT JOIN user_profiles p ON p.user_id=a.user_id
-                WHERE a.enabled=1 AND COALESCE(p.notifications_enabled,1)=1
+                WHERE a.enabled=TRUE AND COALESCE(p.notifications_enabled,TRUE)=TRUE
                 """);
             for (var r : rows) {
                 var offset = ZoneOffset.ofTotalSeconds(((Number)r.get("utc_offset_min")).intValue()*60);

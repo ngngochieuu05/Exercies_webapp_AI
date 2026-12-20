@@ -44,7 +44,7 @@ public class UserDataController {
                        Integer carbs, Boolean remind, Boolean completed) {}
     @GetMapping("/meals")
     public List<Map<String,Object>> meals(@RequestHeader("Authorization") String bearer) {
-        return jdbc.queryForList("SELECT id,food_id,grams,name,image,slot,CONCAT(CONVERT(varchar(33),at,126),'Z') AS at,"
+        return jdbc.queryForList("SELECT id,food_id,grams,name,image,slot,TO_CHAR(at, 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS at,"
                 + "kcal,protein,fat,carbs,remind,completed FROM meal_entries WHERE user_id=? ORDER BY at", uid(bearer));
     }
     @PutMapping("/meals/{id}")
@@ -56,10 +56,10 @@ public class UserDataController {
         int n = jdbc.update("UPDATE meal_entries SET food_id=?,grams=?,name=?,image=?,slot=?,at=?,"
                 + "kcal=?,protein=?,fat=?,carbs=?,remind=?,completed=? WHERE user_id=? AND id=?",
                 m.food_id(),m.grams(),m.name(),m.image(),m.slot(),dateTime(m.at()),
-                m.kcal(),m.protein(),m.fat(),m.carbs(),m.remind(),Boolean.TRUE.equals(m.completed()),user,id);
+                m.kcal(),m.protein(),m.fat(),m.carbs(),Boolean.TRUE.equals(m.remind()),Boolean.TRUE.equals(m.completed()),user,id);
         if (n == 0) jdbc.update("INSERT INTO meal_entries(user_id,id,food_id,grams,name,image,slot,at,kcal,protein,fat,carbs,remind,completed)"
                 + " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",user,id,m.food_id(),m.grams(),m.name(),m.image(),
-                m.slot(),dateTime(m.at()),m.kcal(),m.protein(),m.fat(),m.carbs(),m.remind(),Boolean.TRUE.equals(m.completed()));
+                m.slot(),dateTime(m.at()),m.kcal(),m.protein(),m.fat(),m.carbs(),Boolean.TRUE.equals(m.remind()),Boolean.TRUE.equals(m.completed()));
     }
     @DeleteMapping("/meals/{id}")
     public void deleteMeal(@RequestHeader("Authorization") String bearer,@PathVariable String id) {
@@ -104,22 +104,22 @@ public class UserDataController {
     public record Sleep(String date,Integer min) {}
     @GetMapping("/sleep-entries")
     public List<Map<String,Object>> sleeps(@RequestHeader("Authorization") String bearer) {
-        return jdbc.queryForList("SELECT CONVERT(varchar(10),[date],23) AS [date],[min] FROM sleep_entries"
-                +" WHERE user_id=? ORDER BY [date]",uid(bearer));
+        return jdbc.queryForList("SELECT TO_CHAR(date, 'YYYY-MM-DD') AS date,min FROM sleep_entries"
+                +" WHERE user_id=? ORDER BY date",uid(bearer));
     }
     @PutMapping("/sleep-entries/{date}")
     @Transactional
     public void saveSleep(@RequestHeader("Authorization") String bearer,@PathVariable String date,@RequestBody Sleep e) {
         String user=uid(bearer);
         if (!date.equals(e.date())) throw new IllegalArgumentException("Invalid date");
-        int n=jdbc.update("UPDATE sleep_entries SET [min]=? WHERE user_id=? AND [date]=?",e.min(),user,day(date));
-        if(n==0) jdbc.update("INSERT INTO sleep_entries(user_id,[date],[min]) VALUES (?,?,?)",user,day(date),e.min());
+        int n=jdbc.update("UPDATE sleep_entries SET min=? WHERE user_id=? AND date=?",e.min(),user,day(date));
+        if(n==0) jdbc.update("INSERT INTO sleep_entries(user_id,date,min) VALUES (?,?,?)",user,day(date),e.min());
     }
 
     public record Metric(String recorded_on,Double weight_kg,Double height_cm) {}
     @GetMapping("/body-metrics")
     public List<Map<String,Object>> metrics(@RequestHeader("Authorization") String bearer) {
-        return jdbc.queryForList("SELECT CONVERT(varchar(10),recorded_on,23) AS recorded_on,weight_kg,height_cm"
+        return jdbc.queryForList("SELECT TO_CHAR(recorded_on, 'YYYY-MM-DD') AS recorded_on,weight_kg,height_cm"
                 +" FROM body_metrics WHERE user_id=? ORDER BY recorded_on",uid(bearer));
     }
     @PutMapping("/body-metrics/{date}")
@@ -140,15 +140,15 @@ public class UserDataController {
     public record Settings(Integer weekly_goal_days) {}
     @GetMapping("/settings")
     public Map<String,Object> settings(@RequestHeader("Authorization") String bearer) {
-        var rows=jdbc.queryForList("SELECT weekly_goal_days,CASE WHEN avatar_bytes IS NULL THEN CAST(0 AS bit)"
-                +" ELSE CAST(1 AS bit) END AS has_avatar FROM user_settings WHERE user_id=?",uid(bearer));
+        var rows=jdbc.queryForList("SELECT weekly_goal_days,(avatar_bytes IS NOT NULL) AS has_avatar"
+                +" FROM user_settings WHERE user_id=?",uid(bearer));
         return rows.isEmpty()?Map.of("weekly_goal_days",3,"has_avatar",false):rows.get(0);
     }
     @PutMapping("/settings")
     @Transactional
     public void saveSettings(@RequestHeader("Authorization") String bearer,@RequestBody Settings s) {
         String user=uid(bearer);
-        int n=jdbc.update("UPDATE user_settings SET weekly_goal_days=?,updated_at=SYSUTCDATETIME() WHERE user_id=?",
+        int n=jdbc.update("UPDATE user_settings SET weekly_goal_days=?,updated_at=(NOW() AT TIME ZONE 'UTC') WHERE user_id=?",
                 s.weekly_goal_days(),user);
         if(n==0) jdbc.update("INSERT INTO user_settings(user_id,weekly_goal_days) VALUES (?,?)",user,s.weekly_goal_days());
     }

@@ -28,7 +28,7 @@ public class DeviceWorkoutController {
     public Map<String, String> register(@RequestHeader(value = AUTH, required = false) String authz,
                                         @Valid @RequestBody Dto.DeviceRegister r) {
         String userId = auth.resolve(authz, r.userId(), true);
-        int updated = jdbc.update("UPDATE device_tokens SET user_id=?,platform=?,updated_at=SYSUTCDATETIME() WHERE fcm_token=?",
+        int updated = jdbc.update("UPDATE device_tokens SET user_id=?,platform=?,updated_at=(NOW() AT TIME ZONE 'UTC') WHERE fcm_token=?",
                 userId, r.platform(), r.fcmToken());
         if (updated == 0) jdbc.update("INSERT INTO device_tokens(user_id,fcm_token,platform) VALUES (?,?,?)",
                 userId, r.fcmToken(), r.platform());
@@ -48,19 +48,19 @@ public class DeviceWorkoutController {
     public Map<String, Object> logWorkout(@RequestHeader(value = AUTH, required = false) String authz,
                                           @Valid @RequestBody Dto.WorkoutCreate w) {
         String userId = auth.resolve(authz, w.userId(), false);
-        String id = UUID.randomUUID().toString();
+        UUID id = UUID.randomUUID();
         jdbc.update("INSERT INTO workout_logs(id,user_id,exercise_id,reps,sets,duration_sec) VALUES (?,?,?,?,?,?)",
                 id, userId, w.exerciseId(), w.reps(), w.sets(), w.durationSec());
-        return jdbc.queryForMap("SELECT CONVERT(varchar(36),id) AS id,user_id,exercise_id,reps,sets,duration_sec,"
-                + "CONCAT(CONVERT(varchar(33),completed_at,126),'Z') AS completed_at FROM workout_logs WHERE id=CONVERT(uniqueidentifier,?)", id);
+        return jdbc.queryForMap("SELECT CAST(id AS TEXT) AS id,user_id,exercise_id,reps,sets,duration_sec,"
+                + "TO_CHAR(completed_at, 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS completed_at FROM workout_logs WHERE id=?", id);
     }
 
     @GetMapping("/workouts")
     public List<Map<String, Object>> workouts(@RequestHeader(value = AUTH, required = false) String authz,
                                               @RequestParam(value = "user_id", required = false) String clientUserId) {
         String userId = auth.resolve(authz, clientUserId, false);
-        return jdbc.queryForList("SELECT CONVERT(varchar(36),id) AS id,user_id,exercise_id,reps,sets,duration_sec,"
-                + "CONCAT(CONVERT(varchar(33),completed_at,126),'Z') AS completed_at FROM workout_logs WHERE user_id=? ORDER BY completed_at DESC", userId);
+        return jdbc.queryForList("SELECT CAST(id AS TEXT) AS id,user_id,exercise_id,reps,sets,duration_sec,"
+                + "TO_CHAR(completed_at, 'YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') AS completed_at FROM workout_logs WHERE user_id=? ORDER BY completed_at DESC", userId);
     }
 
     @GetMapping("/profile")
@@ -68,7 +68,7 @@ public class DeviceWorkoutController {
                                        @RequestParam(value = "user_id", required = false) String clientUserId) {
         String userId = auth.resolve(authz, clientUserId, false);
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT user_id,display_name,gender,birth_year,height_cm,weight_kg,"
-                + "goal,notifications_enabled,CONVERT(varchar(33),updated_at,126) AS updated_at FROM user_profiles WHERE user_id=?", userId);
+                + "goal,notifications_enabled,TO_CHAR(updated_at, 'YYYY-MM-DD\"T\"HH24:MI:SS.MS') AS updated_at FROM user_profiles WHERE user_id=?", userId);
         if (rows.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found");
         return rows.get(0);
     }
@@ -86,13 +86,13 @@ public class DeviceWorkoutController {
             throw new IllegalArgumentException("birth_year out of range");
         int updated = jdbc.update("""
                 UPDATE user_profiles SET display_name=?,gender=?,birth_year=?,height_cm=?,weight_kg=?,goal=?,
-                  notifications_enabled=COALESCE(?,notifications_enabled),updated_at=SYSUTCDATETIME()
+                  notifications_enabled=COALESCE(?,notifications_enabled),updated_at=(NOW() AT TIME ZONE 'UTC')
                 WHERE user_id=?
                 """, p.displayName(), p.gender(), p.birthYear(), p.heightCm(), p.weightKg(), p.goal(),
                 p.notificationsEnabled(), userId);
         if (updated == 0) jdbc.update("""
                 INSERT INTO user_profiles(user_id,display_name,gender,birth_year,height_cm,weight_kg,goal,notifications_enabled)
-                VALUES (?,?,?,?,?,?,?,COALESCE(?,1))
+                VALUES (?,?,?,?,?,?,?,COALESCE(?,TRUE))
                 """, userId, p.displayName(), p.gender(), p.birthYear(), p.heightCm(), p.weightKg(), p.goal(),
                 p.notificationsEnabled());
         return profile(authz, userId);

@@ -13,8 +13,8 @@ import java.time.*;
 import java.util.*;
 
 /**
- * One-time, source-read-only transfer from Supabase PostgreSQL to SQL Server.
- * Run with the legacy-migration Maven profile after applying sqlserver/schema.sql.
+ * One-time, source-read-only transfer from Supabase PostgreSQL to local/self-hosted PostgreSQL.
+ * Run after applying postgres/schema.sql.
  * Existing destination rows are left untouched so a failed transfer can be retried.
  */
 public final class LegacyMigration {
@@ -30,9 +30,9 @@ public final class LegacyMigration {
     }
     public static void main(String[] args) throws Exception {
         String pg=require("LEGACY_POSTGRES_JDBC_URL"), pgUser=require("LEGACY_POSTGRES_USER");
-        String sql=require("SQLSERVER_JDBC_URL"), sqlUser=require("SQLSERVER_DB_USER");
+        String dstUrl=require("POSTGRES_JDBC_URL"), dstUser=require("POSTGRES_DB_USER");
         try(Connection src=DriverManager.getConnection(pg,pgUser,require("LEGACY_POSTGRES_PASSWORD"));
-            Connection dst=DriverManager.getConnection(sql,sqlUser,require("SQLSERVER_DB_PASSWORD"))) {
+            Connection dst=DriverManager.getConnection(dstUrl,dstUser,require("POSTGRES_DB_PASSWORD"))) {
             LegacyMigration m=new LegacyMigration(src,dst,System.getenv("LEGACY_SUPABASE_URL"),
                     System.getenv("LEGACY_SUPABASE_SERVICE_ROLE_KEY"));
             m.run();
@@ -103,7 +103,7 @@ public final class LegacyMigration {
                     name=node.path("name").asText(null);
                 }
                 try(PreparedStatement insert=target.prepareStatement(
-                    "INSERT INTO app_users(id,email,password_hash,display_name,reset_required,created_at) VALUES (?,?,?,?,1,?)")) {
+                    "INSERT INTO app_users(id,email,password_hash,display_name,reset_required,created_at) VALUES (?,?,?,?,TRUE,?)")) {
                     bind(insert,new Object[]{id,email,hash,name,value(rows,"created_at")});
                     insert.executeUpdate();
                 }
@@ -115,7 +115,7 @@ public final class LegacyMigration {
     private void copy(String table,String keys,String columns) throws Exception {
         List<String> cols=Arrays.asList(columns.split(","));
         List<String> pk=Arrays.asList(keys.split(","));
-        String sql="INSERT INTO dbo."+table+"("+quoted(cols)+") VALUES ("+"?,".repeat(cols.size()).replaceAll(",$","")+")";
+        String sql="INSERT INTO "+table+"("+quoted(cols)+") VALUES ("+"?,".repeat(cols.size()).replaceAll(",$","")+")";
         int imported=0;
         try(PreparedStatement q=source.prepareStatement("SELECT "+columns+" FROM public."+table);
             ResultSet rows=q.executeQuery();
@@ -143,12 +143,12 @@ public final class LegacyMigration {
         System.out.println(table+": "+imported+" inserted");
     }
     private String quoted(List<String> cols) {
-        return String.join(",",cols.stream().map(c -> "["+c+"]").toList());
+        return String.join(",",cols.stream().map(c -> "\""+c+"\"").toList());
     }
     private boolean exists(String table,String keys,Object[] values) throws Exception {
         List<String> cols=Arrays.asList(keys.split(","));
-        String where=String.join(" AND ",cols.stream().map(c -> "["+c+"]=?").toList());
-        try(PreparedStatement q=target.prepareStatement("SELECT COUNT(*) FROM dbo."+table+" WHERE "+where)) {
+        String where=String.join(" AND ",cols.stream().map(c -> "\""+c+"\"=?").toList());
+        try(PreparedStatement q=target.prepareStatement("SELECT COUNT(*) FROM "+table+" WHERE "+where)) {
             bind(q,values);
             try(ResultSet r=q.executeQuery()) { r.next(); return r.getInt(1)>0; }
         }
@@ -156,7 +156,6 @@ public final class LegacyMigration {
     private Object value(ResultSet rows,String col) throws Exception {
         Object v=rows.getObject(col);
         if(v==null) return null;
-        if(v instanceof UUID) return v.toString();
         if(v instanceof OffsetDateTime dt) return LocalDateTime.ofInstant(dt.toInstant(),ZoneOffset.UTC);
         if(v instanceof java.sql.Timestamp ts) return LocalDateTime.ofInstant(ts.toInstant(),ZoneOffset.UTC);
         if(v.getClass().getName().equals("org.postgresql.util.PGobject")) return v.toString();
@@ -177,7 +176,7 @@ public final class LegacyMigration {
                 String id=r.getString("id"),user=r.getString("user_id");
                 byte[] bytes=download("progress-photos",r.getString("storage_path"));
                 try(PreparedStatement p=target.prepareStatement(
-                    "UPDATE dbo.progress_photos SET photo_bytes=? WHERE id=? AND user_id=? AND photo_bytes IS NULL")) {
+                    "UPDATE progress_photos SET photo_bytes=? WHERE id=? AND user_id=? AND photo_bytes IS NULL")) {
                     p.setBytes(1,bytes);p.setString(2,id);p.setString(3,user);
                     photos+=p.executeUpdate();
                 }
@@ -188,7 +187,7 @@ public final class LegacyMigration {
             while(r.next()) {
                 byte[] bytes=download("avatars",r.getString("avatar_path"));
                 try(PreparedStatement p=target.prepareStatement(
-                    "UPDATE dbo.user_settings SET avatar_bytes=? WHERE user_id=? AND avatar_bytes IS NULL")) {
+                    "UPDATE user_settings SET avatar_bytes=? WHERE user_id=? AND avatar_bytes IS NULL")) {
                     p.setBytes(1,bytes);p.setString(2,r.getString("user_id"));
                     avatars+=p.executeUpdate();
                 }

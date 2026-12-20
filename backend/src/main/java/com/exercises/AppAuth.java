@@ -9,7 +9,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Looks up opaque bearer sessions stored as SHA-256 hashes in SQL Server. */
+/** Looks up opaque bearer sessions stored as SHA-256 hashes in PostgreSQL. */
 @Component
 public class AppAuth {
     private final JdbcTemplate jdbc;
@@ -52,8 +52,8 @@ public class AppAuth {
         if (token.isEmpty()) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Missing token");
         var users = jdbc.queryForList(
                 "SELECT s.user_id FROM app_sessions s JOIN app_users u ON u.id=s.user_id "
-                + "WHERE s.token_hash=? AND s.expires_at>SYSUTCDATETIME()"
-                + (allowReset ? "" : " AND u.reset_required=0"),
+                + "WHERE s.token_hash=? AND s.expires_at>(NOW() AT TIME ZONE 'UTC')"
+                + (allowReset ? "" : " AND u.reset_required=FALSE"),
                 String.class, hash(token));
         if (users.isEmpty()) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or expired token");
         return users.get(0);

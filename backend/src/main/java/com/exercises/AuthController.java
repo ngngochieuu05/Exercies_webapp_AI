@@ -32,11 +32,11 @@ public class AuthController {
     }
 
     public record Credentials(@NotBlank @Email String email,
-                              @NotBlank @Size(min = 8, max = 72) String password,
+                              @NotBlank @Size(min = 6, max = 72) String password,
                               String name) {}
     public record ChangePassword(@NotBlank String currentPassword,
-                                 @NotBlank @Size(min = 8, max = 72) String newPassword) {}
-    public record AuthResult(String user_id, String email, String access_token,
+                                 @NotBlank @Size(min = 6, max = 72) String newPassword) {}
+    public record AuthResult(String user_id, String email, String access_token, String role,
                              boolean reset_required) {}
 
     @PostMapping("/signup")
@@ -45,7 +45,7 @@ public class AuthController {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
         String id = UUID.randomUUID().toString();
         try {
-            jdbc.update("INSERT INTO app_users(id,email,password_hash,display_name) VALUES (?,?,?,?)",
+            jdbc.update("INSERT INTO app_users(id,email,password_hash,display_name,role) VALUES (?,?,?,?, 'USER')",
                     id, email, passwords.encode(request.password()), request.name());
         } catch (DuplicateKeyException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
@@ -57,19 +57,19 @@ public class AuthController {
     @Transactional
     public AuthResult signIn(@Valid @RequestBody Credentials request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
-        var rows = jdbc.queryForList("SELECT id,password_hash,reset_required FROM app_users WHERE email=?", email);
+        var rows = jdbc.queryForList("SELECT id,password_hash,reset_required,role FROM app_users WHERE email=?", email);
         if (rows.isEmpty()) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         Map<String, Object> row = rows.get(0);
         String hash = (String) row.get("password_hash");
         if (hash == null || !passwords.matches(request.password(), hash))
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
-        return issue((String) row.get("id"), email, Boolean.TRUE.equals(row.get("reset_required")));
+        return issue((String) row.get("id"), email, (String) row.get("role"), Boolean.TRUE.equals(row.get("reset_required")));
     }
 
     @GetMapping("/me")
     public Map<String, Object> me(@RequestHeader("Authorization") String authorization) {
         String id = auth.resolveForPasswordChange(authorization);
-        return jdbc.queryForMap("SELECT id AS user_id,email,display_name,reset_required FROM app_users WHERE id=?", id);
+        return jdbc.queryForMap("SELECT id AS user_id,email,display_name,role,reset_required FROM app_users WHERE id=?", id);
     }
 
     @PostMapping("/change-password")
@@ -81,10 +81,11 @@ public class AuthController {
         String old = (String) account.get("password_hash");
         if (old == null || !passwords.matches(request.currentPassword(), old))
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid current password");
-        jdbc.update("UPDATE app_users SET password_hash=?,reset_required=0 WHERE id=?",
+        jdbc.update("UPDATE app_users SET password_hash=?,reset_required=FALSE WHERE id=?",
                 passwords.encode(request.newPassword()), id);
         jdbc.update("DELETE FROM app_sessions WHERE user_id=?", id);
-        return issue(id, (String) account.get("email"), false);
+        String role = jdbc.queryForObject("SELECT role FROM app_users WHERE id=?", String.class, id);
+        return issue(id, (String) account.get("email"), role, false);
     }
 
     @PostMapping("/signout")
@@ -94,11 +95,16 @@ public class AuthController {
     }
 
     private AuthResult issue(String id, String email, boolean resetRequired) {
+        String role = jdbc.queryForObject("SELECT role FROM app_users WHERE id=?", String.class, id);
+        return issue(id, email, role, resetRequired);
+    }
+
+    private AuthResult issue(String id, String email, String role, boolean resetRequired) {
         byte[] bytes = new byte[32];
         random.nextBytes(bytes);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
         jdbc.update("INSERT INTO app_sessions(token_hash,user_id,expires_at) "
-                + "VALUES (?,?,DATEADD(day,30,SYSUTCDATETIME()))", AppAuth.hash(token), id);
-        return new AuthResult(id, email, token, resetRequired);
+                + "VALUES (?,?,(NOW() AT TIME ZONE 'UTC') + INTERVAL '30 days')", AppAuth.hash(token), id);
+        return new AuthResult(id, email, token, role, resetRequired);
     }
 }

@@ -80,3 +80,6 @@ app_config.json
 app_config.phone.json
 app_config.other-machine.phone.json
 run_backend.other-machine.ps1
+
+# Local generated account credentials
+.local/
