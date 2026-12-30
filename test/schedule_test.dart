@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:exercies_app_vlm/core/locale_mode.dart';
-import 'package:exercies_app_vlm/data/exercise.dart';
+import 'package:exercies_app_vlm/models/exercise.dart';
 import 'package:exercies_app_vlm/features/schedule/schedule_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

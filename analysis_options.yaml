@@ -13,7 +13,7 @@ analyzer:
   exclude:
     - build/**
     - android/**
-    - lib/kit/**
+    - lib/views/**
     - lib/l10n/** # mã sinh tự động (gen-l10n)
     - packages/**
 

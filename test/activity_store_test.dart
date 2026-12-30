@@ -1,4 +1,4 @@
-import 'package:exercies_app_vlm/data/activity_store.dart';
+import 'package:exercies_app_vlm/models/activity_store.dart';
 import 'package:exercies_app_vlm/features/timer/countdown.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

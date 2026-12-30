@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:exercies_app_vlm/data/api_service.dart';
-import 'package:exercies_app_vlm/data/exercise.dart';
-import 'package:exercies_app_vlm/data/exercise_video_repository.dart';
-import 'package:exercies_app_vlm/data/exercise_video_vi.dart';
+import 'package:exercies_app_vlm/models/api_service.dart';
+import 'package:exercies_app_vlm/models/exercise.dart';
+import 'package:exercies_app_vlm/models/exercise_video_repository.dart';
+import 'package:exercies_app_vlm/models/exercise_video_vi.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

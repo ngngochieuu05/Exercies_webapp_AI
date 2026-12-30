@@ -1,8 +1,8 @@
-import 'package:exercies_app_vlm/data/exercise.dart';
-import 'package:exercies_app_vlm/data/exercise_repository.dart';
-import 'package:exercies_app_vlm/data/workout_program.dart';
-import 'package:exercies_app_vlm/kit/view/workout_tracker/exercises_stpe_details.dart';
-import 'package:exercies_app_vlm/kit/view/workout_tracker/workout_tracker_view.dart';
+import 'package:exercies_app_vlm/models/exercise.dart';
+import 'package:exercies_app_vlm/models/exercise_repository.dart';
+import 'package:exercies_app_vlm/models/workout_program.dart';
+import 'package:exercies_app_vlm/views/workout_tracker/exercises_stpe_details.dart';
+import 'package:exercies_app_vlm/views/workout_tracker/workout_tracker_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';

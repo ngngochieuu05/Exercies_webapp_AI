@@ -9,10 +9,10 @@ import 'test_app.dart';
 import 'package:exercies_app_vlm/core/a2ui/a2ui.dart';
 import 'package:exercies_app_vlm/core/theme.dart';
 import 'package:exercies_app_vlm/core/theme_mode.dart';
-import 'package:exercies_app_vlm/kit/kit_app.dart';
+import 'package:exercies_app_vlm/views/kit_app.dart';
 import 'package:exercies_app_vlm/main.dart';
-import 'package:exercies_app_vlm/ui/ui.dart';
-import 'package:exercies_app_vlm/data/exercise.dart';
+import 'package:exercies_app_vlm/views/ui/ui.dart';
+import 'package:exercies_app_vlm/models/exercise.dart';
 
 final _ex = Exercise.fromJson({
   'id': '0001',

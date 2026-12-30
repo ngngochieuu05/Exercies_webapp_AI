@@ -1,0 +1,60 @@
+import 'package:exercies_app_vlm/views/common/colo_extension.dart';
+import 'package:material_ui/material_ui.dart';
+import '../../models/food_repository.dart';
+import 'food_photo.dart';
+
+
+class PopularMealRow extends StatelessWidget {
+  final Map mObj;
+  final VoidCallback onPressed;
+  const PopularMealRow({super.key, required this.mObj, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+            color: TColor.card,
+            borderRadius: BorderRadius.circular(15),
+            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2)]),
+        child: Row(
+          children: [
+            FoodPhoto(
+              food: mObj['food'] as Food,
+              width: 50,
+              height: 50,
+            ),
+            const SizedBox(
+              width: 15,
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    mObj["name"].toString(),
+                    style: TextStyle(
+                        color: TColor.black,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500),
+                  ),
+                  Text(
+                    "${mObj["kcal"]} / 100 g",
+                    style: TextStyle(color: TColor.gray, fontSize: 12),
+                  )
+                ],
+              ),
+            ),
+            IconButton(
+              onPressed: onPressed,
+              icon: Image.asset(
+                "assets/kit/img/next_icon.png",
+                width: 25,
+                height: 25,
+              ),
+            )
+          ],
+        ));
+  }
+}

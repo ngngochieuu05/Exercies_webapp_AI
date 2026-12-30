@@ -1,8 +1,8 @@
-import 'package:exercies_app_vlm/data/activity_store.dart';
-import 'package:exercies_app_vlm/kit/view/meal_planner/meal_planner_view.dart';
-import 'package:exercies_app_vlm/kit/view/meal_planner/meal_schedule_view.dart';
-import 'package:exercies_app_vlm/kit/view/sleep_tracker/sleep_schedule_view.dart';
-import 'package:exercies_app_vlm/kit/view/sleep_tracker/sleep_tracker_view.dart';
+import 'package:exercies_app_vlm/models/activity_store.dart';
+import 'package:exercies_app_vlm/views/meal_planner/meal_planner_view.dart';
+import 'package:exercies_app_vlm/views/meal_planner/meal_schedule_view.dart';
+import 'package:exercies_app_vlm/views/sleep_tracker/sleep_schedule_view.dart';
+import 'package:exercies_app_vlm/views/sleep_tracker/sleep_tracker_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';

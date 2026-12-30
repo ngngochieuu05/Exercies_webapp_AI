@@ -1,7 +1,7 @@
 import 'package:exercies_app_vlm/core/theme_mode.dart';
-import 'package:exercies_app_vlm/kit/common/colo_extension.dart';
-import 'package:exercies_app_vlm/kit/kit_app.dart';
-import 'package:exercies_app_vlm/kit/view/profile/profile_pages.dart';
+import 'package:exercies_app_vlm/views/common/colo_extension.dart';
+import 'package:exercies_app_vlm/views/kit_app.dart';
+import 'package:exercies_app_vlm/views/profile/profile_pages.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';

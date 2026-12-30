@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../../core/locale_mode.dart';
-import '../../data/api_service.dart';
+import '../../models/api_service.dart';
 
 typedef Triplet = (int, int, int);
 

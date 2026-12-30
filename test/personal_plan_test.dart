@@ -1,6 +1,6 @@
-import 'package:exercies_app_vlm/data/exercise.dart';
-import 'package:exercies_app_vlm/data/personal_plan.dart';
-import 'package:exercies_app_vlm/data/user_profile.dart';
+import 'package:exercies_app_vlm/models/exercise.dart';
+import 'package:exercies_app_vlm/models/personal_plan.dart';
+import 'package:exercies_app_vlm/models/user_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

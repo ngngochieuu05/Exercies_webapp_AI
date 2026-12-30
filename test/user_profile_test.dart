@@ -1,4 +1,4 @@
-import 'package:exercies_app_vlm/data/user_profile.dart';
+import 'package:exercies_app_vlm/models/user_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

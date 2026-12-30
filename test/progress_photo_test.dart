@@ -1,4 +1,4 @@
-import 'package:exercies_app_vlm/data/progress_photo_store.dart';
+import 'package:exercies_app_vlm/models/progress_photo_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -1,4 +1,4 @@
-import 'package:exercies_app_vlm/data/profile_extras.dart';
+import 'package:exercies_app_vlm/models/profile_extras.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

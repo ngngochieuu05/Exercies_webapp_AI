@@ -1,5 +1,5 @@
 import 'package:exercies_app_vlm/core/locale_mode.dart';
-import 'package:exercies_app_vlm/data/api_service.dart';
+import 'package:exercies_app_vlm/models/api_service.dart';
 import 'package:exercies_app_vlm/features/pose/pose_rule.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

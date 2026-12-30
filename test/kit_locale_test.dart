@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_app.dart';
-import 'package:exercies_app_vlm/kit/view/main_tab/main_tab_view.dart';
-import 'package:exercies_app_vlm/kit/view/profile/profile_pages.dart';
+import 'package:exercies_app_vlm/views/main_tab/main_tab_view.dart';
+import 'package:exercies_app_vlm/views/profile/profile_pages.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));

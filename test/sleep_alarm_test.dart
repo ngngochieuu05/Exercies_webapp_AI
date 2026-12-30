@@ -1,4 +1,4 @@
-﻿import 'package:exercies_app_vlm/data/activity_store.dart';
+﻿import 'package:exercies_app_vlm/models/activity_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 void main() {
  test('one-time alarm uses selected date and survives serialization', () {

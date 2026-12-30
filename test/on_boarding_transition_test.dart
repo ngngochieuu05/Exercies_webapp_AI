@@ -1,4 +1,4 @@
-import 'package:exercies_app_vlm/kit/view/on_boarding/on_boarding_view.dart';
+import 'package:exercies_app_vlm/views/on_boarding/on_boarding_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

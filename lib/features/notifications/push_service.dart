@@ -3,9 +3,9 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-import '../../data/api_service.dart';
-import '../../data/user_profile.dart';
-import '../../data/session.dart';
+import '../../models/api_service.dart';
+import '../../models/user_profile.dart';
+import '../../models/session.dart';
 
 /// Handler nền (isolate riêng). Tin có `notification` được hệ thống tự hiển thị.
 @pragma('vm:entry-point')

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:exercies_app_vlm/data/food_repository.dart';
-import 'package:exercies_app_vlm/data/activity_store.dart';
+import 'package:exercies_app_vlm/models/food_repository.dart';
+import 'package:exercies_app_vlm/models/activity_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

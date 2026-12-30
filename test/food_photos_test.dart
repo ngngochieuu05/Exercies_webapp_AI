@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:exercies_app_vlm/data/food_repository.dart';
-import 'package:exercies_app_vlm/kit/common_widget/food_photo.dart';
+import 'package:exercies_app_vlm/models/food_repository.dart';
+import 'package:exercies_app_vlm/views/widgets/food_photo.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

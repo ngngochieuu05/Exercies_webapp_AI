@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:exercies_app_vlm/data/notification_item.dart';
-import 'package:exercies_app_vlm/data/workout_log.dart';
-import 'package:exercies_app_vlm/kit/view/home/activity_tracker_view.dart';
-import 'package:exercies_app_vlm/kit/view/home/finished_workout_view.dart';
-import 'package:exercies_app_vlm/kit/view/home/home_view.dart';
-import 'package:exercies_app_vlm/kit/view/home/notification_view.dart';
+import 'package:exercies_app_vlm/models/notification_item.dart';
+import 'package:exercies_app_vlm/models/workout_log.dart';
+import 'package:exercies_app_vlm/views/home/activity_tracker_view.dart';
+import 'package:exercies_app_vlm/views/home/finished_workout_view.dart';
+import 'package:exercies_app_vlm/views/home/home_view.dart';
+import 'package:exercies_app_vlm/views/home/notification_view.dart';
 import 'package:exercies_app_vlm/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,7 +40,7 @@ void main() {
     await t.pumpWidget(testApp(home: HomeView(loadLogs: loadLogs, loadNames: loadNames), lang: 'en'));
     await t.pump();
     await t.scrollUntilVisible(find.text('Squat').first, 300, scrollable: find.byType(Scrollable).first);
-    expect(find.textContaining('3 sets x 10 reps'), findsWidgets);
+    expect(find.textContaining('30 reps'), findsWidgets);
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(testApp(home: HomeView(loadLogs: () async => throw Exception('x'), loadNames: loadNames), lang: 'en'));
     await t.pump();

@@ -1,9 +1,9 @@
-import '../../kit/common/app_popup.dart';
+import '../../views/common/app_popup.dart';
 import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/locale_mode.dart';
-import '../../kit/common_widget/round_button.dart';
+import '../../views/widgets/round_button.dart';
 import 'pose_detector.dart';
 import 'pose_models.dart';
 import 'pose_painter.dart';

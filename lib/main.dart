@@ -1,11 +1,11 @@
-import 'data/session.dart';
+import 'models/session.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/locale_mode.dart';
 import 'core/theme.dart';
 import 'core/theme_mode.dart';
 import 'features/notifications/push_service.dart';
-import 'kit/kit_app.dart';
+import 'views/kit_app.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {

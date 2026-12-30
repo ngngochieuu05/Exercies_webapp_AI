@@ -1,6 +1,6 @@
-import 'package:exercies_app_vlm/kit/common_widget/tab_button.dart';
-import 'package:exercies_app_vlm/kit/view/main_tab/main_tab_view.dart';
-import 'package:exercies_app_vlm/kit/view/home/home_view.dart';
+import 'package:exercies_app_vlm/views/widgets/tab_button.dart';
+import 'package:exercies_app_vlm/views/main_tab/main_tab_view.dart';
+import 'package:exercies_app_vlm/views/home/home_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

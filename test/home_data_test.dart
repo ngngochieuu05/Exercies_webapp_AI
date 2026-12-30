@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:exercies_app_vlm/data/home_repository.dart';
+import 'package:exercies_app_vlm/models/home_repository.dart';
 
 void main() {
   test('Unknown metrics stay null, explicit zero and targets round trip', () {
