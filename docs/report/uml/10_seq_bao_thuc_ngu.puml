@@ -1,0 +1,29 @@
+@startuml seq_bao_thuc_ngu
+!include _style.iuml
+autonumber
+actor "Người dùng" as U
+participant "SleepAddAlarmView" as V
+participant "SleepStore" as S
+participant "UserDataController" as C
+database "PostgreSQL" as DB
+participant "SleepPushScheduler" as SC
+participant "FirebaseService" as F
+participant "FCM" as FCM
+U -> V : chọn giờ ngủ, thời lượng, các thứ
+V -> S : saveAlarm(SleepAlarm)
+S -> C : PUT /data/sleep-alarms/{id}
+C -> DB : UPSERT sleep_alarms
+C --> S : 200 OK
+S --> V : alarms cập nhật
+...
+loop mỗi 30 giây
+  SC -> DB : báo thức đang bật JOIN device_tokens
+  SC -> SC : due(): giờ ngủ hoặc giờ dậy\nrơi vào 5 phút vừa qua?
+  opt đến giờ và chưa gửi
+    SC -> DB : INSERT sleep_push_deliveries\n(chống gửi trùng)
+    SC -> F : sendSleep(tiêu đề, nội dung, token)
+    F -> FCM : gửi thông báo
+    FCM --> U : "Đến giờ đi ngủ" / "Đến giờ thức dậy"
+  end
+end
+@enduml

@@ -1,0 +1,24 @@
+@startuml activity_khung_hinh
+!pragma layout smetana
+!include _style.iuml
+skinparam ranksep 25
+skinparam nodesep 20
+left to right direction
+(*) --> "Nhận\nkhung hình\nYUV420"
+if "Bận?" then
+  -->[có] "Bỏ\nkhung" as SKIP
+  SKIP --> (*)
+else
+  -->[không] "Tiền xử lý:\nYUV→RGB,\nletterbox\n320×320"
+  --> "Chạy\nYOLOv8n-pose\n(ONNX)"
+  --> "Giải mã,\nlọc ≥ 0,5,\nNMS"
+  if "Có\nngười?" then
+    -->[có] "Tính góc\nkhớp,\nlàm mượt"
+    --> "Đếm rep,\nkiểm tra\nform"
+    --> "Vẽ khung\nxương,\nsố rep" as DRAW
+  else
+    -->[không] DRAW
+  endif
+endif
+DRAW --> (*)
+@enduml

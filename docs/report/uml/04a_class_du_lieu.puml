@@ -1,0 +1,137 @@
+@startuml class_du_lieu
+!pragma layout smetana
+!include _style.iuml
+left to right direction
+hide empty members
+skinparam classAttributeIconSize 0
+
+package "lib/data" {
+  enum AppStage {
+    intro
+    signedOut
+    needsProfile
+    needsPlan
+    ready
+  }
+  class Session <<static>> {
+    - _token : String?
+    - _userId : String?
+    + stage : ValueNotifier<AppStage>
+    + isGuest : bool
+    + init()
+    + continueAsGuest()
+    + signUp(email, password, name)
+    + signIn(email, password)
+    + changePassword(current, next)
+    + signOut()
+  }
+  class UserProfile {
+    + name : String
+    + gender : String
+    + goal : String
+    + birthYear : int?
+    + heightCm : double?
+    + weightKg : double?
+    + notifications : bool
+  }
+  class ProfileStore <<static>> {
+    + profile : ValueNotifier<UserProfile>
+    + load(uid)
+    + save(p)
+  }
+  class PlanPreferences {
+    + weekdays : List<int>
+    + minutesPerSession : int
+    + experience : String
+    + equipment : String
+    + diet : String
+    + allergies : Set<String>
+  }
+  class PersonalPlanGenerator <<static>> {
+    + generate(profile, prefs, catalog) : PersonalPlan
+  }
+  class PersonalPlan
+  class PlannedWorkout {
+    + weekday : int
+    + focus : String
+    + sets : int
+    + reps : int
+  }
+  class Exercise {
+    + id : String
+    + name : String
+    + bodyPart : String
+    + equipment : String
+    + target : String
+    + gifUrl : String?
+  }
+  class ApiService <<static>> {
+    + getExercises(page, limit)
+    + getPoseRules()
+    + postWorkout(id, reps, sets, sec)
+    + getWorkouts() : List<WorkoutLog>
+    + putProfile(p)
+  }
+  class WorkoutLog {
+    + exerciseId : String
+    + reps : int
+    + sets : int
+    + durationSec : int
+    + completedAt : DateTime?
+  }
+  class MealStore <<static>> {
+    + meals : ValueNotifier<List<MealEntry>>
+    + load()
+    + save(e)
+    + remove(id)
+  }
+  class MealEntry {
+    + slot : String
+    + at : DateTime
+    + kcal, protein, fat, carbs : int
+    + foodId : int?
+    + grams : double?
+  }
+  class Food {
+    + id : int
+    + nameVi : String
+    + kcal, protein, fat, carbs : double
+  }
+  class SleepStore <<static>> {
+    + alarms : ValueNotifier<List<SleepAlarm>>
+    + saveAlarm(a)
+    + logSleep(e)
+  }
+  class SleepAlarm {
+    + bedHour, bedMinute : int
+    + sleepMinutes : int
+    + days : List<int>
+    + enabled : bool
+  }
+  class ProgressPhotoStore <<static>> {
+    + add(...) : Future<bool>
+    + delete(id)
+  }
+  class ProgressPhoto {
+    + angle : String
+    + takenAt : DateTime
+    + weightKg, heightCm : double?
+    + bmi : double?
+  }
+}
+
+Session --> AppStage
+Session ..> ProfileStore
+ProfileStore --> UserProfile
+PersonalPlanGenerator ..> PlanPreferences
+PersonalPlanGenerator ..> UserProfile
+PersonalPlanGenerator ..> PersonalPlan : tạo
+PersonalPlan *-- "1..7" PlannedWorkout
+PersonalPlan --> PlanPreferences
+PlannedWorkout o-- "*" Exercise
+ApiService ..> WorkoutLog
+MealStore o-- "*" MealEntry
+MealEntry --> "0..1" Food
+SleepStore o-- "*" SleepAlarm
+ProgressPhotoStore o-- "*" ProgressPhoto
+@enduml

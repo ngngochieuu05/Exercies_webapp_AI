@@ -1,0 +1,27 @@
+@startuml seq_ghi_bua_an
+!include _style.iuml
+autonumber
+actor "Người dùng" as U
+participant "MealScheduleView" as V
+participant "FoodRepository" as F
+participant "MealStore" as M
+participant "UserDataController" as C
+database "PostgreSQL" as DB
+participant "SharedPreferences" as SP
+U -> V : chọn món, nhập số gram, giờ ăn
+V -> F : tra Food theo id
+F --> V : kcal/protein/fat/carbs trên 100 g
+V -> V : tính theo khẩu phần, làm tròn
+V -> M : save(MealEntry)
+alt tài khoản đăng nhập
+  M -> C : PUT /data/meals/{id} (Bearer token)
+  C -> C : AppAuth.resolve() lấy user_id
+  C -> DB : UPSERT meal_entries
+  DB --> C : OK
+  C --> M : 200 OK
+else chế độ khách
+  M -> SP : ghi danh sách meal_entries
+end
+M --> V : meals cập nhật (ValueNotifier)
+V --> U : hiển thị tổng dinh dưỡng trong ngày
+@enduml

@@ -1,0 +1,59 @@
+@startuml class_tu_the
+!pragma layout smetana
+!include _style.iuml
+left to right direction
+hide empty members
+skinparam classAttributeIconSize 0
+
+package "lib/data" {
+  class ApiService <<static>> {
+    + postWorkout(id, reps, sets, sec)
+  }
+}
+package "lib/features/pose" {
+  class PoseScreen {
+    - _sets : int
+    - _doneReps : int
+    - _onFrame(img, rotation)
+    - _submit()
+  }
+  class PoseDetector {
+    + load()
+    + detect(img, rotation) : Detection?
+  }
+  class Detection {
+    + score : double
+    + keypoints : List<Keypoint>
+  }
+  class Keypoint {
+    + x, y, conf : double
+  }
+  class RepCounter {
+    + reps : int
+    + badReps : int
+    + isDown : bool
+    + formWarnings : List<String>
+    + update(kp) : bool
+    + reset()
+  }
+  class PoseRule {
+    + exerciseId : String
+    + triplets : List<Triplet>
+    + downThreshold : double
+    + upThreshold : double
+    + load() : List<PoseRule>
+  }
+  class PoseCheck {
+    + triplet : Triplet
+    + min, max : double
+    + phase : String
+  }
+}
+PoseScreen --> PoseDetector
+PoseScreen --> RepCounter
+PoseScreen ..> ApiService : lưu buổi tập
+PoseDetector ..> Detection
+Detection *-- "17" Keypoint
+RepCounter --> PoseRule
+PoseRule *-- "*" PoseCheck
+@enduml

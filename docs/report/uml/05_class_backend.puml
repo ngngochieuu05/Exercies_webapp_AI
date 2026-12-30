@@ -1,0 +1,83 @@
+@startuml class_backend
+!pragma layout smetana
+!include _style.iuml
+left to right direction
+hide empty members
+skinparam classAttributeIconSize 0
+package "com.exercises (Spring Boot)" {
+  class AuthController <<RestController>> {
+    - passwords : BCryptPasswordEncoder
+    + signUp(Credentials) : AuthResult
+    + signIn(Credentials) : AuthResult
+    + me(authorization)
+    + changePassword(...)
+    + signOut(authorization)
+  }
+  class AppAuth <<Component>> {
+    + resolve(authorization, clientUserId, optional) : String
+    + revoke(authorization)
+    ~ hash(token) : String
+    ~ isGuest(userId) : boolean
+  }
+  class ExerciseController <<RestController>> {
+    + list(page, limit, filters)
+    + byId(id)
+    + rules(id)
+    + poseRules()
+  }
+  class ExerciseRepository <<Repository>>
+  class UserDataController <<RestController>> {
+    + foods()
+    + meals(), putMeal(), deleteMeal()
+    + sleepAlarms(), putAlarm(), deleteAlarm()
+    + sleepEntries(), putSleep()
+    + bodyMetrics(), settings()
+  }
+  class MediaController <<RestController>> {
+    + avatar(), putAvatar()
+    + progressPhotos(), putPhoto(), image()
+  }
+  class HomeController <<RestController>> {
+    + get(day)
+    + put(day, body)
+  }
+  class DeviceWorkoutController <<RestController>> {
+    + registerDevice(token)
+    + postWorkout(body)
+    + workouts(userId)
+    + profile(), putProfile()
+    + sendNotification()
+  }
+  class NotificationService <<Service>> {
+    + dailyReminder()
+  }
+  class SleepPushScheduler <<Service>> {
+    + tick()
+    ~ due(now, h, m, duration, days, once)
+  }
+  class FirebaseService <<Service>> {
+    + enabled() : boolean
+    + sendSleep(title, body, token)
+  }
+  class CatalogSeeder <<Component>>
+  class JdbcTemplate
+}
+AuthController --> AppAuth
+UserDataController --> AppAuth
+MediaController --> AppAuth
+HomeController --> AppAuth
+DeviceWorkoutController --> AppAuth
+ExerciseController --> ExerciseRepository
+ExerciseRepository --> JdbcTemplate
+AppAuth --> JdbcTemplate
+AuthController --> JdbcTemplate
+UserDataController --> JdbcTemplate
+MediaController --> JdbcTemplate
+HomeController --> JdbcTemplate
+DeviceWorkoutController --> JdbcTemplate
+DeviceWorkoutController --> NotificationService
+NotificationService --> FirebaseService
+SleepPushScheduler --> FirebaseService
+SleepPushScheduler --> JdbcTemplate
+CatalogSeeder --> JdbcTemplate
+@enduml

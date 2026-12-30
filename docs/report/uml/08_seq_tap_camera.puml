@@ -1,0 +1,34 @@
+@startuml seq_tap_camera
+!include _style.iuml
+autonumber
+actor "Người dùng" as U
+participant "ExerciseStepDetails" as D
+participant "PoseScreen" as P
+participant "Camera" as C
+participant "PoseDetector" as PD
+participant "ONNX Runtime" as O
+participant "RepCounter" as R
+participant "ApiService" as API
+participant "Backend" as B
+U -> D : chọn "Kiểm tra bằng camera"
+D -> P : mở PoseScreen(rule)
+P -> PD : load() mô hình ONNX
+P -> C : startImageStream()
+loop mỗi khung hình (bỏ khung khi đang bận)
+  C -> P : CameraImage (YUV420)
+  P -> PD : detect(img, rotation)
+  PD -> PD : YUV→RGB, letterbox 320×320\n(chạy trong Isolate)
+  PD -> O : run({images: tensor})
+  O --> PD : tensor [1, 56, 2100]
+  PD -> PD : giải mã, NMS
+  PD --> P : Detection (17 keypoint)
+  P -> R : update(keypoints)
+  R --> P : reps, cảnh báo form
+  P --> U : vẽ khung xương, số rep
+end
+U -> P : kết thúc hiệp, gửi kết quả
+P -> API : postWorkout(id, reps, sets, sec)
+API -> B : POST /workouts
+B --> API : 200 OK
+P --> U : thông báo đã lưu
+@enduml

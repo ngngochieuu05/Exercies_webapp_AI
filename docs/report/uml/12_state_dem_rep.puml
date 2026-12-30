@@ -1,0 +1,20 @@
+@startuml state_dem_rep
+!include _style.iuml
+left to right direction
+state "Tư thế lên (up)" as Up
+state "Tư thế xuống (down)" as Down
+state "Mất khớp" as Lost
+[*] --> Up
+Up --> Down : góc vượt ngưỡng down\n/ ghi thời điểm xuống
+Down --> Up : góc vượt ngưỡng up [≥ 300 ms]\n/ reps++; nếu ≥ 3 khung sai form thì badReps++
+Down --> Up : góc vượt ngưỡng up [< 300 ms]\n/ bỏ qua (nhiễu)
+Up --> Lost : độ tin cậy khớp < 0,4
+Down --> Lost : độ tin cậy khớp < 0,4
+Lost --> Up : thấy lại khớp\n(giữ trạng thái trước đó)
+Lost --> Down : thấy lại khớp
+note right of Down
+  Trong pha down: kiểm tra các góc phụ
+  (PoseCheck); ngoài khoảng [min, max]
+  thì hiện cảnh báo form
+end note
+@enduml

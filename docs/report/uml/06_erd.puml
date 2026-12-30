@@ -1,0 +1,103 @@
+@startuml erd
+!pragma layout smetana
+!include _style.iuml
+hide circle
+hide empty members
+entity app_users {
+  * id : VARCHAR(64) <<PK>>
+  --
+  * email : VARCHAR(320) <<UNIQUE>>
+  password_hash : VARCHAR(255)
+  display_name : VARCHAR(200)
+  * reset_required : BOOLEAN
+}
+entity app_sessions {
+  * token_hash : CHAR(64) <<PK>>
+  --
+  * user_id <<FK>>
+  * expires_at : TIMESTAMP
+}
+entity user_profiles {
+  * user_id <<PK>>
+  --
+  gender, birth_year
+  height_cm, weight_kg
+  goal
+  notifications_enabled
+}
+entity exercises {
+  * id : VARCHAR(32) <<PK>>
+  --
+  * name
+  body_part, equipment, target
+  instructions : JSON
+  gif_url
+}
+entity exercise_rules {
+  * exercise_id <<PK, FK>>
+  --
+  * rule : JSON
+  verified : BOOLEAN
+}
+entity workout_logs {
+  * id : UUID <<PK>>
+  --
+  user_id
+  exercise_id <<FK>>
+  reps, sets, duration_sec
+  completed_at
+}
+entity foods {
+  * id : BIGINT <<PK>>
+  --
+  name_vi, name_en
+  kcal/protein/fat/carbs_100g
+  source_url
+}
+entity meal_entries {
+  * user_id, id <<PK>>
+  --
+  slot, at
+  kcal, protein, fat, carbs
+  food_id <<FK>>, grams
+  remind, completed
+}
+entity sleep_alarms {
+  * user_id, id <<PK>>
+  --
+  bed_h, bed_m, sleep_min
+  days : JSON, once_date
+  utc_offset_min, enabled
+}
+entity sleep_push_deliveries {
+  * user_id, alarm_id,
+    occurrence, device_id <<PK>>
+  --
+  sent_at
+}
+entity device_tokens {
+  * id : UUID <<PK>>
+  --
+  user_id
+  * fcm_token <<UNIQUE>>
+  platform
+}
+entity progress_photos {
+  * id <<PK>>
+  --
+  user_id, taken_at
+  angle, photo_bytes
+  weight_kg, height_cm
+  bmi, body_fat_pct
+}
+app_users ||--o{ app_sessions
+app_users ||--o| user_profiles
+exercises ||--o| exercise_rules
+exercises ||--o{ workout_logs
+foods |o--o{ meal_entries
+sleep_alarms ||--o{ sleep_push_deliveries
+device_tokens ||--o{ sleep_push_deliveries
+app_sessions -[hidden]down- foods
+workout_logs -[hidden]down- sleep_alarms
+exercise_rules -[hidden]down- progress_photos
+@enduml

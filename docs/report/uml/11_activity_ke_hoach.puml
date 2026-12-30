@@ -1,0 +1,29 @@
+@startuml activity_ke_hoach
+!pragma layout smetana
+!include _style.iuml
+skinparam ranksep 25
+skinparam nodesep 20
+left to right direction
+(*) --> "Nhập tùy chọn\n(thứ tập, số phút,\nkinh nghiệm,\ndụng cụ, ăn uống)"
+--> "Lọc bài tập\ntheo dụng cụ"
+if "Người\nmới?" then
+  -->[có] "Ưu tiên\n10 bài có\nluật tư thế" as PRI
+  PRI --> "Lấy ngày\ntập tiếp\ntheo" as NEXT
+else
+  -->[không] NEXT
+endif
+if "Tăng cơ,\n≥ 4 buổi?" then
+  -->[có] "Xen kẽ\nthân trên /\nthân dưới" as A
+  A --> "Chọn 3/4/5 bài,\nmỗi nhóm cơ\nmột bài" as PICK
+else
+  -->[không] "Xoay vòng\ntoàn thân /\ndưới / trên" as B
+  B --> PICK
+endif
+if "Còn\nngày?" then
+  -->[có] NEXT
+else
+  -->[không] "Chọn\nthực đơn"
+  --> "Lưu,\nhiển thị\nkế hoạch"
+  --> (*)
+endif
+@enduml

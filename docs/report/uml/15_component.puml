@@ -1,0 +1,33 @@
+@startuml component
+!pragma layout smetana
+!include _style.iuml
+left to right direction
+node "Điện thoại Android" {
+  package "Ứng dụng Flutter" {
+    [Giao diện\n(lib/kit/view)] as UI
+    [Dữ liệu\n(lib/data)] as DATA
+    [Nhận diện tư thế\n(lib/features/pose)] as POSE
+    [Thông báo\n(lib/features/notifications)] as NOTI
+  }
+  [ONNX Runtime\nyolov8n-pose.onnx] as ORT
+  database "shared_preferences\nsecure_storage" as LOCAL
+  [Camera] as CAM
+}
+node "Máy chủ" {
+  [Spring Boot API\n(cổng 8081)] as API
+  database "PostgreSQL 18\n(fitapp)" as PG
+}
+cloud "Firebase" {
+  [Cloud Messaging] as FCM
+}
+UI --> DATA
+UI --> POSE
+UI --> NOTI
+POSE --> ORT
+POSE --> CAM
+DATA --> LOCAL
+DATA --> API : HTTP/JSON, Bearer token
+API --> PG : JDBC
+API --> FCM : Admin SDK
+FCM --> NOTI : push
+@enduml

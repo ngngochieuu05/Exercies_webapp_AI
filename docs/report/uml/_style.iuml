@@ -1,0 +1,29 @@
+skinparam monochrome true
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam ArrowColor black
+skinparam BorderColor black
+skinparam RoundCorner 8
+skinparam ClassBackgroundColor white
+skinparam ClassHeaderBackgroundColor white
+skinparam EnumBackgroundColor white
+skinparam EntityBackgroundColor white
+skinparam UsecaseBackgroundColor white
+skinparam ActorBackgroundColor white
+skinparam RectangleBackgroundColor white
+skinparam PackageBackgroundColor white
+skinparam NodeBackgroundColor white
+skinparam CloudBackgroundColor white
+skinparam DatabaseBackgroundColor white
+skinparam ComponentBackgroundColor white
+skinparam ActivityBackgroundColor white
+skinparam ActivityDiamondBackgroundColor white
+skinparam StateBackgroundColor white
+skinparam ParticipantBackgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceGroupHeaderBackgroundColor white
+skinparam BoxBackgroundColor white
+skinparam NoteBackgroundColor white
+hide circle

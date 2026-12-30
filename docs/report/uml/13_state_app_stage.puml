@@ -1,0 +1,18 @@
+@startuml state_app_stage
+!include _style.iuml
+left to right direction
+skinparam ranksep 30
+state "intro\n(màn giới thiệu)" as intro
+state "signedOut\n(đăng nhập / đăng ký)" as signedOut
+state "needsProfile\n(hoàn thiện hồ sơ)" as needsProfile
+state "needsPlan\n(thiết lập kế hoạch)" as needsPlan
+state "ready\n(màn hình chính 4 tab)" as ready
+[*] --> intro
+intro --> signedOut : finishIntro()
+signedOut --> needsProfile : signIn / signUp /\ncontinueAsGuest\n[hồ sơ chưa đủ]
+signedOut --> ready : đăng nhập\n[đã có hồ sơ và kế hoạch]
+needsProfile --> needsPlan : lưu hồ sơ
+needsPlan --> ready : lưu hoặc bỏ qua kế hoạch
+ready --> signedOut : signOut()
+signedOut --> intro : backToIntro()
+@enduml

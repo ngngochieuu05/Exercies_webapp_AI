@@ -1,0 +1,28 @@
+@startuml seq_dang_nhap
+!include _style.iuml
+autonumber
+actor "Người dùng" as U
+participant "LoginView" as V
+participant "Session" as S
+participant "AuthController" as A
+database "PostgreSQL" as DB
+participant "Secure Storage" as SS
+U -> V : nhập email, mật khẩu
+V -> S : signIn(email, password)
+S -> A : POST /auth/signin
+A -> DB : SELECT id, password_hash\nFROM app_users WHERE email = ?
+DB --> A : bản ghi người dùng
+alt sai email hoặc mật khẩu
+  A --> S : 401 Unauthorized
+  S --> V : AuthException2(invalidCredentials)
+  V --> U : báo lỗi đăng nhập
+else hợp lệ (BCrypt khớp)
+  A -> A : sinh token ngẫu nhiên,\nbăm SHA-256
+  A -> DB : INSERT app_sessions(token_hash, user_id, expires_at)
+  A --> S : 200 {user_id, access_token}
+  S -> SS : lưu token, user_id
+  S -> S : nạp hồ sơ, kế hoạch;\ntính lại AppStage
+  S --> V : stage = ready / needsProfile
+  V --> U : chuyển màn hình
+end
+@enduml
