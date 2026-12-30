@@ -67,22 +67,23 @@ class PoseRule {
 
   static Future<List<PoseRule>>? _cache;
 
-  /// Thử API (/pose-rules), rơi về asset. Thiếu cả hai -> danh sách rỗng (bài không có luật).
+  /// Thử API (/pose-rules), rơi về asset khi API lỗi hoặc rỗng. Thiếu cả hai -> danh sách rỗng (bài không có luật).
   static Future<List<PoseRule>> load() => _cache ??= _load();
 
   static Future<List<PoseRule>> _load() async {
     try {
-      return parse(await ApiService.getPoseRules());
+      final rules = parse(await ApiService.getPoseRules());
+      if (rules.isNotEmpty) return rules;
+    } catch (_) {}
+    // API lỗi hoặc trả rỗng (DB chưa seed) -> dùng luật đóng gói trong asset.
+    try {
+      return parse(
+        jsonDecode(await rootBundle.loadString('assets/data/pose_rules.json'))
+            as Map<String, dynamic>,
+      );
     } catch (_) {
-      try {
-        return parse(
-          jsonDecode(await rootBundle.loadString('assets/data/pose_rules.json'))
-              as Map<String, dynamic>,
-        );
-      } catch (_) {
-        _cache = null; // cho phép thử lại lần sau
-        return [];
-      }
+      _cache = null; // cho phép thử lại lần sau
+      return [];
     }
   }
 
